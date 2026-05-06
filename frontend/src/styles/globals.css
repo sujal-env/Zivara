@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-cream text-luxury-black font-sans;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+
+  ::selection {
+    @apply bg-pink-200 text-luxury-black;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-rose-gold-500 text-white px-8 py-3 font-sans font-medium tracking-widest text-sm uppercase
+           transition-all duration-300 hover:bg-rose-gold-600 hover:shadow-luxury
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply border border-rose-gold-500 text-rose-gold-500 px-8 py-3 font-sans font-medium tracking-widest text-sm uppercase
+           transition-all duration-300 hover:bg-rose-gold-500 hover:text-white;
+  }
+
+  .btn-dark {
+    @apply bg-luxury-black text-white px-8 py-3 font-sans font-medium tracking-widest text-sm uppercase
+           transition-all duration-300 hover:bg-luxury-charcoal;
+  }
+
+  .section-title {
+    @apply font-serif text-3xl md:text-4xl lg:text-5xl text-luxury-black tracking-wide;
+  }
+
+  .section-subtitle {
+    @apply font-sans text-sm tracking-[0.3em] uppercase text-rose-gold-500 mb-3;
+  }
+
+  .product-card {
+    @apply bg-white overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-card-hover;
+  }
+
+  .input-field {
+    @apply w-full border border-gray-200 px-4 py-3 font-sans text-sm focus:outline-none focus:border-rose-gold-500
+           bg-white transition-colors duration-200;
+  }
+
+  .skeleton {
+    @apply bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 bg-[length:200%_100%] animate-shimmer;
+  }
+
+  .badge-new {
+    @apply bg-pink-500 text-white text-xs font-sans font-medium tracking-widest uppercase px-2 py-1;
+  }
+
+  .badge-sale {
+    @apply bg-luxury-black text-white text-xs font-sans font-medium tracking-widest uppercase px-2 py-1;
+  }
+}

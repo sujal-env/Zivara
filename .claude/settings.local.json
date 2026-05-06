@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(/opt/homebrew/opt/postgresql@16/bin/pg_isready)",
+      "Bash(/opt/homebrew/opt/postgresql@16/bin/psql postgres *)",
+      "Bash(brew install *)",
+      "Bash(brew services *)",
+      "Bash(export PATH=\"/opt/homebrew/opt/postgresql@16/bin:$PATH\")",
+      "Bash(node src/migrations/migrate.js)",
+      "Bash(npm install *)",
+      "Bash(curl *)",
+      "Bash(node -e \"const d=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\); const j=JSON.parse\\(d\\); console.log\\('success:', j.success, '| role:', j.data?.user?.role\\);\")",
+      "Bash(pkill -f \"nodemon src/server\")",
+      "Bash(node -e \"const d=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\); const j=JSON.parse\\(d\\); console.log\\('images:', JSON.stringify\\(j.data?.images, null, 2\\)\\);\")",
+      "Bash(node -e \"const d=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\); const j=JSON.parse\\(d\\); j.data?.forEach\\(p => console.log\\(p.name, '| image:', p.primary_image\\)\\);\")",
+      "Bash(node -e \"const d=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\); const j=JSON.parse\\(d\\); j.data?.forEach\\(p => console.log\\(p.name, '| url:', p.primary_image\\)\\);\")",
+      "Bash(redis-cli FLUSHALL *)",
+      "WebFetch(domain:www.bluestone.com)"
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: zivara_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: zivara_db
+      POSTGRES_USER: zivara_user
+      POSTGRES_PASSWORD: zivara_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/src/migrations:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zivara_user -d zivara_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - zivara_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: zivara_redis
+    restart: unless-stopped
+    command: redis-server --requirepass zivara_redis_pass --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "zivara_redis_pass", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - zivara_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: zivara_backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+      - ./backend/uploads:/app/uploads
+    ports:
+      - "5000:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - zivara_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: zivara_frontend
+    restart: unless-stopped
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:5000/api
+    networks:
+      - zivara_network
+
+  admin:
+    build:
+      context: ./admin
+      dockerfile: Dockerfile.dev
+    container_name: zivara_admin
+    restart: unless-stopped
+    volumes:
+      - ./admin:/app
+      - /app/node_modules
+    ports:
+      - "3001:3001"
+    environment:
+      - VITE_API_URL=http://localhost:5000/api
+    networks:
+      - zivara_network
+
+  nginx:
+    image: nginx:alpine
+    container_name: zivara_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    depends_on:
+      - backend
+      - frontend
+      - admin
+    networks:
+      - zivara_network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  zivara_network:
+    driver: bridge
