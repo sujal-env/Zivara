@@ -3,7 +3,8 @@ import { useParams, Link } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, ShoppingBag, Star, Shield, Truck, RefreshCw, ChevronRight, Minus, Plus, ZoomIn, Ruler, X, Bell } from 'lucide-react';
-import { GlassMagnifier } from 'react-image-magnifiers';
+import Zoom from 'react-medium-image-zoom';
+import 'react-medium-image-zoom/dist/styles.css';
 import toast from 'react-hot-toast';
 import api from '../lib/api';
 import { useCartStore } from '../store/cartStore';
@@ -188,20 +189,18 @@ export default function ProductPage() {
         {/* Image Gallery */}
         <div>
           <div className="relative aspect-square bg-cream overflow-hidden mb-3 group">
-            <GlassMagnifier
-              imageSrc={images[selectedImage]?.url}
-              imageAlt={product.name}
-              magnifierSize="40%"
-              magnifierBorderSize={3}
-              magnifierBorderColor="rgba(183,110,121,0.6)"
-              square
-              className="w-full h-full object-cover"
-            />
+            <Zoom>
+              <img
+                src={images[selectedImage]?.url}
+                alt={product.name}
+                className="w-full h-full object-cover"
+              />
+            </Zoom>
             {discount > 0 && <span className="absolute top-4 left-4 badge-sale z-10">{discount}% Off</span>}
             {product.is_new_arrival && <span className="absolute top-4 right-4 badge-new z-10">New</span>}
             <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 bg-white/80 px-2 py-1 text-[10px] font-sans text-luxury-gray pointer-events-none">
               <ZoomIn size={10} />
-              Hover to zoom
+              Click to zoom
             </div>
           </div>
           {images.length > 1 && (
