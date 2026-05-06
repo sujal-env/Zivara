@@ -218,6 +218,8 @@ const verifyPhoneOTP = async (req, res, next) => {
     data: { user: sanitizeUser(rows[0]), accessToken, refreshToken },
   });
 };
+
+const googleCallback = async (req, res) => {
   const user = req.user;
   const { accessToken, refreshToken } = generateTokens({ userId: user.id, role: user.role });
   await query('INSERT INTO refresh_tokens (user_id, token, expires_at) VALUES ($1, $2, NOW() + INTERVAL \'7 days\')', [user.id, refreshToken]);
