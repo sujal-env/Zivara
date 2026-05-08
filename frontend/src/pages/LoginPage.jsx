@@ -1,9 +1,11 @@
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
-import { Eye, EyeOff, Phone, Mail, Lock } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { Eye, EyeOff, Phone, Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
+import { RecaptchaVerifier, signInWithPhoneNumber } from 'firebase/auth';
+import { auth } from '../lib/firebase';
 import api from '../lib/api';
 import { useAuthStore } from '../store/authStore';
 import { useCartStore } from '../store/cartStore';
@@ -19,11 +21,22 @@ export default function LoginPage() {
   const [otpSent, setOtpSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [verifying, setVerifying] = useState(false);
+  const confirmationRef = useRef(null);
+  const recaptchaRef = useRef(null);
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm();
   const { login } = useAuthStore();
   const { fetchCart } = useCartStore();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    return () => {
+      if (recaptchaRef.current) {
+        recaptchaRef.current.clear();
+        recaptchaRef.current = null;
+      }
+    };
+  }, []);
 
   const onEmailLogin = async (data) => {
     try {
@@ -41,11 +54,17 @@ export default function LoginPage() {
     if (!phone || phone.length < 10) return toast.error('Enter a valid 10-digit phone number');
     setSending(true);
     try {
-      await api.post('/auth/send-phone-otp', { phone });
+      if (!recaptchaRef.current) {
+        recaptchaRef.current = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
+      }
+      const confirmation = await signInWithPhoneNumber(auth, `+91${phone}`, recaptchaRef.current);
+      confirmationRef.current = confirmation;
       setOtpSent(true);
       toast.success('OTP sent to your phone');
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to send OTP');
+      recaptchaRef.current?.clear();
+      recaptchaRef.current = null;
+      toast.error(err.message || 'Failed to send OTP');
     } finally {
       setSending(false);
     }
@@ -53,15 +72,18 @@ export default function LoginPage() {
 
   const verifyPhoneOTP = async () => {
     if (!otp || otp.length !== 6) return toast.error('Enter the 6-digit OTP');
+    if (!confirmationRef.current) return toast.error('Session expired. Please resend OTP.');
     setVerifying(true);
     try {
-      const res = await api.post('/auth/verify-phone-otp', { phone, otp });
+      const result = await confirmationRef.current.confirm(otp);
+      const idToken = await result.user.getIdToken();
+      const res = await api.post('/auth/verify-firebase-phone', { idToken });
       login(res.data.data.user, res.data.data.accessToken, res.data.data.refreshToken);
       await fetchCart();
       navigate('/');
       toast.success('Welcome to Zivara!');
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Invalid OTP');
+      toast.error(err.response?.data?.message || err.message || 'Invalid OTP');
     } finally {
       setVerifying(false);
     }
@@ -167,7 +189,7 @@ export default function LoginPage() {
                     <button onClick={verifyPhoneOTP} disabled={verifying || otp.length < 6} className="btn-primary w-full py-4 disabled:opacity-50">
                       {verifying ? 'Verifying...' : 'Verify & Sign In'}
                     </button>
-                    <button onClick={() => { setOtpSent(false); setOtp(''); }} className="w-full text-xs text-rose-gold-500 font-sans hover:underline">
+                    <button onClick={() => { setOtpSent(false); setOtp(''); confirmationRef.current = null; recaptchaRef.current?.clear(); recaptchaRef.current = null; }} className="w-full text-xs text-rose-gold-500 font-sans hover:underline">
                       Change number / Resend OTP
                     </button>
                   </motion.div>
@@ -196,6 +218,7 @@ export default function LoginPage() {
           </p>
         </div>
       </div>
+      <div id="recaptcha-container" />
     </div>
   );
 }

@@ -14,16 +14,20 @@ const authenticate = async (req, res, next) => {
     return next(createError(401, 'No token provided'));
   }
 
-  const token = authHeader.split(' ')[1];
-  const decoded = jwt.verify(token, config.jwt.secret);
+  try {
+    const token = authHeader.split(' ')[1];
+    const decoded = jwt.verify(token, config.jwt.secret);
 
-  const { rows } = await query('SELECT id, email, name, role, is_active FROM users WHERE id = $1', [decoded.userId]);
-  if (!rows[0] || !rows[0].is_active) {
-    return next(createError(401, 'User not found or inactive'));
+    const { rows } = await query('SELECT id, email, name, role, is_active FROM users WHERE id = $1', [decoded.userId]);
+    if (!rows[0] || !rows[0].is_active) {
+      return next(createError(401, 'User not found or inactive'));
+    }
+
+    req.user = rows[0];
+    next();
+  } catch {
+    next(createError(401, 'Invalid or expired token'));
   }
-
-  req.user = rows[0];
-  next();
 };
 
 const optionalAuth = async (req, res, next) => {

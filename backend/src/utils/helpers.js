@@ -45,7 +45,7 @@ const paginationMeta = (total, page, limit) => ({
 });
 
 const sanitizeUser = (user) => {
-  const { password_hash, otp, otp_expires_at, ...safeUser } = user;
+  const { password_hash, otp, otp_expires_at, otp_type, reset_token, reset_token_expires_at, ...safeUser } = user;
   return safeUser;
 };
 

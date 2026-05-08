@@ -6,6 +6,7 @@ const { redis } = require('../config/redis');
 const config = require('../config');
 const { generateOTP, generateTokens, sanitizeUser } = require('../utils/helpers');
 const { sendPasswordReset, sendOTPEmail } = require('../utils/emailService');
+const admin = require('../config/firebase');
 
 const createError = (status, msg) => { const e = new Error(msg); e.statusCode = status; return e; };
 
@@ -226,4 +227,61 @@ const googleCallback = async (req, res) => {
   res.redirect(`${config.urls.frontend}/auth/callback?token=${accessToken}&refresh=${refreshToken}`);
 };
 
-module.exports = { register, login, refreshToken, logout, sendOTP, verifyOTP, sendPhoneOTP, verifyPhoneOTP, forgotPassword, resetPassword, googleCallback };
+const verifyFirebasePhone = async (req, res, next) => {
+  const { idToken } = req.body;
+  if (!idToken) return next(createError(400, 'Firebase ID token required'));
+
+  let decoded;
+  try {
+    decoded = await admin.auth().verifyIdToken(idToken);
+  } catch {
+    return next(createError(401, 'Invalid Firebase token'));
+  }
+
+  if (!decoded.phone_number) return next(createError(400, 'No phone number in token'));
+
+  const cleaned = decoded.phone_number.replace(/^\+91/, '').replace(/\D/g, '');
+  const fakeEmail = `${cleaned}@phone.zivara.in`;
+
+  let { rows } = await query('SELECT * FROM users WHERE phone = $1', [cleaned]);
+  if (!rows[0]) {
+    // Check for email collision from a prior failed attempt
+    const existing = await query('SELECT * FROM users WHERE email = $1', [fakeEmail]);
+    if (existing.rows[0]) {
+      rows = existing.rows;
+    } else {
+      const result = await query(
+        'INSERT INTO users (name, phone, email, is_verified) VALUES ($1, $2, $3, true) RETURNING *',
+        ['Customer', cleaned, fakeEmail]
+      );
+      rows = result.rows;
+    }
+  }
+
+  if (!rows[0].is_verified) {
+    await query('UPDATE users SET is_verified = true WHERE id = $1', [rows[0].id]);
+    rows[0].is_verified = true;
+  }
+
+  // Ensure phone is set (may be missing if found via email)
+  if (!rows[0].phone) {
+    await query('UPDATE users SET phone = $1 WHERE id = $2', [cleaned, rows[0].id]);
+    rows[0].phone = cleaned;
+  }
+
+  const user = rows[0];
+  const { accessToken, refreshToken } = generateTokens({ userId: user.id, role: user.role });
+  await query(
+    'INSERT INTO refresh_tokens (user_id, token, expires_at) VALUES ($1, $2, NOW() + INTERVAL \'7 days\')',
+    [user.id, refreshToken]
+  );
+  await query('UPDATE users SET last_login_at = NOW() WHERE id = $1', [user.id]);
+
+  res.json({
+    success: true,
+    message: 'Login successful',
+    data: { user: sanitizeUser(user), accessToken, refreshToken },
+  });
+};
+
+module.exports = { register, login, refreshToken, logout, sendOTP, verifyOTP, sendPhoneOTP, verifyPhoneOTP, forgotPassword, resetPassword, googleCallback, verifyFirebasePhone };

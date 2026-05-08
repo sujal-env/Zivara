@@ -11,7 +11,9 @@ export default function RegisterPage() {
 
   const onSubmit = async (data) => {
     try {
-      const res = await api.post('/auth/register', data);
+      const payload = { ...data };
+      if (payload.phone) payload.phone = payload.phone.replace(/\D/g, '').slice(-10);
+      const res = await api.post('/auth/register', payload);
       login(res.data.data.user, res.data.data.accessToken, res.data.data.refreshToken);
       navigate('/');
       toast.success('Welcome to Zivara!');

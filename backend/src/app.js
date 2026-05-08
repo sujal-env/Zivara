@@ -85,6 +85,8 @@ app.use('/api/', globalLimiter);
 app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
 app.use('/api/auth/send-otp', authLimiter);
+app.use('/api/auth/send-phone-otp', authLimiter);
+app.use('/api/auth/verify-firebase-phone', authLimiter);
 
 // Static uploads
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));

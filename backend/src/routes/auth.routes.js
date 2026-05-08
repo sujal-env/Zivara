@@ -14,6 +14,8 @@ router.post('/verify-phone-otp', ctrl.verifyPhoneOTP);
 router.post('/forgot-password', ctrl.forgotPassword);
 router.post('/reset-password', ctrl.resetPassword);
 
+router.post('/verify-firebase-phone', ctrl.verifyFirebasePhone);
+
 // Google OAuth
 router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'], session: false }));
 router.get('/google/callback',
