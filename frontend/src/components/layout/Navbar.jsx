@@ -19,6 +19,9 @@ const categoryLinks = [
   { label: 'Sale', path: '/collections?has_sale=true' },
 ];
 const navLinks = [
+  { label: 'New Arrivals', path: '/collections?is_new_arrival=true' },
+  {
+    label: 'Collections',
     path: '/collections',
     children: [
       { label: 'Necklaces', path: '/collections/necklaces' },
