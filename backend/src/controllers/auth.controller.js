@@ -231,6 +231,8 @@ const verifyFirebasePhone = async (req, res, next) => {
   const { idToken } = req.body;
   if (!idToken) return next(createError(400, 'Firebase ID token required'));
 
+  if (!admin.apps.length) return next(createError(503, 'Firebase phone auth is not configured'));
+
   let decoded;
   try {
     decoded = await admin.auth().verifyIdToken(idToken);
