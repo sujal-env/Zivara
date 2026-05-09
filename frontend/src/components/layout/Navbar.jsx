@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Heart, ShoppingBag, User, Menu, X, ChevronDown } from 'lucide-react';
 import { useCartStore } from '../../store/cartStore';
@@ -7,18 +7,15 @@ import { useAuthStore } from '../../store/authStore';
 import { useWishlistStore } from '../../store/wishlistStore';
 import SearchModal from '../search/SearchModal';
 
-const categoryLinks = [
-  { label: 'New Arrivals', path: '/collections?is_new_arrival=true' },
-  { label: 'Earrings', path: '/collections/earrings' },
-  { label: 'Necklaces', path: '/collections/necklaces' },
-  { label: 'Rings', path: '/collections/rings' },
-  { label: 'Bracelets', path: '/collections/bracelets' },
-  { label: 'Bangles', path: '/collections/bangles' },
-  { label: 'Mangalsutra', path: '/collections/mangalsutra' },
-  { label: 'Bridal', path: '/collections?occasion=Bridal' },
-  { label: 'Sale', path: '/collections?has_sale=true' },
+const announcements = [
+  '✦ Free Shipping on orders above ₹999',
+  '✦ Hallmark Certified Jewellery',
+  '✦ Handcrafted with Timeless Elegance',
+  '✦ 30-Day Easy Returns',
 ];
+
 const navLinks = [
+  { label: 'Home', path: '/' },
   { label: 'New Arrivals', path: '/collections?is_new_arrival=true' },
   {
     label: 'Collections',
@@ -34,6 +31,7 @@ const navLinks = [
   },
   { label: 'Bridal', path: '/collections?occasion=Bridal' },
   { label: 'Sale', path: '/collections?has_sale=true' },
+  { label: 'Contact', path: '/contact' },
 ];
 
 export default function Navbar() {
@@ -41,9 +39,10 @@ export default function Navbar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
+  const [announcementIdx, setAnnouncementIdx] = useState(0);
   const { itemCount, openDrawer } = useCartStore();
   const { items: wishlistItems } = useWishlistStore();
-  const { user, isAuthenticated } = useAuthStore();
+  const { isAuthenticated } = useAuthStore();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -51,29 +50,48 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const t = setInterval(() => setAnnouncementIdx(i => (i + 1) % announcements.length), 3000);
+    return () => clearInterval(t);
+  }, []);
+
   return (
     <>
-      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white shadow-md' : 'bg-white/95 backdrop-blur-sm'}`}>
-        {/* Announcement bar */}
-        <div className="bg-luxury-black text-white text-center text-xs tracking-[0.25em] uppercase py-2 font-sans">
-          Free shipping on orders above ₹999 &nbsp;·&nbsp; Hallmark certified jewellery &nbsp;·&nbsp; 30-Day returns
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'shadow-md' : ''} bg-white`}>
+
+        {/* Announcement ticker */}
+        <div className="bg-luxury-black overflow-hidden py-2">
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={announcementIdx}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.4 }}
+              className="text-center text-xs tracking-[0.25em] uppercase font-sans text-rose-gold-300"
+            >
+              {announcements[announcementIdx]}
+            </motion.p>
+          </AnimatePresence>
         </div>
 
+        {/* Main nav row */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            {/* Mobile menu */}
+
+            {/* Mobile menu btn */}
             <button className="lg:hidden p-2 -ml-2" onClick={() => setIsMobileOpen(!isMobileOpen)}>
               {isMobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
 
             {/* Logo */}
-            <Link to="/" className="flex flex-col items-center lg:items-start">
-              <span className="font-serif text-3xl tracking-[0.35em] text-luxury-black leading-none">ZIVARA</span>
-              <span className="text-[9px] tracking-[0.55em] uppercase text-rose-gold-500 font-sans">Premium Jewellery</span>
+            <Link to="/" className="flex flex-col items-center lg:items-start shrink-0">
+              <span className="font-serif text-2xl sm:text-3xl tracking-[0.35em] text-luxury-black leading-none">ZIVARA</span>
+              <span className="text-[8px] tracking-[0.6em] uppercase text-rose-gold-500 font-sans">Premium Jewellery</span>
             </Link>
 
-            {/* Desktop Nav */}
-            <nav className="hidden lg:flex items-center gap-10 mx-auto">
+            {/* Desktop nav — centered */}
+            <nav className="hidden lg:flex items-center gap-8 mx-auto">
               {navLinks.map((link) => (
                 <div
                   key={link.label}
@@ -83,7 +101,9 @@ export default function Navbar() {
                 >
                   <Link
                     to={link.path}
-                    className="flex items-center gap-1 text-sm tracking-[0.12em] uppercase font-sans font-medium text-luxury-black hover:text-rose-gold-500 transition-colors"
+                    className={`flex items-center gap-1 text-sm font-sans font-medium transition-colors whitespace-nowrap ${
+                      link.label === 'Sale' ? 'text-red-500 hover:text-red-600' : 'text-luxury-black hover:text-rose-gold-500'
+                    }`}
                   >
                     {link.label}
                     {link.children && <ChevronDown size={13} />}
@@ -96,14 +116,14 @@ export default function Navbar() {
                           initial={{ opacity: 0, y: 8 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 8 }}
-                          transition={{ duration: 0.18 }}
-                          className="absolute top-full left-0 mt-3 w-52 bg-white shadow-xl border border-pink-100 py-2 z-50"
+                          transition={{ duration: 0.15 }}
+                          className="absolute top-full left-0 mt-3 w-52 bg-white shadow-xl border-t-2 border-rose-gold-400 py-2 z-50"
                         >
                           {link.children.map((child) => (
                             <Link
                               key={child.label}
                               to={child.path}
-                              className="block px-5 py-2.5 text-sm font-sans text-luxury-black hover:bg-pink-50 hover:text-rose-gold-500 transition-colors"
+                              className="block px-5 py-2.5 text-sm font-sans text-luxury-black hover:bg-rose-gold-50 hover:text-rose-gold-500 transition-colors"
                             >
                               {child.label}
                             </Link>
@@ -116,44 +136,47 @@ export default function Navbar() {
               ))}
             </nav>
 
-            {/* Actions */}
-            <div className="flex items-center gap-4">
-              <button onClick={() => setIsSearchOpen(true)} className="p-1.5 hover:text-rose-gold-500 transition-colors">
-                <Search size={21} />
+            {/* Action icons */}
+            <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+              <button onClick={() => setIsSearchOpen(true)} className="p-1.5 text-luxury-black hover:text-rose-gold-500 transition-colors">
+                <Search size={20} />
               </button>
-              <Link to="/wishlist" className="relative p-1.5 hover:text-rose-gold-500 transition-colors">
-                <Heart size={21} />
+              <Link to="/wishlist" className="relative p-1.5 text-luxury-black hover:text-rose-gold-500 transition-colors">
+                <Heart size={20} />
                 {wishlistItems.length > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-rose-gold-500 text-white text-[9px] rounded-full w-4 h-4 flex items-center justify-center font-sans font-bold">
+                  <span className="absolute -top-1 -right-1 bg-rose-gold-500 text-white text-[9px] rounded-full w-4 h-4 flex items-center justify-center font-bold">
                     {wishlistItems.length}
                   </span>
                 )}
               </Link>
-              <button onClick={openDrawer} className="relative p-1.5 hover:text-rose-gold-500 transition-colors">
-                <ShoppingBag size={21} />
+              {isAuthenticated() ? (
+                <Link to="/account" className="p-1.5 text-luxury-black hover:text-rose-gold-500 transition-colors">
+                  <User size={20} />
+                </Link>
+              ) : (
+                <Link to="/login" className="hidden sm:block p-1.5 text-luxury-black hover:text-rose-gold-500 transition-colors">
+                  <User size={20} />
+                </Link>
+              )}
+              <button onClick={openDrawer} className="relative p-1.5 text-luxury-black hover:text-rose-gold-500 transition-colors">
+                <ShoppingBag size={20} />
                 {itemCount > 0 && (
                   <motion.span
                     key={itemCount}
                     initial={{ scale: 0.5 }}
                     animate={{ scale: 1 }}
-                    className="absolute -top-1 -right-1 bg-rose-gold-500 text-white text-[9px] rounded-full w-4 h-4 flex items-center justify-center font-sans font-bold"
+                    className="absolute -top-1 -right-1 bg-rose-gold-500 text-white text-[9px] rounded-full w-4 h-4 flex items-center justify-center font-bold"
                   >
                     {itemCount}
                   </motion.span>
                 )}
               </button>
-              {isAuthenticated() ? (
-                <Link to="/account" className="p-1.5 hover:text-rose-gold-500 transition-colors">
-                  <User size={21} />
-                </Link>
-              ) : (
-                <Link to="/login" className="hidden sm:block text-xs font-sans font-medium uppercase tracking-widest border border-luxury-black px-4 py-2 hover:bg-luxury-black hover:text-white transition-colors">
-                  Login
-                </Link>
-              )}
             </div>
           </div>
         </div>
+
+        {/* Bottom border accent */}
+        <div className="h-px bg-gradient-to-r from-transparent via-rose-gold-300 to-transparent" />
 
         {/* Mobile Menu */}
         <AnimatePresence>
@@ -162,7 +185,7 @@ export default function Navbar() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="lg:hidden bg-white border-t border-pink-100 overflow-hidden shadow-lg"
+              className="lg:hidden bg-white border-t border-gray-100 overflow-hidden shadow-lg"
             >
               <div className="px-6 py-4 space-y-1">
                 {navLinks.map((link) => (
@@ -170,7 +193,7 @@ export default function Navbar() {
                     <Link
                       to={link.path}
                       onClick={() => setIsMobileOpen(false)}
-                      className="block py-3 text-sm tracking-[0.15em] uppercase font-sans border-b border-gray-100 text-luxury-black"
+                      className={`block py-3 text-sm font-sans border-b border-gray-100 ${link.label === 'Sale' ? 'text-red-500 font-semibold' : 'text-luxury-black'}`}
                     >
                       {link.label}
                     </Link>
@@ -179,7 +202,7 @@ export default function Navbar() {
                         key={child.label}
                         to={child.path}
                         onClick={() => setIsMobileOpen(false)}
-                        className="block py-2 pl-4 text-xs tracking-widest uppercase font-sans text-luxury-gray hover:text-rose-gold-500"
+                        className="block py-2 pl-4 text-xs font-sans text-luxury-gray hover:text-rose-gold-500"
                       >
                         {child.label}
                       </Link>
@@ -196,28 +219,10 @@ export default function Navbar() {
             </motion.div>
           )}
         </AnimatePresence>
-        {/* Category strip */}
-        <div className="hidden lg:block border-t border-gray-100">
-          <div className="flex items-center justify-center gap-8 py-2">
-            {categoryLinks.map((link) => (
-              <Link
-                key={link.label}
-                to={link.path}
-                className={`text-xs font-sans tracking-[0.15em] uppercase whitespace-nowrap transition-colors py-1 ${
-                  link.label === 'Sale'
-                    ? 'text-red-500 font-semibold hover:text-red-600'
-                    : 'text-luxury-gray hover:text-rose-gold-500'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </div>
       </header>
 
       <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
-      <div className="h-[130px]" />
+      <div className="h-[96px]" />
     </>
   );
 }

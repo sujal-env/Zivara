@@ -16,9 +16,9 @@ const categoryImages = {
 const fallback = [
   { slug: 'earrings', name: 'Earrings' },
   { slug: 'necklaces', name: 'Necklaces' },
+  { slug: 'bangles', name: 'Bangles' },
   { slug: 'rings', name: 'Rings' },
   { slug: 'bracelets', name: 'Bracelets' },
-  { slug: 'bangles', name: 'Bangles' },
   { slug: 'mangalsutra', name: 'Mangalsutra' },
   { slug: 'anklets', name: 'Anklets' },
   { slug: 'pendants', name: 'Pendants' },
@@ -37,31 +37,25 @@ export default function CategoryShowcase() {
   }));
 
   return (
-    <section className="py-10 bg-white border-b border-gray-100">
+    <section className="py-10 bg-white">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="font-serif text-2xl text-luxury-black">Shop by Category</h2>
-          <Link to="/collections" className="text-xs font-sans uppercase tracking-widest text-rose-gold-500 hover:underline">
-            View All
-          </Link>
-        </div>
+        <h2 className="font-serif text-2xl sm:text-3xl text-luxury-black text-center mb-8">Shop by Category</h2>
 
-        {/* Scrollable strip */}
-        <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
+        <div className="flex gap-4 sm:gap-6 overflow-x-auto pb-2 scrollbar-hide justify-start sm:justify-center">
           {categories.map((cat) => (
             <Link
               key={cat.slug}
               to={`/collections/${cat.slug}`}
-              className="flex-shrink-0 group flex flex-col items-center gap-2 w-20"
+              className="flex-shrink-0 group flex flex-col items-center gap-2.5"
             >
-              <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-transparent group-hover:border-rose-gold-400 transition-all duration-300 shadow-md">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 overflow-hidden rounded-xl border border-gray-100 group-hover:border-rose-gold-300 shadow-sm group-hover:shadow-luxury transition-all duration-300">
                 <img
                   src={cat.image}
                   alt={cat.name}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
               </div>
-              <span className="text-xs font-sans text-luxury-black group-hover:text-rose-gold-500 transition-colors text-center leading-tight">
+              <span className="text-xs font-sans text-luxury-charcoal group-hover:text-rose-gold-500 transition-colors text-center leading-tight font-medium">
                 {cat.name}
               </span>
             </Link>

@@ -1,5 +1,4 @@
 import { useRef } from 'react';
-import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -18,49 +17,39 @@ export default function BestSelling() {
   const products = data?.data || [];
   if (!isLoading && products.length === 0) return null;
 
-  const scroll = (dir) => {
-    scrollRef.current?.scrollBy({ left: dir * 280, behavior: 'smooth' });
-  };
+  const scroll = (dir) => scrollRef.current?.scrollBy({ left: dir * 260, behavior: 'smooth' });
 
   return (
-    <section className="py-12 bg-cream">
+    <section className="py-12 bg-white">
       <div className="max-w-7xl mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex items-center justify-between mb-8"
-        >
-          <div>
-            <p className="section-subtitle">Customer Favourites</p>
-            <h2 className="font-serif text-3xl text-luxury-black">Best Selling</h2>
-          </div>
-          <div className="flex items-center gap-3">
-            <button onClick={() => scroll(-1)} className="w-9 h-9 border border-gray-200 flex items-center justify-center hover:border-rose-gold-500 hover:text-rose-gold-500 transition-colors">
-              <ChevronLeft size={18} />
+        <div className="flex items-center justify-between mb-8">
+          <h2 className="font-serif text-2xl sm:text-3xl text-luxury-black">Best Selling Products</h2>
+          <div className="flex items-center gap-2">
+            <button onClick={() => scroll(-1)} className="w-8 h-8 border border-gray-300 flex items-center justify-center hover:border-rose-gold-400 hover:text-rose-gold-500 transition-colors">
+              <ChevronLeft size={16} />
             </button>
-            <button onClick={() => scroll(1)} className="w-9 h-9 border border-gray-200 flex items-center justify-center hover:border-rose-gold-500 hover:text-rose-gold-500 transition-colors">
-              <ChevronRight size={18} />
+            <button onClick={() => scroll(1)} className="w-8 h-8 border border-gray-300 flex items-center justify-center hover:border-rose-gold-400 hover:text-rose-gold-500 transition-colors">
+              <ChevronRight size={16} />
             </button>
-            <Link to="/collections?is_bestseller=true" className="hidden sm:block text-xs font-sans uppercase tracking-widest text-rose-gold-500 hover:underline ml-2">
-              View All
-            </Link>
           </div>
-        </motion.div>
+        </div>
 
         <div ref={scrollRef} className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
           {isLoading
-            ? Array(5).fill(0).map((_, i) => (
-                <div key={i} className="flex-shrink-0 w-56">
-                  <ProductCardSkeleton />
-                </div>
-              ))
+            ? Array(5).fill(0).map((_, i) => <div key={i} className="flex-shrink-0 w-52"><ProductCardSkeleton /></div>)
             : products.map((product, i) => (
-                <div key={product.id} className="flex-shrink-0 w-56">
+                <div key={product.id} className="flex-shrink-0 w-52">
                   <ProductCard product={product} index={i} />
                 </div>
               ))
           }
+        </div>
+
+        <div className="text-center mt-8">
+          <Link to="/collections?is_bestseller=true"
+            className="inline-block bg-rose-gold-500 text-white px-12 py-3 font-sans text-xs tracking-[0.3em] uppercase hover:bg-rose-gold-600 transition-colors">
+            VIEW ALL
+          </Link>
         </div>
       </div>
     </section>

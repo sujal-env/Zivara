@@ -19,40 +19,25 @@ export default function HomePage() {
   return (
     <div className="bg-white">
       <HeroBanner />
-
-      {/* Category strip */}
       <CategoryShowcase />
-
-      {/* New Arrivals carousel */}
       <FeaturedCollections />
-
-      {/* Best Selling carousel */}
       <BestSelling />
 
       {/* Shop by Occasion */}
-      <section className="py-14 bg-white border-t border-gray-100">
+      <section className="py-14 bg-[#f9f5f2]">
         <div className="max-w-7xl mx-auto px-4">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex items-end justify-between mb-8">
-            <div>
-              <p className="section-subtitle">Curated For You</p>
-              <h2 className="font-serif text-3xl text-luxury-black">Shop by Occasion</h2>
-            </div>
-            <Link to="/collections" className="hidden sm:flex items-center gap-2 text-xs font-sans uppercase tracking-widest text-rose-gold-500 hover:underline">
+          <div className="flex items-end justify-between mb-8">
+            <h2 className="font-serif text-2xl sm:text-3xl text-luxury-black">Shop by Occasion</h2>
+            <Link to="/collections" className="hidden sm:flex items-center gap-1.5 text-xs font-sans uppercase tracking-widest text-rose-gold-500 hover:underline">
               View All <ArrowRight size={13} />
             </Link>
-          </motion.div>
+          </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {occasionBanners.map((item, i) => (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <Link to={item.path} className="group block relative overflow-hidden aspect-[3/4]">
+              <motion.div key={item.label} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
+                <Link to={item.path} className="group block relative overflow-hidden aspect-[3/4] rounded-xl">
                   <img src={item.image} alt={item.label} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-4">
                     <p className="font-serif text-xl text-white">{item.label}</p>
                     <p className="text-white/80 text-xs font-sans mt-1 flex items-center gap-1 group-hover:gap-2 transition-all">
@@ -66,37 +51,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Trust badges */}
-      <TrustBadges />
-
       {/* Bridal Banner */}
       <section className="relative py-28 overflow-hidden">
         <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=1920&q=80" alt="Bridal collection" className="w-full h-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=1920&q=80" alt="Bridal" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/55" />
         </div>
         <div className="relative text-center px-4">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <p className="text-rose-gold-300 font-sans text-xs tracking-[0.5em] uppercase mb-4">Exclusive</p>
             <h2 className="font-serif text-4xl sm:text-6xl text-white mb-4">Bridal Collection 2025</h2>
-            <p className="text-white/70 font-sans max-w-lg mx-auto mb-8 text-base">
+            <p className="text-white/70 font-sans max-w-lg mx-auto mb-8">
               Complete bridal jewellery sets crafted for your most precious day. Hallmark-certified, every time.
             </p>
-            <Link to="/collections?occasion=bridal" className="btn-primary px-10 py-4">
-              Explore Bridal
+            <Link to="/collections?occasion=bridal" className="inline-flex items-center gap-3 border border-rose-gold-400 text-rose-gold-300 px-10 py-3.5 font-sans text-xs tracking-[0.3em] uppercase hover:bg-rose-gold-500 hover:text-white hover:border-rose-gold-500 transition-all">
+              ✦ Explore Bridal ✦
             </Link>
           </motion.div>
         </div>
       </section>
 
+      <TrustBadges />
       <Testimonials />
 
       {/* Instagram Grid */}
-      <section className="py-14 bg-cream">
+      <section className="py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-8">
             <p className="section-subtitle">@zivarajewellery</p>
-            <h2 className="font-serif text-3xl text-luxury-black">Follow Our Journey</h2>
+            <h2 className="font-serif text-2xl sm:text-3xl text-luxury-black">Follow Our Journey</h2>
           </div>
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-1">
             {[
