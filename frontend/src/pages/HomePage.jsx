@@ -1,6 +1,7 @@
 import HeroBanner from '../components/home/HeroBanner';
 import CategoryShowcase from '../components/home/CategoryShowcase';
 import FeaturedCollections from '../components/home/FeaturedCollections';
+import BestSelling from '../components/home/BestSelling';
 import TrustBadges from '../components/home/TrustBadges';
 import Testimonials from '../components/home/Testimonials';
 import { motion } from 'framer-motion';
@@ -19,34 +20,28 @@ export default function HomePage() {
     <div className="bg-white">
       <HeroBanner />
 
-      {/* Brand Statement */}
-      <section className="py-16 text-center px-4">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <p className="font-script text-6xl text-rose-gold-500 mb-5">Crafted with Love</p>
-          <p className="font-sans text-luxury-gray max-w-xl mx-auto text-base leading-relaxed">
-            Every piece of Zivara jewellery is a story of artisanal craftsmanship, ethically-sourced materials,
-            and timeless elegance. From bridal sets to everyday luxuries — find the perfect piece for every moment.
-          </p>
-        </motion.div>
-      </section>
-
-      {/* Shop by Category */}
+      {/* Category strip */}
       <CategoryShowcase />
 
+      {/* New Arrivals carousel */}
+      <FeaturedCollections />
+
+      {/* Best Selling carousel */}
+      <BestSelling />
+
       {/* Shop by Occasion */}
-      <section className="py-16 bg-cream">
+      <section className="py-14 bg-white border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex items-end justify-between mb-10">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex items-end justify-between mb-8">
             <div>
               <p className="section-subtitle">Curated For You</p>
-              <h2 className="font-serif text-3xl md:text-4xl text-luxury-black">Shop by Occasion</h2>
-              <div className="w-12 h-px bg-rose-gold-300 mt-3" />
+              <h2 className="font-serif text-3xl text-luxury-black">Shop by Occasion</h2>
             </div>
-            <Link to="/collections" className="hidden sm:flex items-center gap-2 text-sm font-sans text-rose-gold-500 hover:gap-3 transition-all uppercase tracking-widest">
-              View All <ArrowRight size={14} />
+            <Link to="/collections" className="hidden sm:flex items-center gap-2 text-xs font-sans uppercase tracking-widest text-rose-gold-500 hover:underline">
+              View All <ArrowRight size={13} />
             </Link>
           </motion.div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {occasionBanners.map((item, i) => (
               <motion.div
                 key={item.label}
@@ -57,7 +52,7 @@ export default function HomePage() {
               >
                 <Link to={item.path} className="group block relative overflow-hidden aspect-[3/4]">
                   <img src={item.image} alt={item.label} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-4">
                     <p className="font-serif text-xl text-white">{item.label}</p>
                     <p className="text-white/80 text-xs font-sans mt-1 flex items-center gap-1 group-hover:gap-2 transition-all">
@@ -71,17 +66,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* New Arrivals */}
-      <FeaturedCollections />
-
-      {/* Trust / Zivara Promise */}
+      {/* Trust badges */}
       <TrustBadges />
 
-      {/* Bridal Collection Banner */}
-      <section className="relative py-32 overflow-hidden">
+      {/* Bridal Banner */}
+      <section className="relative py-28 overflow-hidden">
         <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=1920&q=80"
-            alt="Bridal collection" className="w-full h-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=1920&q=80" alt="Bridal collection" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/55" />
         </div>
         <div className="relative text-center px-4">
@@ -101,7 +92,7 @@ export default function HomePage() {
       <Testimonials />
 
       {/* Instagram Grid */}
-      <section className="py-16 bg-cream">
+      <section className="py-14 bg-cream">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-8">
             <p className="section-subtitle">@zivarajewellery</p>

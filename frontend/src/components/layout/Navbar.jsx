@@ -7,10 +7,18 @@ import { useAuthStore } from '../../store/authStore';
 import { useWishlistStore } from '../../store/wishlistStore';
 import SearchModal from '../search/SearchModal';
 
-const navLinks = [
+const categoryLinks = [
   { label: 'New Arrivals', path: '/collections?is_new_arrival=true' },
-  {
-    label: 'Collections',
+  { label: 'Earrings', path: '/collections/earrings' },
+  { label: 'Necklaces', path: '/collections/necklaces' },
+  { label: 'Rings', path: '/collections/rings' },
+  { label: 'Bracelets', path: '/collections/bracelets' },
+  { label: 'Bangles', path: '/collections/bangles' },
+  { label: 'Mangalsutra', path: '/collections/mangalsutra' },
+  { label: 'Bridal', path: '/collections?occasion=Bridal' },
+  { label: 'Sale', path: '/collections?has_sale=true' },
+];
+const navLinks = [
     path: '/collections',
     children: [
       { label: 'Necklaces', path: '/collections/necklaces' },
@@ -185,10 +193,28 @@ export default function Navbar() {
             </motion.div>
           )}
         </AnimatePresence>
+        {/* Category strip */}
+        <div className="hidden lg:block border-t border-gray-100">
+          <div className="flex items-center justify-center gap-8 py-2">
+            {categoryLinks.map((link) => (
+              <Link
+                key={link.label}
+                to={link.path}
+                className={`text-xs font-sans tracking-[0.15em] uppercase whitespace-nowrap transition-colors py-1 ${
+                  link.label === 'Sale'
+                    ? 'text-red-500 font-semibold hover:text-red-600'
+                    : 'text-luxury-gray hover:text-rose-gold-500'
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </div>
       </header>
 
       <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
-      <div className="h-[105px]" />
+      <div className="h-[130px]" />
     </>
   );
 }

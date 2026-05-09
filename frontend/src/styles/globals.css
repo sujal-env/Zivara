@@ -68,6 +68,14 @@
   }
 
   .badge-sale {
-    @apply bg-luxury-black text-white text-xs font-sans font-medium tracking-widest uppercase px-2 py-1;
+    @apply bg-red-500 text-white text-xs font-sans font-medium tracking-widest uppercase px-2 py-1;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 }

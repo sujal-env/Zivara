@@ -54,7 +54,7 @@ export default function ProductCard({ product, index = 0 }) {
         {/* Quick Add */}
         <motion.button
           onClick={() => addItem(product.id)}
-          className="absolute bottom-0 left-0 right-0 bg-luxury-black text-white py-3 font-sans text-xs tracking-[0.15em] uppercase translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex items-center justify-center gap-2"
+          className="absolute bottom-0 left-0 right-0 bg-luxury-black text-white py-3 font-sans text-xs tracking-[0.15em] uppercase sm:translate-y-full sm:group-hover:translate-y-0 transition-transform duration-300 flex items-center justify-center gap-2"
         >
           <ShoppingBag size={14} />
           Quick Add
