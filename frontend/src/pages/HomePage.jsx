@@ -1,7 +1,11 @@
 import HeroBanner from '../components/home/HeroBanner';
+import CategoryGrid from '../components/home/CategoryGrid';
 import CategoryShowcase from '../components/home/CategoryShowcase';
 import FeaturedCollections from '../components/home/FeaturedCollections';
 import BestSelling from '../components/home/BestSelling';
+import CategoryCarousels from '../components/home/CategoryCarousels';
+import PromoBanner from '../components/home/PromoBanner';
+import WatchAndBuy from '../components/home/WatchAndBuy';
 import TrustBadges from '../components/home/TrustBadges';
 import Testimonials from '../components/home/Testimonials';
 import { motion } from 'framer-motion';
@@ -18,12 +22,31 @@ const occasionBanners = [
 export default function HomePage() {
   return (
     <div className="bg-white">
+      {/* 1. Hero slider */}
       <HeroBanner />
+
+      {/* 2. Category icon strip */}
       <CategoryShowcase />
+
+      {/* 3. Category image grid */}
+      <CategoryGrid />
+
+      {/* 4. New Arrivals carousel */}
       <FeaturedCollections />
+
+      {/* 5. Best Selling carousel */}
       <BestSelling />
 
-      {/* Shop by Occasion */}
+      {/* 6. Per-category carousels with EXPLORE ALL buttons */}
+      <CategoryCarousels />
+
+      {/* 7. Mid-page promo banner */}
+      <PromoBanner />
+
+      {/* 8. Watch & Buy video section */}
+      <WatchAndBuy />
+
+      {/* 9. Shop by Occasion */}
       <section className="py-14 bg-[#f9f5f2]">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex items-end justify-between mb-8">
@@ -51,7 +74,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Bridal Banner */}
+      {/* 10. Bridal Banner */}
       <section className="relative py-28 overflow-hidden">
         <div className="absolute inset-0">
           <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=1920&q=80" alt="Bridal" className="w-full h-full object-cover" />
@@ -64,17 +87,20 @@ export default function HomePage() {
             <p className="text-white/70 font-sans max-w-lg mx-auto mb-8">
               Complete bridal jewellery sets crafted for your most precious day. Hallmark-certified, every time.
             </p>
-            <Link to="/collections?occasion=bridal" className="inline-flex items-center gap-3 border border-rose-gold-400 text-rose-gold-300 px-10 py-3.5 font-sans text-xs tracking-[0.3em] uppercase hover:bg-rose-gold-500 hover:text-white hover:border-rose-gold-500 transition-all">
+            <Link to="/collections?occasion=Bridal" className="inline-flex items-center gap-3 border border-rose-gold-400 text-rose-gold-300 px-10 py-3.5 font-sans text-xs tracking-[0.3em] uppercase hover:bg-rose-gold-500 hover:text-white hover:border-rose-gold-500 transition-all">
               ✦ Explore Bridal ✦
             </Link>
           </motion.div>
         </div>
       </section>
 
+      {/* 11. Trust badges */}
       <TrustBadges />
+
+      {/* 12. Testimonials */}
       <Testimonials />
 
-      {/* Instagram Grid */}
+      {/* 13. Instagram Grid */}
       <section className="py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-8">

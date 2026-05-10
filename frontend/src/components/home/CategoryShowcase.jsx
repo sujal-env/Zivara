@@ -37,25 +37,24 @@ export default function CategoryShowcase() {
   }));
 
   return (
-    <section className="py-10 bg-white">
+    <section className="py-10 bg-white border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 className="font-serif text-2xl sm:text-3xl text-luxury-black text-center mb-8">Shop by Category</h2>
-
-        <div className="flex gap-4 sm:gap-6 overflow-x-auto pb-2 scrollbar-hide justify-start sm:justify-center">
+        <div className="flex gap-5 sm:gap-8 overflow-x-auto pb-2 scrollbar-hide justify-start sm:justify-center">
           {categories.map((cat) => (
             <Link
               key={cat.slug}
               to={`/collections/${cat.slug}`}
               className="flex-shrink-0 group flex flex-col items-center gap-2.5"
             >
-              <div className="w-20 h-20 sm:w-24 sm:h-24 overflow-hidden rounded-xl border border-gray-100 group-hover:border-rose-gold-300 shadow-sm group-hover:shadow-luxury transition-all duration-300">
+              {/* Circle image */}
+              <div className="w-[72px] h-[72px] sm:w-20 sm:h-20 overflow-hidden rounded-full border-2 border-transparent group-hover:border-rose-gold-400 shadow-sm transition-all duration-300">
                 <img
                   src={cat.image}
                   alt={cat.name}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
               </div>
-              <span className="text-xs font-sans text-luxury-charcoal group-hover:text-rose-gold-500 transition-colors text-center leading-tight font-medium">
+              <span className="text-[11px] font-sans text-luxury-charcoal group-hover:text-rose-gold-500 transition-colors text-center leading-tight font-medium max-w-[72px]">
                 {cat.name}
               </span>
             </Link>
