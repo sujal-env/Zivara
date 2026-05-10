@@ -1,47 +1,45 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 
 const categories = [
-  { label: 'Earrings', image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80', path: '/collections/earrings' },
-  { label: 'Necklaces', image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80', path: '/collections/necklaces' },
-  { label: 'Bangles', image: 'https://images.unsplash.com/photo-1601121141499-4b34cc13eda7?w=600&q=80', path: '/collections/bangles' },
-  { label: 'Rings', image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80', path: '/collections/rings' },
-  { label: 'Bracelets', image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80', path: '/collections/bracelets' },
-  { label: 'Mangalsutra', image: 'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=600&q=80', path: '/collections/mangalsutra' },
+  { label: 'Earrings',            image: '/earring.png',  path: '/collections/earrings' },
+  { label: 'Jhumka',              image: '/jhumka.png',  path: '/collections/jhumka' },
+  { label: 'Necklace',            image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&q=80',  path: '/collections/necklaces' },
+  { label: 'Anti Tarnish',        image: 'https://images.unsplash.com/photo-1598560917505-59a3ad559071?w=400&q=80',  path: '/collections/anti-tarnish' },
+  { label: 'Pendant',             image: '/pendant.jpeg',  path: '/collections/pendants' },
+  { label: 'Ear Studs',           image: '/earstuds.png',  path: '/collections/ear-studs' },
+  { label: 'Rings',               image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&q=80',  path: '/collections/rings' },
+  { label: 'Anklets',             image: '/anklets.jpg',  path: '/collections/anklets' },
+  { label: 'Bracelets',           image: '/bracelets.png',  path: '/collections/bracelets' },
+  { label: 'Gift Hampers',        image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&q=80',  path: '/collections/gift-hampers' },
 ];
 
 export default function CategoryGrid() {
   return (
-    <section className="py-12 bg-white">
+    <section className="py-10 bg-[#faf8f4]">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="text-center mb-8">
-          <p className="section-subtitle">Browse by Style</p>
-          <h2 className="font-serif text-2xl sm:text-3xl text-luxury-black">Shop by Category</h2>
-        </div>
+        <h2 className="font-serif text-2xl sm:text-3xl font-normal text-luxury-black text-center mb-8">
+          Shop by Category
+        </h2>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-          {categories.map((cat, i) => (
-            <motion.div
+        <div className="flex gap-5 overflow-x-auto pb-2 scrollbar-hide justify-start">
+          {categories.map((cat) => (
+            <Link
               key={cat.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.07 }}
+              to={cat.path}
+              className="flex-shrink-0 group flex flex-col items-center gap-3"
             >
-              <Link to={cat.path} className="group block relative overflow-hidden aspect-[4/5] rounded-xl">
+              <div className="w-[160px] h-[160px] sm:w-[180px] sm:h-[180px] overflow-hidden rounded-2xl shadow-sm group-hover:shadow-md transition-all duration-300">
                 <img
                   src={cat.image}
                   alt={cat.label}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5">
-                  <h3 className="font-serif text-xl sm:text-2xl text-white">{cat.label}</h3>
-                  <p className="text-white/70 text-xs font-sans mt-0.5 tracking-widest uppercase">Explore →</p>
-                </div>
-              </Link>
-            </motion.div>
+              </div>
+              <span className="text-[13px] sm:text-sm font-sans font-medium text-luxury-charcoal group-hover:text-rose-gold-600 transition-colors text-center">
+                {cat.label}
+              </span>
+            </Link>
           ))}
         </div>
       </div>

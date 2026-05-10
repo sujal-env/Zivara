@@ -1,64 +1,43 @@
 import { Link } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
-import api from '../../lib/api';
 
-const categoryImages = {
-  necklaces: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=300&q=80',
-  rings: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=300&q=80',
-  earrings: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=300&q=80',
-  bracelets: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=300&q=80',
-  bangles: 'https://images.unsplash.com/photo-1601121141499-4b34cc13eda7?w=300&q=80',
-  mangalsutra: 'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=300&q=80',
-  anklets: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=300&q=80',
-  pendants: 'https://images.unsplash.com/photo-1584307833174-a3bbb76ab367?w=300&q=80',
-};
-
-const fallback = [
-  { slug: 'earrings', name: 'Earrings' },
-  { slug: 'necklaces', name: 'Necklaces' },
-  { slug: 'bangles', name: 'Bangles' },
-  { slug: 'rings', name: 'Rings' },
-  { slug: 'bracelets', name: 'Bracelets' },
-  { slug: 'mangalsutra', name: 'Mangalsutra' },
-  { slug: 'anklets', name: 'Anklets' },
-  { slug: 'pendants', name: 'Pendants' },
+const categories = [
+  { slug: 'earrings',     name: 'Earrings',     image: '/earring.png', path: '/collections/earrings' },
+  { slug: 'jhumka',       name: 'Jhumka',       image: '/jhumka.png', path: '/collections/jhumka' },
+  { slug: 'necklaces',    name: 'Necklace',     image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=300&q=80', path: '/collections/necklaces' },
+  { slug: 'anti-tarnish', name: 'Anti Tarnish', image: 'https://images.unsplash.com/photo-1598560917505-59a3ad559071?w=300&q=80', path: '/collections/anti-tarnish' },
+  { slug: 'pendants',     name: 'Pendant',      image: '/pendant.jpeg', path: '/collections/pendants' },
+  { slug: 'ear-studs',    name: 'Ear Studs',    image: '/earstuds.png', path: '/collections/ear-studs' },
+  { slug: 'rings',        name: 'Rings',        image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=300&q=80', path: '/collections/rings' },
+  { slug: 'anklets',      name: 'Anklets',      image: '/anklets.jpg', path: '/collections/anklets' },
+  { slug: 'bracelets',    name: 'Bracelets',    image: '/bracelets.png', path: '/collections/bracelets' },
+  { slug: 'gift-hampers', name: 'Gift Hampers', image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=300&q=80', path: '/hampers' },
 ];
 
 export default function CategoryShowcase() {
-  const { data } = useQuery({
-    queryKey: ['categories'],
-    queryFn: () => api.get('/categories').then(r => r.data),
-    staleTime: 600000,
-  });
-
-  const categories = (data?.data?.length ? data.data : fallback).map(cat => ({
-    ...cat,
-    image: cat.image_url || categoryImages[cat.slug] || categoryImages.necklaces,
-  }));
-
   return (
-    <section className="py-10 bg-white border-b border-gray-100">
+    <section className="py-10 bg-white border-b border-rose-gold-100">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="flex gap-5 sm:gap-8 overflow-x-auto pb-2 scrollbar-hide justify-start sm:justify-center">
-          {categories.map((cat) => (
-            <Link
-              key={cat.slug}
-              to={`/collections/${cat.slug}`}
-              className="flex-shrink-0 group flex flex-col items-center gap-2.5"
-            >
-              {/* Circle image */}
-              <div className="w-[72px] h-[72px] sm:w-20 sm:h-20 overflow-hidden rounded-full border-2 border-transparent group-hover:border-rose-gold-400 shadow-sm transition-all duration-300">
-                <img
-                  src={cat.image}
-                  alt={cat.name}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-              </div>
-              <span className="text-[11px] font-sans text-luxury-charcoal group-hover:text-rose-gold-500 transition-colors text-center leading-tight font-medium max-w-[72px]">
-                {cat.name}
-              </span>
-            </Link>
-          ))}
+        <div className="overflow-x-auto py-3 scrollbar-hide">
+          <div className="flex gap-6 sm:gap-10 w-max px-2">
+            {categories.map((cat) => (
+              <Link
+                key={cat.slug}
+                to={cat.path}
+                className="flex-shrink-0 group flex flex-col items-center gap-3"
+              >
+                <div className="w-[100px] h-[100px] sm:w-[120px] sm:h-[120px] overflow-hidden rounded-full border-2 border-rose-gold-200 group-hover:border-rose-gold-500 shadow-md transition-all duration-300 group-hover:shadow-luxury">
+                  <img
+                    src={cat.image}
+                    alt={cat.name}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                </div>
+                <span className="text-xs sm:text-[13px] font-sans font-semibold tracking-wide text-luxury-charcoal group-hover:text-rose-gold-600 transition-colors text-center max-w-[110px]">
+                  {cat.name}
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>

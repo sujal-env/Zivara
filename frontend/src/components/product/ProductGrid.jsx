@@ -7,7 +7,7 @@ import ProductCard from './ProductCard';
 import ProductCardSkeleton from './ProductCardSkeleton';
 
 const metalTypes = ['Gold', 'Silver', 'Rose Gold', 'Platinum', 'Diamond'];
-const occasions = ['Wedding', 'Bridal', 'Engagement', 'Daily Wear', 'Festive', 'Party', 'Gift'];
+const occasions = ['Birthday', 'Anniversary', 'For Her', 'For Him', 'Festive', 'Bridal', 'Daily Wear', 'Party', 'Gift'];
 const gemstones = ['Diamond', 'Ruby', 'Emerald', 'Sapphire', 'Pearl', 'Kundan', 'Polki'];
 const sortOptions = [
   { value: 'created_at_desc', label: 'Newest First' },
@@ -30,7 +30,7 @@ function FilterSection({ title, children }) {
   );
 }
 
-export default function ProductGrid({ category }) {
+export default function ProductGrid({ category, occasion: occasionProp, gender: genderProp, limitFilters = false }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [showFilters, setShowFilters] = useState(false);
 
@@ -48,7 +48,8 @@ export default function ProductGrid({ category }) {
     category: category || getParam('category'),
     metal_type: getParam('metal_type'),
     gemstone: getParam('gemstone'),
-    occasion: getParam('occasion'),
+    occasion: occasionProp || getParam('occasion'),
+    gender: genderProp || getParam('gender'),
     price_min: getParam('price_min'),
     price_max: getParam('price_max'),
     sort: getParam('sort') || 'created_at_desc',
@@ -79,47 +80,53 @@ export default function ProductGrid({ category }) {
         </div>
       </FilterSection>
 
-      <FilterSection title="Metal Type">
-        <div className="space-y-2.5 mt-2">
-          {metalTypes.map(m => (
-            <label key={m} className="flex items-center gap-2.5 cursor-pointer">
-              <input type="radio" name="metal" value={m}
-                checked={filters.metal_type === m}
-                onChange={() => updateParam('metal_type', filters.metal_type === m ? '' : m)}
-                className="accent-rose-gold-500" />
-              <span className="text-sm font-sans text-luxury-black">{m}</span>
-            </label>
-          ))}
-        </div>
-      </FilterSection>
+      {!limitFilters && (
+        <FilterSection title="Metal Type">
+          <div className="space-y-2.5 mt-2">
+            {metalTypes.map(m => (
+              <label key={m} className="flex items-center gap-2.5 cursor-pointer">
+                <input type="radio" name="metal" value={m}
+                  checked={filters.metal_type === m}
+                  onChange={() => updateParam('metal_type', filters.metal_type === m ? '' : m)}
+                  className="accent-rose-gold-500" />
+                <span className="text-sm font-sans text-luxury-black">{m}</span>
+              </label>
+            ))}
+          </div>
+        </FilterSection>
+      )}
 
-      <FilterSection title="Occasion">
-        <div className="space-y-2.5 mt-2">
-          {occasions.map(o => (
-            <label key={o} className="flex items-center gap-2.5 cursor-pointer">
-              <input type="checkbox" value={o}
-                checked={filters.occasion === o}
-                onChange={() => updateParam('occasion', filters.occasion === o ? '' : o)}
-                className="accent-rose-gold-500" />
-              <span className="text-sm font-sans text-luxury-black">{o}</span>
-            </label>
-          ))}
-        </div>
-      </FilterSection>
+      {!limitFilters && (
+        <FilterSection title="Occasion">
+          <div className="space-y-2.5 mt-2">
+            {occasions.map(o => (
+              <label key={o} className="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" value={o}
+                  checked={filters.occasion === o}
+                  onChange={() => updateParam('occasion', filters.occasion === o ? '' : o)}
+                  className="accent-rose-gold-500" />
+                <span className="text-sm font-sans text-luxury-black">{o}</span>
+              </label>
+            ))}
+          </div>
+        </FilterSection>
+      )}
 
-      <FilterSection title="Gemstone">
-        <div className="space-y-2.5 mt-2">
-          {gemstones.map(g => (
-            <label key={g} className="flex items-center gap-2.5 cursor-pointer">
-              <input type="radio" name="gem" value={g}
-                checked={filters.gemstone === g}
-                onChange={() => updateParam('gemstone', filters.gemstone === g ? '' : g)}
-                className="accent-rose-gold-500" />
-              <span className="text-sm font-sans text-luxury-black">{g}</span>
-            </label>
-          ))}
-        </div>
-      </FilterSection>
+      {!limitFilters && (
+        <FilterSection title="Gemstone">
+          <div className="space-y-2.5 mt-2">
+            {gemstones.map(g => (
+              <label key={g} className="flex items-center gap-2.5 cursor-pointer">
+                <input type="radio" name="gem" value={g}
+                  checked={filters.gemstone === g}
+                  onChange={() => updateParam('gemstone', filters.gemstone === g ? '' : g)}
+                  className="accent-rose-gold-500" />
+                <span className="text-sm font-sans text-luxury-black">{g}</span>
+              </label>
+            ))}
+          </div>
+        </FilterSection>
+      )}
 
       {activeFilterCount > 0 && (
         <button onClick={() => setSearchParams(new URLSearchParams())}

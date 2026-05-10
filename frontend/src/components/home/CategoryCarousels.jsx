@@ -7,10 +7,16 @@ import ProductCardSkeleton from '../product/ProductCardSkeleton';
 import api from '../../lib/api';
 
 const CATEGORY_SECTIONS = [
-  { slug: 'earrings', label: 'Earrings', bg: 'bg-white' },
-  { slug: 'necklaces', label: 'Necklaces', bg: 'bg-[#f9f5f2]' },
-  { slug: 'rings', label: 'Rings', bg: 'bg-white' },
-  { slug: 'bangles', label: 'Bangles', bg: 'bg-[#f9f5f2]' },
+  { slug: 'earrings',     label: 'Earrings',            bg: 'bg-white' },
+  { slug: 'jhumka',       label: 'Jhumka',              bg: 'bg-[#f9f5f2]' },
+  { slug: 'necklaces',    label: 'Necklace',             bg: 'bg-white' },
+  { slug: 'anti-tarnish', label: 'Anti Tarnish',         bg: 'bg-[#f9f5f2]' },
+  { slug: 'pendants',     label: 'Pendant',              bg: 'bg-white' },
+  { slug: 'ear-studs',    label: 'Ear Studs',            bg: 'bg-[#f9f5f2]' },
+  { slug: 'rings',        label: 'Rings',                bg: 'bg-white' },
+  { slug: 'anklets',      label: 'Anklets',              bg: 'bg-[#f9f5f2]' },
+  { slug: 'bracelets',    label: 'Bracelets',            bg: 'bg-white' },
+  { slug: 'gift-hampers', label: 'Gift Hampers',         bg: 'bg-[#f9f5f2]' },
 ];
 
 function CategoryCarousel({ slug, label, bg }) {

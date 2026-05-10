@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Heart, ShoppingBag, User, Menu, X, ChevronDown } from 'lucide-react';
 import { useCartStore } from '../../store/cartStore';
@@ -8,10 +8,10 @@ import { useWishlistStore } from '../../store/wishlistStore';
 import SearchModal from '../search/SearchModal';
 
 const announcements = [
-  '✦ Free Shipping on orders above ₹999',
-  '✦ Hallmark Certified Jewellery',
-  '✦ Handcrafted with Timeless Elegance',
-  '✦ 30-Day Easy Returns',
+  '💎 Zivara Jewels — Crafted for Compliments',
+  '✨ Stylish Anti-Tarnish Jewelry & Gift Hampers',
+  '🚚 Free Shipping Across India on Orders Above ₹999',
+  '🎁 Flat 10% Off on Your First Order',
 ];
 
 const navLinks = [
@@ -21,15 +21,28 @@ const navLinks = [
     label: 'Collections',
     path: '/collections',
     children: [
-      { label: 'Necklaces', path: '/collections/necklaces' },
-      { label: 'Rings', path: '/collections/rings' },
-      { label: 'Earrings', path: '/collections/earrings' },
-      { label: 'Bracelets', path: '/collections/bracelets' },
-      { label: 'Bangles', path: '/collections/bangles' },
-      { label: 'Mangalsutra', path: '/collections/mangalsutra' },
+      { label: 'Earrings',               path: '/collections/earrings' },
+      { label: 'Jhumka',                 path: '/collections/jhumka' },
+      { label: 'Necklace',               path: '/collections/necklaces' },
+      { label: 'Anti Tarnish Jewellery', path: '/collections/anti-tarnish' },
+      { label: 'Pendant',                path: '/collections/pendants' },
+      { label: 'Ear Studs',              path: '/collections/ear-studs' },
+      { label: 'Rings',                  path: '/collections/rings' },
+      { label: 'Anklets',                path: '/collections/anklets' },
+      { label: 'Bracelets',              path: '/collections/bracelets' },
     ],
   },
-  { label: 'Bridal', path: '/collections?occasion=Bridal' },
+  {
+    label: 'Hampers',
+    path: '/hampers',
+    children: [
+      { label: 'Birthday Hamper',    path: '/hampers/birthday' },
+      { label: 'Anniversary Hamper', path: '/hampers/anniversary' },
+      { label: 'Festive Hamper',     path: '/hampers/festive' },
+      { label: 'For Her',            path: '/hampers/for-her' },
+      { label: 'For Him',            path: '/hampers/for-him' },
+    ],
+  },
   { label: 'Sale', path: '/collections?has_sale=true' },
   { label: 'Contact', path: '/contact' },
 ];
@@ -39,10 +52,10 @@ export default function Navbar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
-  const [announcementIdx, setAnnouncementIdx] = useState(0);
   const { itemCount, openDrawer } = useCartStore();
   const { items: wishlistItems } = useWishlistStore();
   const { isAuthenticated } = useAuthStore();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -50,29 +63,22 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    const t = setInterval(() => setAnnouncementIdx(i => (i + 1) % announcements.length), 3000);
-    return () => clearInterval(t);
-  }, []);
-
   return (
     <>
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'shadow-md' : ''} bg-white`}>
 
-        {/* Announcement ticker */}
-        <div className="bg-luxury-black overflow-hidden py-2">
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={announcementIdx}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.4 }}
-              className="text-center text-xs tracking-[0.25em] uppercase font-sans text-rose-gold-300"
-            >
-              {announcements[announcementIdx]}
-            </motion.p>
-          </AnimatePresence>
+        {/* Announcement marquee */}
+        <div className="bg-[#FDE8EE] border-b border-rose-gold-200 overflow-hidden py-2">
+          <div
+            className="flex w-max"
+            style={{ animation: 'marquee 35s linear infinite' }}
+          >
+            {[...announcements, ...announcements].map((ann, i) => (
+              <span key={i} className="text-[13px] tracking-[0.2em] font-sans text-rose-gold-700 mx-14 whitespace-nowrap">
+                {ann}
+              </span>
+            ))}
+          </div>
         </div>
 
         {/* Main nav row */}
@@ -102,7 +108,9 @@ export default function Navbar() {
                   <Link
                     to={link.path}
                     className={`flex items-center gap-1 text-sm font-sans font-medium transition-colors whitespace-nowrap ${
-                      link.label === 'Sale' ? 'text-red-500 hover:text-red-600' : 'text-luxury-black hover:text-rose-gold-500'
+                      location.pathname === link.path
+                        ? 'text-red-500'
+                        : 'text-luxury-black hover:text-red-500'
                     }`}
                   >
                     {link.label}
