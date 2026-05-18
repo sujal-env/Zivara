@@ -9,12 +9,12 @@ import Testimonials from '../components/home/Testimonials';
 import { Link } from 'react-router-dom';
 
 const occasionBanners = [
-  { label: 'Bridal',      image: '/occasion-bridal.png',      path: '/collections?occasion=Bridal' },
-  { label: 'Daily Wear',  image: '/occasion-daily-wear.png',  path: '/collections?occasion=Daily Wear' },
-  { label: 'Party Wear',  image: '/partywear.png',            path: '/collections?occasion=Party Wear' },
-  { label: 'Festive',     image: '/festive.png',              path: '/collections?occasion=Festive' },
-  { label: 'Office Wear', image: '/occasion-office-wear.png', path: '/collections?occasion=Office Wear' },
-  { label: 'Gifts',       image: '/occasion-gifts.png',       path: '/collections?occasion=Gift' },
+  { label: 'Bridal',      image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415169/zivara/occasion-bridal.jpg',      path: '/collections?occasion=Bridal' },
+  { label: 'Daily Wear',  image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415171/zivara/occasion-daily-wear.jpg',  path: '/collections?occasion=Daily Wear' },
+  { label: 'Party Wear',  image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415179/zivara/partywear.jpg',            path: '/collections?occasion=Party Wear' },
+  { label: 'Festive',     image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415152/zivara/festive.jpg',              path: '/collections?occasion=Festive' },
+  { label: 'Office Wear', image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415175/zivara/occasion-office-wear.jpg', path: '/collections?occasion=Office Wear' },
+  { label: 'Gifts',       image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415173/zivara/occasion-gifts.jpg',       path: '/collections?occasion=Gift' },
 ];
 
 export default function HomePage() {
@@ -29,16 +29,7 @@ export default function HomePage() {
       {/* 3. Category image grid */}
       <CategoryGrid />
 
-      {/* 4. New Arrivals carousel */}
-      <FeaturedCollections />
-
-      {/* 5. Best Selling carousel */}
-      <BestSelling />
-
-      {/* 6. Per-category carousels with EXPLORE ALL buttons */}
-      <CategoryCarousels />
-
-      {/* 7. Shop by Occasion */}
+      {/* 4. Shop by Occasion */}
       <section className="py-10 bg-[#faf8f4]">
         <div className="max-w-7xl mx-auto px-4">
           <h2 className="font-serif text-2xl sm:text-3xl font-normal text-luxury-black text-center mb-8">
@@ -63,11 +54,20 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 5. New Arrivals carousel */}
+      <FeaturedCollections />
+
+      {/* 6. Best Selling carousel */}
+      <BestSelling />
+
+      {/* 7. Per-category carousels with EXPLORE ALL buttons */}
+      <CategoryCarousels />
+
       {/* Bridal Banner */}
       <section className="relative overflow-hidden">
         <Link to="/collections">
           <img
-            src="/hero-banner.png"
+            src="https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415161/zivara/hero-banner.jpg"
             alt="Zivara Jewels — Crafted for Compliments"
             className="w-full object-cover object-center"
           />

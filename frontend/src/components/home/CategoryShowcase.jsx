@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom';
 
 const categories = [
-  { slug: 'earrings',     name: 'Earrings',     image: '/earring.png', path: '/collections/earrings' },
-  { slug: 'jhumka',       name: 'Jhumka',       image: '/jhumka.png', path: '/collections/jhumka' },
+  { slug: 'earrings',     name: 'Earrings',     image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415147/zivara/earring.jpg', path: '/collections/earrings' },
+  { slug: 'jhumka',       name: 'Jhumka',       image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415166/zivara/jhumka.jpg', path: '/collections/jhumka' },
   { slug: 'necklaces',    name: 'Necklace',     image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=300&q=80', path: '/collections/necklaces' },
   { slug: 'anti-tarnish', name: 'Anti Tarnish', image: 'https://images.unsplash.com/photo-1598560917505-59a3ad559071?w=300&q=80', path: '/collections/anti-tarnish' },
-  { slug: 'pendants',     name: 'Pendant',      image: '/pendant.jpeg', path: '/collections/pendants' },
-  { slug: 'ear-studs',    name: 'Ear Studs',    image: '/earstuds.png', path: '/collections/ear-studs' },
+  { slug: 'pendants',     name: 'Pendant',      image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415180/zivara/pendant.jpg', path: '/collections/pendants' },
+  { slug: 'ear-studs',    name: 'Ear Studs',    image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415149/zivara/earstuds.jpg', path: '/collections/ear-studs' },
   { slug: 'rings',        name: 'Rings',        image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=300&q=80', path: '/collections/rings' },
-  { slug: 'anklets',      name: 'Anklets',      image: '/anklets.jpg', path: '/collections/anklets' },
-  { slug: 'bracelets',    name: 'Bracelets',    image: '/bracelets.png', path: '/collections/bracelets' },
+  { slug: 'anklets',      name: 'Anklets',      image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415139/zivara/anklets.jpg', path: '/collections/anklets' },
+  { slug: 'bracelets',    name: 'Bracelets',    image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415144/zivara/bracelets.jpg', path: '/collections/bracelets' },
   { slug: 'gift-hampers', name: 'Gift Hampers', image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=300&q=80', path: '/hampers' },
 ];
 

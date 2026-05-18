@@ -4,15 +4,17 @@ import toast from 'react-hot-toast';
 import api from '../lib/api';
 import { useAuthStore } from '../store/authStore';
 
+const GOOGLE_AUTH_URL = `${import.meta.env.VITE_API_URL?.replace('/api', '') || 'https://zivara-backend.onrender.com'}/api/auth/google`;
+
 export default function RegisterPage() {
-  const { register, handleSubmit, watch, formState: { errors, isSubmitting } } = useForm();
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm();
   const { login } = useAuthStore();
   const navigate = useNavigate();
 
   const onSubmit = async (data) => {
     try {
-      const payload = { ...data };
-      if (payload.phone) payload.phone = payload.phone.replace(/\D/g, '').slice(-10);
+      const payload = { name: data.name, email: data.email, password: data.password };
+      if (data.phone) payload.phone = data.phone.replace(/\D/g, '').slice(-10);
       const res = await api.post('/auth/register', payload);
       login(res.data.data.user, res.data.data.accessToken, res.data.data.refreshToken);
       navigate('/');
@@ -28,6 +30,18 @@ export default function RegisterPage() {
         <Link to="/" className="font-serif text-3xl tracking-[0.3em] text-luxury-black block text-center mb-2">ZIVARA</Link>
         <p className="text-center text-xs tracking-[0.4em] uppercase text-rose-gold-500 font-sans mb-10">Create Account</p>
 
+        <a href={GOOGLE_AUTH_URL}
+          className="flex items-center justify-center gap-3 w-full border border-luxury-gray/30 bg-white hover:bg-gray-50 transition-colors py-3 px-4 font-sans text-sm text-luxury-black mb-6">
+          <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" className="w-5 h-5" />
+          Continue with Google
+        </a>
+
+        <div className="flex items-center gap-3 mb-6">
+          <div className="flex-1 h-px bg-luxury-gray/20" />
+          <span className="text-xs font-sans text-luxury-gray uppercase tracking-widest">or</span>
+          <div className="flex-1 h-px bg-luxury-gray/20" />
+        </div>
+
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
             <label className="block text-xs font-sans uppercase tracking-widest text-luxury-gray mb-1.5">Full Name</label>
@@ -40,8 +54,23 @@ export default function RegisterPage() {
             {errors.email && <p className="text-red-400 text-xs mt-1 font-sans">{errors.email.message}</p>}
           </div>
           <div>
-            <label className="block text-xs font-sans uppercase tracking-widest text-luxury-gray mb-1.5">Phone (optional)</label>
-            <input {...register('phone')} type="tel" className="input-field" placeholder="+91 99999 00000" />
+            <label className="block text-xs font-sans uppercase tracking-widest text-luxury-gray mb-1.5">
+              Phone Number <span className="normal-case text-luxury-gray/60">(optional)</span>
+            </label>
+            <div className="flex gap-2">
+              <span className="input-field w-14 text-center text-luxury-gray text-sm flex items-center justify-center pointer-events-none">+91</span>
+              <input
+                {...register('phone', {
+                  pattern: { value: /^\d{10}$/, message: 'Enter a valid 10-digit number' }
+                })}
+                type="tel"
+                className="input-field flex-1"
+                placeholder="10-digit mobile number"
+                maxLength={10}
+                onChange={e => e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10)}
+              />
+            </div>
+            {errors.phone && <p className="text-red-400 text-xs mt-1 font-sans">{errors.phone.message}</p>}
           </div>
           <div>
             <label className="block text-xs font-sans uppercase tracking-widest text-luxury-gray mb-1.5">Password</label>

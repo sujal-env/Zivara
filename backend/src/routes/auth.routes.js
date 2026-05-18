@@ -13,6 +13,7 @@ router.post('/send-phone-otp', ctrl.sendPhoneOTP);
 router.post('/verify-phone-otp', ctrl.verifyPhoneOTP);
 router.post('/forgot-password', ctrl.forgotPassword);
 router.post('/reset-password', ctrl.resetPassword);
+router.post('/change-password', authenticate, ctrl.changePassword);
 
 router.post('/verify-firebase-phone', ctrl.verifyFirebasePhone);
 

@@ -65,7 +65,7 @@ export default function HampersPage() {
       {/* Banner */}
       <div className="relative w-full overflow-hidden">
         <img
-          src="/gift-hampers-banner.png"
+          src="https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415158/zivara/gift-hampers-banner.jpg"
           alt="Zivara Gift Hampers"
           className="w-full object-cover object-center"
         />

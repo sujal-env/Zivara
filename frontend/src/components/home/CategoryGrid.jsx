@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom';
 
 const categories = [
-  { label: 'Earrings',            image: '/earring.png',  path: '/collections/earrings' },
-  { label: 'Jhumka',              image: '/jhumka.png',  path: '/collections/jhumka' },
+  { label: 'Earrings',            image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415147/zivara/earring.jpg',  path: '/collections/earrings' },
+  { label: 'Jhumka',              image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415166/zivara/jhumka.jpg',  path: '/collections/jhumka' },
   { label: 'Necklace',            image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&q=80',  path: '/collections/necklaces' },
   { label: 'Anti Tarnish',        image: 'https://images.unsplash.com/photo-1598560917505-59a3ad559071?w=400&q=80',  path: '/collections/anti-tarnish' },
-  { label: 'Pendant',             image: '/pendant.jpeg',  path: '/collections/pendants' },
-  { label: 'Ear Studs',           image: '/earstuds.png',  path: '/collections/ear-studs' },
+  { label: 'Pendant',             image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415180/zivara/pendant.jpg',  path: '/collections/pendants' },
+  { label: 'Ear Studs',           image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415149/zivara/earstuds.jpg',  path: '/collections/ear-studs' },
   { label: 'Rings',               image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&q=80',  path: '/collections/rings' },
-  { label: 'Anklets',             image: '/anklets.jpg',  path: '/collections/anklets' },
-  { label: 'Bracelets',           image: '/bracelets.png',  path: '/collections/bracelets' },
+  { label: 'Anklets',             image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415139/zivara/anklets.jpg',  path: '/collections/anklets' },
+  { label: 'Bracelets',           image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415144/zivara/bracelets.jpg',  path: '/collections/bracelets' },
   { label: 'Gift Hampers',        image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&q=80',  path: '/collections/gift-hampers' },
 ];
 

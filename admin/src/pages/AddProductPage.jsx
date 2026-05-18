@@ -11,6 +11,16 @@ const METAL_TYPES = ['Gold', 'Silver', 'Rose Gold', 'Platinum', 'White Gold'];
 const PURITY = ['22K', '18K', '14K', '925 Sterling', 'Pure Silver'];
 const COLOR_OPTIONS = ['Gold', 'Rose Gold', 'Silver', 'White Gold', 'Platinum', 'Yellow Gold', 'Black', 'Red', 'Blue', 'Green'];
 
+const CATEGORIES = [
+  'Earrings', 'Jhumka', 'Necklace', 'Anti Tarnish', 'Pendant',
+  'Ear Studs', 'Rings', 'Anklets', 'Bracelets', 'Gift Hampers',
+];
+
+const OCCASIONS = [
+  'Birthday', 'Anniversary', 'For Her', 'For Him', 'Festive',
+  'Bridal', 'Daily Wear', 'Party', 'Gift',
+];
+
 export default function AddProductPage() {
   const { id } = useParams();
   const isEdit = !!id;
@@ -19,6 +29,8 @@ export default function AddProductPage() {
   const [uploading, setUploading] = useState(false);
   const [productId, setProductId] = useState(id || null);
   const [variants, setVariants] = useState([]);
+  const [selectedOccasions, setSelectedOccasions] = useState([]);
+  const [selectedCategories, setSelectedCategories] = useState([]);
 
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({
     defaultValues: {
@@ -80,6 +92,14 @@ export default function AddProductPage() {
         setUploadedImages(p.images.map(img => ({ url: img.url, id: img.id, existing: true })));
       }
 
+      // Load existing occasions and categories
+      if (p.occasion) {
+        setSelectedOccasions(Array.isArray(p.occasion) ? p.occasion : p.occasion.split(',').map(o => o.trim()));
+      }
+      if (p.extra_categories) {
+        setSelectedCategories(Array.isArray(p.extra_categories) ? p.extra_categories : p.extra_categories.split(',').map(c => c.trim()));
+      }
+
       // Load existing variants
       if (p.variants?.length) {
         setVariants(p.variants.map(v => ({
@@ -101,7 +121,8 @@ export default function AddProductPage() {
       const payload = {
         ...data,
         tags: data.tags ? data.tags.split(',').map(t => t.trim()).filter(Boolean) : [],
-        occasion: data.occasion ? data.occasion.split(',').map(o => o.trim()).filter(Boolean) : [],
+        occasion: selectedOccasions,
+        extra_categories: selectedCategories,
       };
       let pid = productId;
 
@@ -271,9 +292,42 @@ export default function AddProductPage() {
               <label className="block text-xs font-medium text-gray-600 mb-1.5">Tags (comma-separated)</label>
               <input {...register('tags')} className="input" placeholder="gold, rings, wedding" />
             </div>
-            <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1.5">Occasions (comma-separated)</label>
-              <input {...register('occasion')} className="input" placeholder="wedding, festive, daily" />
+          </div>
+
+          {/* Shop by Occasion */}
+          <div>
+            <label className="block text-xs font-medium text-gray-600 mb-2">Shop by Occasion</label>
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+              {OCCASIONS.map(o => (
+                <label key={o} className={`flex items-center gap-2 px-3 py-2 rounded-lg border cursor-pointer text-sm transition-colors ${selectedOccasions.includes(o) ? 'border-primary bg-primary/10 text-primary font-medium' : 'border-gray-200 hover:border-primary/40'}`}>
+                  <input
+                    type="checkbox"
+                    className="accent-primary"
+                    checked={selectedOccasions.includes(o)}
+                    onChange={() => setSelectedOccasions(prev => prev.includes(o) ? prev.filter(x => x !== o) : [...prev, o])}
+                  />
+                  {o}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Shop by Category (extra tags) */}
+          <div>
+            <label className="block text-xs font-medium text-gray-600 mb-2">Also appears in Categories</label>
+            <p className="text-xs text-gray-400 mb-2">Select all categories this product should appear in (in addition to its main category)</p>
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+              {CATEGORIES.map(c => (
+                <label key={c} className={`flex items-center gap-2 px-3 py-2 rounded-lg border cursor-pointer text-sm transition-colors ${selectedCategories.includes(c) ? 'border-primary bg-primary/10 text-primary font-medium' : 'border-gray-200 hover:border-primary/40'}`}>
+                  <input
+                    type="checkbox"
+                    className="accent-primary"
+                    checked={selectedCategories.includes(c)}
+                    onChange={() => setSelectedCategories(prev => prev.includes(c) ? prev.filter(x => x !== c) : [...prev, c])}
+                  />
+                  {c}
+                </label>
+              ))}
             </div>
           </div>
         </div>

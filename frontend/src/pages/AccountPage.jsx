@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { User, Package, MapPin, Settings, LogOut, ShoppingBag } from 'lucide-react';
+import { User, Package, MapPin, LogOut, ShoppingBag, Eye, EyeOff } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
 import { useAuthStore } from '../store/authStore';
 import { useCartStore } from '../store/cartStore';
 import api from '../lib/api';
@@ -11,6 +13,71 @@ const tabs = [
   { id: 'profile', label: 'Profile', icon: User },
   { id: 'addresses', label: 'Addresses', icon: MapPin },
 ];
+
+function ChangePasswordForm() {
+  const [showCurrent, setShowCurrent] = useState(false);
+  const [showNew, setShowNew] = useState(false);
+  const { register, handleSubmit, reset, watch, formState: { errors, isSubmitting } } = useForm();
+
+  const onSubmit = async (data) => {
+    try {
+      await api.post('/auth/change-password', { currentPassword: data.currentPassword, newPassword: data.newPassword });
+      toast.success('Password updated successfully');
+      reset();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to update password');
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 mt-6 pt-6 border-t border-pink-100">
+      <h3 className="font-serif text-base text-luxury-black">Change Password</h3>
+      <div>
+        <label className="block text-xs font-sans uppercase tracking-widest text-luxury-gray mb-1.5">Current Password</label>
+        <div className="relative">
+          <input
+            {...register('currentPassword', { required: 'Current password required' })}
+            type={showCurrent ? 'text' : 'password'}
+            className="input-field pr-10"
+            placeholder="Your current password"
+          />
+          <button type="button" onClick={() => setShowCurrent(!showCurrent)} className="absolute right-3 top-1/2 -translate-y-1/2 text-luxury-gray">
+            {showCurrent ? <EyeOff size={16} /> : <Eye size={16} />}
+          </button>
+        </div>
+        {errors.currentPassword && <p className="text-red-400 text-xs mt-1 font-sans">{errors.currentPassword.message}</p>}
+      </div>
+      <div>
+        <label className="block text-xs font-sans uppercase tracking-widest text-luxury-gray mb-1.5">New Password</label>
+        <div className="relative">
+          <input
+            {...register('newPassword', { required: 'New password required', minLength: { value: 8, message: 'Min 8 characters' } })}
+            type={showNew ? 'text' : 'password'}
+            className="input-field pr-10"
+            placeholder="Min 8 characters"
+          />
+          <button type="button" onClick={() => setShowNew(!showNew)} className="absolute right-3 top-1/2 -translate-y-1/2 text-luxury-gray">
+            {showNew ? <EyeOff size={16} /> : <Eye size={16} />}
+          </button>
+        </div>
+        {errors.newPassword && <p className="text-red-400 text-xs mt-1 font-sans">{errors.newPassword.message}</p>}
+      </div>
+      <div>
+        <label className="block text-xs font-sans uppercase tracking-widest text-luxury-gray mb-1.5">Confirm New Password</label>
+        <input
+          {...register('confirmPassword', { validate: v => v === watch('newPassword') || 'Passwords do not match' })}
+          type="password"
+          className="input-field"
+          placeholder="Re-enter new password"
+        />
+        {errors.confirmPassword && <p className="text-red-400 text-xs mt-1 font-sans">{errors.confirmPassword.message}</p>}
+      </div>
+      <button type="submit" disabled={isSubmitting} className="btn-primary py-3 px-8 disabled:opacity-50 text-sm">
+        {isSubmitting ? 'Updating...' : 'Update Password'}
+      </button>
+    </form>
+  );
+}
 
 export default function AccountPage() {
   const [activeTab, setActiveTab] = useState('orders');
@@ -109,12 +176,13 @@ export default function AccountPage() {
           {activeTab === 'profile' && (
             <div>
               <h2 className="font-serif text-xl mb-5">My Profile</h2>
-              <div className="bg-white shadow-card p-6 space-y-4">
-                <div className="grid sm:grid-cols-2 gap-4 text-sm font-sans">
-                  <div><p className="text-xs text-luxury-gray uppercase tracking-widest mb-1">Name</p><p className="text-luxury-black">{user?.name}</p></div>
-                  <div><p className="text-xs text-luxury-gray uppercase tracking-widest mb-1">Email</p><p className="text-luxury-black">{user?.email}</p></div>
+              <div className="bg-white shadow-card p-6">
+                <div className="grid sm:grid-cols-2 gap-4 text-sm font-sans mb-2">
+                  <div><p className="text-xs text-luxury-gray uppercase tracking-widest mb-1">Name</p><p className="text-luxury-black">{user?.name || '—'}</p></div>
+                  <div><p className="text-xs text-luxury-gray uppercase tracking-widest mb-1">Email</p><p className="text-luxury-black">{user?.email || '—'}</p></div>
+                  <div><p className="text-xs text-luxury-gray uppercase tracking-widest mb-1">Phone</p><p className="text-luxury-black">{user?.phone ? `+91 ${user.phone}` : '—'}</p></div>
                 </div>
-                <p className="text-xs text-luxury-gray font-sans italic">Profile editing coming soon.</p>
+                <ChangePasswordForm />
               </div>
             </div>
           )}

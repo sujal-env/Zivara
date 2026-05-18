@@ -286,4 +286,22 @@ const verifyFirebasePhone = async (req, res, next) => {
   });
 };
 
-module.exports = { register, login, refreshToken, logout, sendOTP, verifyOTP, sendPhoneOTP, verifyPhoneOTP, forgotPassword, resetPassword, googleCallback, verifyFirebasePhone };
+const changePassword = async (req, res, next) => {
+  const { currentPassword, newPassword } = req.body;
+  if (!currentPassword || !newPassword) return next(createError(400, 'Current and new password required'));
+  if (newPassword.length < 8) return next(createError(400, 'New password must be at least 8 characters'));
+
+  const { rows } = await query('SELECT * FROM users WHERE id = $1', [req.user.id]);
+  const user = rows[0];
+  if (!user.password_hash) return next(createError(400, 'No password set. Use forgot password to set one.'));
+
+  const isMatch = await bcrypt.compare(currentPassword, user.password_hash);
+  if (!isMatch) return next(createError(401, 'Current password is incorrect'));
+
+  const hash = await bcrypt.hash(newPassword, 10);
+  await query('UPDATE users SET password_hash = $1 WHERE id = $2', [hash, user.id]);
+
+  res.json({ success: true, message: 'Password updated successfully' });
+};
+
+module.exports = { register, login, refreshToken, logout, sendOTP, verifyOTP, sendPhoneOTP, verifyPhoneOTP, forgotPassword, resetPassword, changePassword, googleCallback, verifyFirebasePhone };
