@@ -22,7 +22,17 @@ export default function LoginPage() {
       navigate('/');
       toast.success(`Welcome back, ${res.data.data.user.name}!`);
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Login failed');
+      const msg = err.response?.data?.message || 'Login failed';
+      const status = err.response?.status;
+      if (status === 404) {
+        toast.error(msg, {
+          duration: 4000,
+          icon: '👤',
+        });
+        setTimeout(() => navigate('/register'), 2500);
+      } else {
+        toast.error(msg);
+      }
     }
   };
 

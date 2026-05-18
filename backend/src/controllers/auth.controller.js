@@ -41,7 +41,8 @@ const login = async (req, res, next) => {
 
   const { rows } = await query('SELECT * FROM users WHERE email = $1 AND is_active = true', [email.toLowerCase()]);
   const user = rows[0];
-  if (!user || !user.password_hash) return next(createError(401, 'Invalid email or password'));
+  if (!user) return next(createError(404, 'No account found with this email. Please sign up first.'));
+  if (!user.password_hash) return next(createError(401, 'This account uses Google Sign-In. Please use "Continue with Google" to sign in.'));
 
   const isMatch = await bcrypt.compare(password, user.password_hash);
   if (!isMatch) return next(createError(401, 'Invalid email or password'));
