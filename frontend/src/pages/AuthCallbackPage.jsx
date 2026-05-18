@@ -74,18 +74,20 @@ export default function AuthCallbackPage() {
             </div>
             <div>
               <label className="block text-xs font-sans uppercase tracking-widest text-luxury-gray mb-1.5">
-                Phone Number <span className="normal-case text-luxury-gray/60">(optional)</span>
+                Phone Number
               </label>
               <div className="flex gap-2">
                 <span className="input-field w-14 text-center text-luxury-gray text-sm flex items-center justify-center pointer-events-none">+91</span>
                 <input
                   {...register('phone', {
+                    required: 'Phone number is required',
                     pattern: { value: /^\d{10}$/, message: 'Enter a valid 10-digit number' }
                   })}
                   type="tel"
                   className="input-field flex-1"
                   placeholder="10-digit mobile number"
                   maxLength={10}
+                  autoComplete="off"
                   onChange={e => e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10)}
                 />
               </div>
