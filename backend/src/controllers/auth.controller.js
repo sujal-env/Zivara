@@ -14,13 +14,20 @@ const register = async (req, res, next) => {
   const { email, password, name, phone } = req.body;
   if (!email || !password || !name) return next(createError(400, 'Email, password, and name are required'));
 
-  const existing = await query('SELECT id FROM users WHERE email = $1', [email]);
+  const normalizedEmail = email.toLowerCase();
+  const existing = await query('SELECT id FROM users WHERE email = $1', [normalizedEmail]);
   if (existing.rows[0]) return next(createError(409, 'Email already registered'));
+
+  const cleanedPhone = phone ? phone.replace(/\D/g, '').slice(-10) : null;
+  if (cleanedPhone) {
+    const phoneConflict = await query('SELECT id FROM users WHERE phone = $1', [cleanedPhone]);
+    if (phoneConflict.rows[0]) return next(createError(409, 'Phone number already registered'));
+  }
 
   const passwordHash = await bcrypt.hash(password, 10);
   const { rows } = await query(
     'INSERT INTO users (email, password_hash, name, phone) VALUES ($1, $2, $3, $4) RETURNING *',
-    [email.toLowerCase(), passwordHash, name, phone]
+    [normalizedEmail, passwordHash, name, cleanedPhone]
   );
 
   const user = rows[0];

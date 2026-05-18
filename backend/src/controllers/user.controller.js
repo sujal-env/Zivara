@@ -10,13 +10,30 @@ const getProfile = async (req, res) => {
 };
 
 const updateProfile = async (req, res, next) => {
-  const { name, phone } = req.body;
+  const { name, phone, password } = req.body;
   if (!name) return next(createError(400, 'Name required'));
+
+  const cleanedPhone = phone ? phone.replace(/\D/g, '').slice(-10) : null;
+
+  if (cleanedPhone) {
+    const conflict = await query(
+      'SELECT id FROM users WHERE phone = $1 AND id != $2',
+      [cleanedPhone, req.user.id]
+    );
+    if (conflict.rows[0]) return next(createError(409, 'Phone number already in use by another account'));
+  }
 
   const { rows } = await query(
     'UPDATE users SET name = $1, phone = $2, updated_at = NOW() WHERE id = $3 RETURNING *',
-    [name, phone || null, req.user.id]
+    [name, cleanedPhone, req.user.id]
   );
+
+  if (password) {
+    if (password.length < 8) return next(createError(400, 'Password must be at least 8 characters'));
+    const hash = await bcrypt.hash(password, 10);
+    await query('UPDATE users SET password_hash = $1 WHERE id = $2', [hash, req.user.id]);
+  }
+
   res.json({ success: true, data: sanitizeUser(rows[0]) });
 };
 

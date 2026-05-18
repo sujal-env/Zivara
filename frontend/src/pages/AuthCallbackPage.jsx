@@ -26,7 +26,7 @@ export default function AuthCallbackPage() {
         useAuthStore.getState().setTokens(token, refresh);
         const { data } = await api.get('/users/me');
         login(data.data, token, refresh);
-        if (!data.data.phone || !data.data.password_hash) {
+        if (!data.data.phone) {
           setValue('name', data.data.name || '');
           setNeedsProfile(true);
         } else {
