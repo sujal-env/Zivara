@@ -48,6 +48,7 @@ api.interceptors.response.use(
 
       try {
         const refreshToken = useAuthStore.getState().refreshToken;
+        if (!refreshToken) throw new Error('No refresh token');
         const { data } = await axios.post(`${api.defaults.baseURL}/auth/refresh-token`, { refreshToken });
         useAuthStore.getState().setTokens(data.data.accessToken, data.data.refreshToken);
         processQueue(null, data.data.accessToken);
@@ -56,6 +57,7 @@ api.interceptors.response.use(
       } catch (refreshError) {
         processQueue(refreshError, null);
         useAuthStore.getState().logout();
+        window.location.href = '/login';
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;
