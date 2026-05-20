@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { useQuery } from '@tanstack/react-query';
@@ -24,22 +24,34 @@ export default function CheckoutPage() {
   const [selectedAddressId, setSelectedAddressId] = useState(null);
   const [paymentMethod, setPaymentMethod] = useState('razorpay');
   const [loading, setLoading] = useState(false);
+  const [showAddressForm, setShowAddressForm] = useState(false);
   const navigate = useNavigate();
   const { user } = useAuthStore();
   const { items, subtotal, appliedCoupon, clearLocalCart } = useCartStore();
-  const { register, handleSubmit, formState: { errors } } = useForm();
+  const { register, handleSubmit, reset, formState: { errors } } = useForm();
 
   const { data: addressData, refetch } = useQuery({
     queryKey: ['addresses'],
     queryFn: () => api.get('/users/me/addresses').then(r => r.data),
+    onSuccess: (data) => {
+      if (!data?.data?.length) setShowAddressForm(true);
+    },
   });
 
   const addresses = addressData?.data || [];
 
   const addAddress = async (formData) => {
-    await api.post('/users/me/addresses', { ...formData, is_default: true });
-    await refetch();
-    toast.success('Address saved');
+    try {
+      const res = await api.post('/users/me/addresses', { ...formData, is_default: true });
+      const newId = res.data.data?.id;
+      await refetch();
+      if (newId) setSelectedAddressId(newId);
+      setShowAddressForm(false);
+      reset();
+      toast.success('Address saved');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to save address');
+    }
   };
 
   const placeOrder = async () => {
@@ -140,9 +152,12 @@ export default function CheckoutPage() {
                 </label>
               ))}
 
-              <details className="mt-4">
-                <summary className="cursor-pointer text-sm font-sans text-rose-gold-500 hover:underline mb-4">+ Add New Address</summary>
-                <form onSubmit={handleSubmit(addAddress)} className="grid grid-cols-2 gap-3 mt-4">
+              <button type="button" onClick={() => setShowAddressForm(v => !v)}
+                className="text-sm font-sans text-rose-gold-500 hover:underline mb-4 mt-4 block">
+                {showAddressForm ? '− Hide Form' : '+ Add New Address'}
+              </button>
+              {showAddressForm && (
+                <form onSubmit={handleSubmit(addAddress)} className="grid grid-cols-2 gap-3 mt-2">
                   <input {...register('name', { required: true })} placeholder="Full Name" className="input-field col-span-2" />
                   <input {...register('phone', { required: true })} placeholder="Phone Number" className="input-field" />
                   <input {...register('pincode', { required: true })} placeholder="Pincode" className="input-field" />
@@ -152,7 +167,7 @@ export default function CheckoutPage() {
                   <input {...register('state', { required: true })} placeholder="State" className="input-field" />
                   <button type="submit" className="btn-primary col-span-2 py-3">Save Address</button>
                 </form>
-              </details>
+              )}
 
               <button onClick={() => { if (!selectedAddressId) return toast.error('Select address'); setStep(1); }}
                 className="btn-primary w-full mt-6 py-4">Continue to Payment</button>
