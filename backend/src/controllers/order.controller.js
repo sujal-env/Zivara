@@ -119,12 +119,16 @@ const createOrder = async (req, res, next) => {
     // Razorpay order (for online payments)
     let razorpayOrder = null;
     if (payment_method !== 'cod') {
-      razorpayOrder = await razorpay.orders.create({
-        amount: Math.round(total * 100),
-        currency: 'INR',
-        receipt: orderNumber,
-        notes: { orderId: order.id },
-      });
+      try {
+        razorpayOrder = await razorpay.orders.create({
+          amount: Math.round(total * 100),
+          currency: 'INR',
+          receipt: orderNumber,
+          notes: { orderId: order.id },
+        });
+      } catch (rzpErr) {
+        throw createError(502, `Payment gateway error: ${rzpErr.error?.description || rzpErr.message || 'Razorpay unavailable'}`);
+      }
       await client.query('UPDATE orders SET razorpay_order_id = $1 WHERE id = $2', [razorpayOrder.id, order.id]);
     } else {
       await client.query('UPDATE orders SET status = $1, payment_status = $2 WHERE id = $3', ['confirmed', 'pending', order.id]);
