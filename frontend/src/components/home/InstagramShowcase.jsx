@@ -26,7 +26,9 @@ export default function InstagramShowcase() {
     retry: false,
   });
 
-  const posts = data?.configured && data?.data?.length ? data.data : FALLBACK_POSTS;
+  const posts = data?.configured && data?.data?.length
+    ? data.data.map(p => ({ ...p, url: p.url?.startsWith('/api') ? `${import.meta.env.VITE_API_URL?.replace('/api', '')}${p.url}` : p.url }))
+    : FALLBACK_POSTS;
 
   return (
     <section className="py-10 bg-[#FAF8F5] border-t border-b border-rose-gold-100">
@@ -83,6 +85,13 @@ export default function InstagramShowcase() {
                   <InstagramIcon size={20} />
                 </span>
               </div>
+              {post.isReel && (
+                <div className="absolute top-2 right-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" className="w-4 h-4 drop-shadow">
+                    <path d="M4 6.75A2.75 2.75 0 016.75 4h10.5A2.75 2.75 0 0120 6.75v10.5A2.75 2.75 0 0117.25 20H6.75A2.75 2.75 0 014 17.25V6.75zm8 1.5a.75.75 0 00-.75.75v6a.75.75 0 001.154.633l4.5-3a.75.75 0 000-1.266l-4.5-3A.75.75 0 0012 8.25z"/>
+                  </svg>
+                </div>
+              )}
             </a>
           ))}
         </div>

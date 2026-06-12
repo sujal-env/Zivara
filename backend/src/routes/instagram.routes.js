@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 let cache = { posts: null, fetchedAt: 0 };
-const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
+const CACHE_TTL = 10 * 60 * 1000;
 
 router.get('/posts', async (req, res) => {
   const feedUrl = process.env.BEHOLD_FEED_URL;
@@ -21,21 +21,45 @@ router.get('/posts', async (req, res) => {
 
     const posts = (json.posts || [])
       .slice(0, 6)
-      .map(p => ({
-        id: p.id,
-        permalink: p.permalink,
-        // For videos/reels use thumbnailUrl, for images use sizes.medium
-        url: p.mediaType === 'VIDEO'
+      .map(p => {
+        const rawUrl = p.mediaType === 'VIDEO'
           ? (p.thumbnailUrl || p.sizes?.medium?.mediaUrl)
-          : (p.sizes?.medium?.mediaUrl || p.mediaUrl),
-        caption: p.prunedCaption || p.caption || '',
-        isReel: p.isReel || false,
-      }));
+          : (p.sizes?.medium?.mediaUrl || p.mediaUrl);
+        return {
+          id: p.id,
+          permalink: p.permalink,
+          url: rawUrl ? `/api/instagram/proxy-image?url=${encodeURIComponent(rawUrl)}` : null,
+          caption: p.prunedCaption || p.caption || '',
+          isReel: p.isReel || false,
+        };
+      })
+      .filter(p => p.url);
 
     cache = { posts, fetchedAt: Date.now() };
     res.json({ data: posts, configured: true });
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'Failed to fetch Instagram posts' });
+  }
+});
+
+// Proxy Instagram CDN images to avoid CORS blocks
+router.get('/proxy-image', async (req, res) => {
+  const { url } = req.query;
+  if (!url) return res.status(400).end();
+
+  try {
+    const response = await fetch(decodeURIComponent(url), {
+      headers: { 'User-Agent': 'Mozilla/5.0' },
+    });
+    if (!response.ok) return res.status(response.status).end();
+
+    const contentType = response.headers.get('content-type') || 'image/jpeg';
+    res.setHeader('Content-Type', contentType);
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    const buffer = await response.arrayBuffer();
+    res.send(Buffer.from(buffer));
+  } catch {
+    res.status(500).end();
   }
 });
 
