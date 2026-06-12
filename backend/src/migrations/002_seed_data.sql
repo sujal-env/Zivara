@@ -12,7 +12,7 @@ ON CONFLICT (slug) DO NOTHING;
 
 -- Admin user (password: Sujal@2257)
 INSERT INTO users (email, password_hash, name, role, is_verified) VALUES
-  ('csujal155@gmail.com', '$2a$10$0uIWaNpkuW.3ouGWj6mCQenaT6NXSIwOQrZqUwyGK6b3mrJhd7E4S', 'Zivara Admin', 'admin', true)
+  ('jewelsbyzivara@gmail.com', '$2a$10$0uIWaNpkuW.3ouGWj6mCQenaT6NXSIwOQrZqUwyGK6b3mrJhd7E4S', 'Zivara Admin', 'admin', true)
 ON CONFLICT (email) DO NOTHING;
 
 -- Sample banners

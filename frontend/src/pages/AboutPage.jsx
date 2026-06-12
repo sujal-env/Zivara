@@ -51,7 +51,7 @@ export default function AboutPage() {
               the grandeur of fine jewellery to every Indian household — without compromise on quality or ethics.
             </p>
             <p className="font-sans text-sm text-luxury-gray leading-relaxed mb-6">
-              From a single workshop with three craftsmen, we have grown into a brand trusted by over 50,000 families
+              From a single workshop with three craftsmen, we have grown into a brand trusted by over 1,000 families
               across India. Yet our philosophy remains the same: every piece of Zivara jewellery is a story waiting
               to be passed down through generations.
             </p>

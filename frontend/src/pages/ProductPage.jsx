@@ -240,7 +240,7 @@ export default function ProductPage() {
             {product.compare_price && (
               <span className="text-xl text-luxury-gray line-through font-sans">₹{parseFloat(product.compare_price).toLocaleString('en-IN')}</span>
             )}
-            {discount > 0 && <span className="text-rose-gold-500 font-sans text-base">Save {discount}%</span>}
+            {discount > 0 && <span className="bg-rose-gold-500 text-white font-sans text-xs font-semibold px-3 py-1 rounded-full tracking-wide">Save {discount}%</span>}
           </div>
 
           {/* Metal & Details */}
@@ -408,8 +408,7 @@ export default function ProductPage() {
           <div className="space-y-3 pt-5 border-t border-pink-100">
             {[
               { icon: Shield, text: 'BIS Hallmark Certified — 100% Genuine' },
-              { icon: Truck, text: 'Free delivery on orders ₹999+' },
-              { icon: RefreshCw, text: '30-day easy returns & exchange' },
+              { icon: Truck, text: 'Free delivery on orders ₹1299+' },
             ].map(({ icon: Icon, text }) => (
               <div key={text} className="flex items-center gap-3 text-sm text-luxury-gray font-sans">
                 <Icon size={16} className="text-rose-gold-400 flex-shrink-0" />

@@ -6,7 +6,7 @@ const createError = (status, msg) => { const e = new Error(msg); e.statusCode = 
 
 const getProducts = async (req, res) => {
   const {
-    category, metal_type, gemstone, occasion, tags,
+    category, metal_type, metal_color, gemstone, occasion, tags, product_style,
     price_min, price_max, is_featured, is_new_arrival, is_bestseller,
     sort = 'created_at_desc', search,
     page = 1, limit = 24,
@@ -18,24 +18,56 @@ const getProducts = async (req, res) => {
   let paramIdx = 1;
 
   if (category) {
-    conditions.push(`c.slug = $${paramIdx++}`);
-    params.push(category);
+    const slugs = category.split(',').map(s => s.trim()).filter(Boolean);
+    if (slugs.length === 1) {
+      conditions.push(`c.slug = $${paramIdx++}`);
+      params.push(slugs[0]);
+    } else {
+      conditions.push(`c.slug = ANY($${paramIdx++})`);
+      params.push(slugs);
+    }
   }
   if (metal_type) {
     conditions.push(`p.metal_type = $${paramIdx++}`);
     params.push(metal_type);
+  }
+  if (metal_color) {
+    const colors = metal_color.split(',').map(s => s.trim()).filter(Boolean);
+    if (colors.length === 1) {
+      conditions.push(`EXISTS (SELECT 1 FROM product_variants pv WHERE pv.product_id = p.id AND pv.color ILIKE $${paramIdx++})`);
+      params.push(colors[0]);
+    } else {
+      conditions.push(`EXISTS (SELECT 1 FROM product_variants pv WHERE pv.product_id = p.id AND pv.color ILIKE ANY($${paramIdx++}))`);
+      params.push(colors);
+    }
   }
   if (gemstone) {
     conditions.push(`p.gemstone ILIKE $${paramIdx++}`);
     params.push(`%${gemstone}%`);
   }
   if (occasion) {
-    conditions.push(`p.occasion @> $${paramIdx++}`);
-    params.push(`{${occasion}}`);
+    const occ = occasion.split(',').map(s => s.trim()).filter(Boolean);
+    if (occ.length === 1) {
+      conditions.push(`p.occasion @> $${paramIdx++}`);
+      params.push(`{${occ[0]}}`);
+    } else {
+      conditions.push(`(${occ.map(() => `p.occasion @> $${paramIdx++}`).join(' OR ')})`);
+      occ.forEach(o => params.push(`{${o}}`));
+    }
   }
   if (tags) {
     conditions.push(`p.tags @> $${paramIdx++}`);
     params.push(`{${tags}}`);
+  }
+  if (product_style) {
+    const styles = product_style.split(',').map(s => s.trim()).filter(Boolean);
+    if (styles.length === 1) {
+      conditions.push(`p.product_style = $${paramIdx++}`);
+      params.push(styles[0]);
+    } else {
+      conditions.push(`p.product_style = ANY($${paramIdx++})`);
+      params.push(styles);
+    }
   }
   if (price_min) {
     conditions.push(`p.price >= $${paramIdx++}`);
@@ -56,14 +88,12 @@ const getProducts = async (req, res) => {
   const whereClause = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
 
   const sortMap = {
+    relevance: 'p.is_bestseller DESC, p.is_featured DESC, p.created_at DESC',
     price_asc: 'p.price ASC',
     price_desc: 'p.price DESC',
-    newest: 'p.created_at DESC',
-    rating: 'p.average_rating DESC',
-    popular: 'p.review_count DESC',
     created_at_desc: 'p.created_at DESC',
   };
-  const orderBy = sortMap[sort] || 'p.created_at DESC';
+  const orderBy = sortMap[sort] || sortMap.relevance;
 
   const countResult = await query(
     `SELECT COUNT(*) FROM products p LEFT JOIN categories c ON p.category_id = c.id ${whereClause}`,
@@ -73,7 +103,7 @@ const getProducts = async (req, res) => {
 
   const result = await query(
     `SELECT p.id, p.name, p.slug, p.price, p.compare_price, p.metal_type, p.gemstone,
-            p.average_rating, p.review_count, p.stock_quantity, p.is_featured,
+            p.product_style, p.average_rating, p.review_count, p.stock_quantity, p.is_featured,
             p.is_new_arrival, p.is_bestseller,
             c.name as category_name, c.slug as category_slug,
             (SELECT url FROM product_images WHERE product_id = p.id AND is_primary = true LIMIT 1) as primary_image

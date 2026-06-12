@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Truck, MessageCircle, CreditCard, ShieldCheck } from 'lucide-react';
 
 const badges = [
-  { icon: Truck, title: 'Free Shipping', desc: 'Fast and secure delivery across India with premium packaging.' },
+  { icon: Truck, title: 'Free Shipping', desc: 'Free delivery on all orders above ₹1299 across India with premium packaging.' },
   { icon: MessageCircle, title: '24/7 Support', desc: 'Dedicated customer support available anytime for your assistance.' },
   { icon: CreditCard, title: 'Secure Payments', desc: '100% safe checkout with trusted payment gateways and encryption.' },
   { icon: ShieldCheck, title: 'Trusted Quality', desc: 'Handpicked premium jewellery crafted with elegance and perfection.' },

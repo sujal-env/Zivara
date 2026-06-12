@@ -2,12 +2,13 @@ import { useRef } from 'react';
 import { Star } from 'lucide-react';
 
 const reviews = [
-  { name: 'Priya Sharma', rating: 5, text: 'Beautiful quality jewellery. Loved the finishing and premium look.', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80' },
-  { name: 'Sneha Patel', rating: 5, text: 'Very lightweight and stylish jewellery. Totally worth the price.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80' },
-  { name: 'Meera Nair', rating: 5, text: 'Received many compliments after wearing. Loved the design.', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80' },
-  { name: 'Aarushi', rating: 5, text: 'Looks premium and worth the price. Packaging was also beautiful.', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80' },
-  { name: 'Ritika', rating: 5, text: 'Amazing collection and fast delivery. Looks elegant in real.', avatar: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80' },
-  { name: 'Ananya Singh', rating: 5, text: 'The gold bangles are exactly as shown. Worth every rupee!', avatar: 'https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?w=80' },
+  { name: 'Sneha Patel',   location: 'Ahmedabad', rating: 5, text: 'Very lightweight and stylish. Totally worth the price — packaging was gorgeous too.',              photo: '/avatar-sneha.jpg' },
+  { name: 'Ayush',         location: 'Delhi',     rating: 5, text: 'Got this as a gift for my sister and she absolutely loved it. Quality is top notch!',              photo: '/avatar-aman.jpg' },
+  { name: 'Vanshika',      location: 'Kanpur',    rating: 5, text: 'The choker necklace is stunning in real life. Looks even better than the photos!',                 photo: '/avatar-vanshika.jpg' },
+  { name: 'Meera Nair',    location: 'Noida',     rating: 5, text: 'Received so many compliments! The pendant necklace looks even better in person.',                  photo: null, initials: 'MN', bg: '#C9D8B6' },
+  { name: 'Aman',          location: 'Ranchi',    rating: 5, text: "Ordered for my girlfriend's birthday — she was thrilled! Fast delivery and great packaging.",       photo: '/avatar-ayush.jpg' },
+  { name: 'Ritika Joshi',  location: 'Bengaluru', rating: 5, text: 'Amazing collection and fast delivery. The earrings are so elegant in real life!',                  photo: null, initials: 'RJ', bg: '#F5DEB3' },
+  { name: 'Ananya Singh',  location: 'Lucknow',   rating: 5, text: 'Anti-tarnish quality is real — wore it daily for weeks and it still shines like new!',             photo: null, initials: 'AS', bg: '#FFD1DC' },
 ];
 
 function StarRow({ count }) {
@@ -20,29 +21,38 @@ function StarRow({ count }) {
   );
 }
 
+function Avatar({ review }) {
+  if (review.photo) {
+    return <img src={review.photo} alt={review.name} className="w-11 h-11 rounded-full object-cover flex-shrink-0 ring-2 ring-rose-gold-200" />;
+  }
+  return (
+    <div className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 font-sans font-bold text-sm ring-2 ring-rose-gold-200"
+      style={{ background: review.bg, color: '#5a3e2b' }}>
+      {review.initials}
+    </div>
+  );
+}
+
 export default function Testimonials() {
   const scrollRef = useRef(null);
 
   return (
     <section className="py-16 bg-[#f9f5f2]">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 className="font-serif text-2xl sm:text-3xl text-luxury-black text-center mb-8">What our customers say</h2>
+        <h2 className="font-serif text-2xl sm:text-3xl text-luxury-black text-center mb-2">What our customers say</h2>
+        <p className="text-center text-luxury-gray font-sans text-sm mb-8">Real reviews from real Zivara customers</p>
 
-        {/* Google rating card */}
-        <div className="max-w-sm mx-auto bg-white rounded-2xl p-6 shadow-sm mb-10 text-center border border-gray-100">
-          <p className="font-sans text-base font-semibold mb-1">
-            <span className="text-blue-500">G</span>
-            <span className="text-red-500">o</span>
-            <span className="text-amber-400">o</span>
-            <span className="text-blue-500">g</span>
-            <span className="text-green-500">l</span>
-            <span className="text-red-500">e</span>
-            <span className="text-luxury-black"> Rating</span>
-          </p>
-          <div className="flex items-center justify-center gap-2 mt-1">
-            <span className="font-sans font-bold text-luxury-black text-lg">4.9</span>
-            <StarRow count={5} />
-            <span className="text-xs text-luxury-gray font-sans">1,000+ reviews</span>
+        {/* Rating summary card */}
+        <div className="max-w-xs mx-auto bg-white rounded-2xl p-5 shadow-sm mb-10 border border-gray-100">
+          <div className="flex items-center gap-4">
+            <div className="text-center">
+              <p className="font-sans font-bold text-luxury-black text-4xl leading-none">4.8</p>
+              <p className="text-xs text-luxury-gray font-sans mt-1">out of 5</p>
+            </div>
+            <div className="flex-1">
+              <StarRow count={5} />
+              <p className="font-sans text-xs text-luxury-gray mt-1.5 leading-snug">Based on verified purchases</p>
+            </div>
           </div>
         </div>
 
@@ -51,13 +61,14 @@ export default function Testimonials() {
           {reviews.map((r, i) => (
             <div key={i} className="flex-shrink-0 w-64 bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-luxury transition-shadow duration-300">
               <div className="flex items-center gap-3 mb-3">
-                <img src={r.avatar} alt={r.name} className="w-10 h-10 rounded-full object-cover" />
+                <Avatar review={r} />
                 <div>
                   <p className="font-sans font-semibold text-sm text-luxury-black">{r.name}</p>
+                  <p className="font-sans text-xs text-luxury-gray">{r.location}</p>
                   <StarRow count={r.rating} />
                 </div>
               </div>
-              <p className="font-sans text-sm text-luxury-gray leading-relaxed">{r.text}</p>
+              <p className="font-sans text-sm text-luxury-gray leading-relaxed">"{r.text}"</p>
             </div>
           ))}
         </div>
@@ -65,3 +76,4 @@ export default function Testimonials() {
     </section>
   );
 }
+

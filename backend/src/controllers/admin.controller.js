@@ -105,7 +105,7 @@ const adminCreateProduct = async (req, res, next) => {
     name, description, short_description, price, compare_price, cost_price,
     metal_type, metal_purity, gemstone, gemstone_carat, weight_grams,
     category_id, is_active = true, is_featured = false, is_new_arrival = false, is_bestseller = false,
-    tags, occasion, stock_quantity, low_stock_threshold = 5, meta_title, meta_description,
+    tags, occasion, stock_quantity, low_stock_threshold = 5, meta_title, meta_description, product_style,
   } = req.body;
 
   if (!name || !price) return next(createError(400, 'Name and price required'));
@@ -116,13 +116,13 @@ const adminCreateProduct = async (req, res, next) => {
   const { rows } = await query(
     `INSERT INTO products (sku, name, slug, description, short_description, price, compare_price, cost_price,
       metal_type, metal_purity, gemstone, gemstone_carat, weight_grams, category_id, is_active, is_featured,
-      is_new_arrival, is_bestseller, tags, occasion, stock_quantity, low_stock_threshold, meta_title, meta_description)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24) RETURNING *`,
+      is_new_arrival, is_bestseller, tags, occasion, stock_quantity, low_stock_threshold, meta_title, meta_description, product_style)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25) RETURNING *`,
     [sku, name, slug, description || null, short_description || null, price, compare_price || null, cost_price || null,
      metal_type || null, metal_purity || null, gemstone || null, gemstone_carat || null, weight_grams || null,
      category_id || null, is_active, is_featured, is_new_arrival, is_bestseller,
-     tags ? `{${tags.join(',')}}` : null, occasion ? `{${occasion.join(',')}}` : null,
-     stock_quantity || 0, low_stock_threshold, meta_title || null, meta_description || null]
+     Array.isArray(tags) ? tags : [], Array.isArray(occasion) ? occasion : [],
+     stock_quantity || 0, low_stock_threshold, meta_title || null, meta_description || null, product_style || null]
   );
 
   await cache.delPattern('products:*');
@@ -136,7 +136,7 @@ const adminUpdateProduct = async (req, res, next) => {
 
   const fields = ['name','description','short_description','price','compare_price','cost_price',
     'metal_type','metal_purity','gemstone','weight_grams','category_id','is_active','is_featured',
-    'is_new_arrival','is_bestseller','stock_quantity','low_stock_threshold','meta_title','meta_description'];
+    'is_new_arrival','is_bestseller','stock_quantity','low_stock_threshold','meta_title','meta_description','product_style'];
 
   const updates = [];
   const params = [];
@@ -148,6 +148,18 @@ const adminUpdateProduct = async (req, res, next) => {
       params.push(req.body[field]);
     }
   });
+
+  // Handle array fields explicitly
+  if (req.body.occasion !== undefined) {
+    const occ = Array.isArray(req.body.occasion) ? req.body.occasion : [];
+    updates.push(`occasion = $${idx++}`);
+    params.push(occ);
+  }
+  if (req.body.tags !== undefined) {
+    const t = Array.isArray(req.body.tags) ? req.body.tags : [];
+    updates.push(`tags = $${idx++}`);
+    params.push(t);
+  }
 
   if (!updates.length) return next(createError(400, 'No fields to update'));
   params.push(productId);

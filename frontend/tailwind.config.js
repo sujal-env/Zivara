@@ -46,7 +46,7 @@ export default {
         },
       },
       fontFamily: {
-        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+        serif: ['DM Serif Display', 'Cormorant Garamond', 'Georgia', 'serif'],
         sans: ['Montserrat', 'sans-serif'],
         script: ['Great Vibes', 'cursive'],
       },

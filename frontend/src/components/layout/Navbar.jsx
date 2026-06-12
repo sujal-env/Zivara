@@ -10,7 +10,7 @@ import SearchModal from '../search/SearchModal';
 const announcements = [
   '💎 Zivara Jewels — Crafted for Compliments',
   '✨ Stylish Anti-Tarnish Jewelry & Gift Hampers',
-  '🚚 Free Shipping Across India on Orders Above ₹999',
+  '🚚 Free Shipping Across India on Orders Above ₹1299',
   '🎁 Flat 10% Off on Your First Order',
 ];
 

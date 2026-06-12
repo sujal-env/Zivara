@@ -6,6 +6,7 @@ import CategoryCarousels from '../components/home/CategoryCarousels';
 import TrustBadges from '../components/home/TrustBadges';
 import GiftHampers from '../components/home/GiftHampers';
 import Testimonials from '../components/home/Testimonials';
+import InstagramShowcase from '../components/home/InstagramShowcase';
 import { Link } from 'react-router-dom';
 
 const occasionBanners = [
@@ -80,29 +81,8 @@ export default function HomePage() {
       {/* 12. Testimonials */}
       <Testimonials />
 
-      {/* 13. Instagram Grid */}
-      <section className="py-14 bg-white">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-8">
-            <p className="section-subtitle">@zivarajewellery</p>
-            <h2 className="font-serif text-2xl sm:text-3xl text-luxury-black">Follow Our Journey</h2>
-          </div>
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-1">
-            {[
-              'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400',
-              'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400',
-              'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400',
-              'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400',
-              'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400',
-              'https://images.unsplash.com/photo-1601121141499-4b34cc13eda7?w=400',
-            ].map((url, i) => (
-              <a key={i} href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="aspect-square overflow-hidden group">
-                <img src={url} alt="Instagram" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 13. Instagram Showcase */}
+      <InstagramShowcase />
     </div>
   );
 }

@@ -1,21 +1,34 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useSearchParams } from 'react-router-dom';
-import { SlidersHorizontal, X, ChevronDown, ChevronUp } from 'lucide-react';
+import { useSearchParams, useNavigate } from 'react-router-dom';
+import { SlidersHorizontal, ChevronDown, ChevronUp, Flame, Sparkles, ArrowUp, ArrowDown } from 'lucide-react';
+import * as Slider from '@radix-ui/react-slider';
 import api from '../../lib/api';
 import ProductCard from './ProductCard';
 import ProductCardSkeleton from './ProductCardSkeleton';
 
-const metalTypes = ['Gold', 'Silver', 'Rose Gold', 'Platinum', 'Diamond'];
+const metalColors = ['Gold', 'Silver', 'Rose Gold', 'Oxidised', 'Antique'];
 const occasions = ['Birthday', 'Anniversary', 'For Her', 'For Him', 'Festive', 'Bridal', 'Daily Wear', 'Party', 'Gift'];
-const gemstones = ['Diamond', 'Ruby', 'Emerald', 'Sapphire', 'Pearl', 'Kundan', 'Polki'];
 const sortOptions = [
-  { value: 'created_at_desc', label: 'Newest First' },
-  { value: 'price_asc', label: 'Price: Low to High' },
-  { value: 'price_desc', label: 'Price: High to Low' },
-  { value: 'rating', label: 'Top Rated' },
-  { value: 'popular', label: 'Most Popular' },
+  { value: 'relevance', label: 'Popularity', Icon: Flame },
+  { value: 'created_at_desc', label: 'New Arrivals', Icon: Sparkles },
+  { value: 'price_asc', label: 'Price: Low to High', Icon: ArrowUp },
+  { value: 'price_desc', label: 'Price: High to Low', Icon: ArrowDown },
 ];
+
+const STYLES_BY_CATEGORY = {
+  earrings:     ['Chandelier', 'Daily Wear', 'Danglers', 'Drops', 'Ear Chain', 'Ear Cuffs', 'Hoops', 'Huggies', 'Jhumkas', 'Party Wear', 'Pearl', 'Studs', 'Tassel'],
+  jhumka:       ['Traditional Jhumka', 'Lightweight Jhumka', 'Oxidised Jhumka', 'Gold Jhumka', 'Silver Jhumka', 'Chandbali', 'Matte Jhumka'],
+  necklace:     ['Alphabetical', 'Braided', 'Chain', 'Charm', 'Choker', 'Layered', 'Long', 'Pure', 'Pendant', 'Statement', 'Mangalsutra Style', 'Coin'],
+  necklaces:    ['Alphabetical', 'Braided', 'Chain', 'Charm', 'Choker', 'Layered', 'Long', 'Pure', 'Pendant', 'Statement', 'Mangalsutra Style', 'Coin'],
+  pendant:      ['Initial', 'Heart', 'Coin', 'Evil Eye', 'Floral', 'Geometric', 'Religious', 'Locket', 'Name', 'Charm'],
+  pendants:     ['Initial', 'Heart', 'Coin', 'Evil Eye', 'Floral', 'Geometric', 'Religious', 'Locket', 'Name', 'Charm'],
+  rings:        ['Band', 'Cocktail', 'Couple', 'Daily Wear', 'Engagement', 'Adjustable', 'Knuckle', 'Statement', 'Stackable', 'Midi'],
+  bracelets:    ['Bangle Style', 'Beaded', 'Chain', 'Charm', 'Cuff', 'Friendship', 'Layered', 'Link', 'Tennis', 'Thread'],
+  bangles:      ['Traditional', 'Oxidised', 'Openable', 'Kada', 'Floral', 'Broad', 'Thin', 'Set of Bangles', 'Stone Studded'],
+  anklets:      ['Single Chain', 'Double Chain', 'Beaded', 'Ghungroo', 'Charm', 'Adjustable', 'Layered', 'Pearl'],
+  mangalsutra:  ['Traditional', 'Short', 'Long', 'Tanmaniya', 'Modern', 'Solitaire', 'Double Strand'],
+};
 
 function FilterSection({ title, children }) {
   const [open, setOpen] = useState(true);
@@ -32,9 +45,26 @@ function FilterSection({ title, children }) {
 
 export default function ProductGrid({ category, occasion: occasionProp, gender: genderProp, limitFilters = false }) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [showFilters, setShowFilters] = useState(false);
 
   const getParam = (key) => searchParams.get(key) || '';
+
+  const [showFilters, setShowFilters] = useState(false);
+  const [showSort, setShowSort] = useState(false);
+  const navigate = useNavigate();
+  const [priceMin, setPriceMin] = useState(getParam('price_min'));
+  const [priceMax, setPriceMax] = useState(getParam('price_max'));
+
+  // Keep local price state in sync when URL params change externally (e.g. clear all)
+  useEffect(() => { setPriceMin(getParam('price_min')); }, [searchParams.get('price_min')]);
+  useEffect(() => { setPriceMax(getParam('price_max')); }, [searchParams.get('price_max')]);
+
+  const commitPrice = useCallback(() => {
+    const params = new URLSearchParams(searchParams);
+    if (priceMin) params.set('price_min', priceMin); else params.delete('price_min');
+    if (priceMax) params.set('price_max', priceMax); else params.delete('price_max');
+    params.delete('page');
+    setSearchParams(params);
+  }, [priceMin, priceMax, searchParams, setSearchParams]);
 
   const updateParam = useCallback((key, value) => {
     const params = new URLSearchParams(searchParams);
@@ -44,15 +74,30 @@ export default function ProductGrid({ category, occasion: occasionProp, gender: 
     setSearchParams(params);
   }, [searchParams, setSearchParams]);
 
+  // Toggle a value in a comma-separated param
+  const toggleMultiParam = useCallback((key, value) => {
+    const params = new URLSearchParams(searchParams);
+    const current = params.get(key) ? params.get(key).split(',') : [];
+    const next = current.includes(value) ? current.filter(v => v !== value) : [...current, value];
+    if (next.length) params.set(key, next.join(','));
+    else params.delete(key);
+    params.delete('page');
+    setSearchParams(params);
+  }, [searchParams, setSearchParams]);
+
   const filters = {
-    category: category || getParam('category'),
-    metal_type: getParam('metal_type'),
-    gemstone: getParam('gemstone'),
-    occasion: occasionProp || getParam('occasion'),
+    category: category
+      ? [category, ...getParam('category').split(',').filter(Boolean)].filter((v,i,a)=>a.indexOf(v)===i).join(',')
+      : getParam('category'),
+    metal_color: getParam('metal_color'),
+    occasion: occasionProp
+      ? [...new Set([occasionProp, ...getParam('occasion').split(',').filter(Boolean)])].join(',')
+      : getParam('occasion'),
     gender: genderProp || getParam('gender'),
     price_min: getParam('price_min'),
     price_max: getParam('price_max'),
-    sort: getParam('sort') || 'created_at_desc',
+    product_style: getParam('product_style'),
+    sort: getParam('sort') || 'relevance',
     page: getParam('page') || '1',
     is_new_arrival: getParam('is_new_arrival'),
     is_bestseller: getParam('is_bestseller'),
@@ -65,63 +110,138 @@ export default function ProductGrid({ category, occasion: occasionProp, gender: 
     keepPreviousData: true,
   });
 
-  const activeFilterCount = [filters.metal_type, filters.gemstone, filters.occasion, filters.price_min, filters.price_max].filter(Boolean).length;
+  const { data: categoriesData } = useQuery({
+    queryKey: ['categories-list'],
+    queryFn: () => api.get('/categories').then(r => r.data.data || []),
+    staleTime: 300000,
+  });
 
-  const FilterPanel = () => (
+  const categories = categoriesData || [];
+  const selectedCategories = filters.category ? filters.category.split(',') : [];
+  const activeFilterCount = [filters.metal_color, filters.occasion, filters.price_min, filters.price_max, filters.product_style,
+    ...(filters.category && !category ? filters.category.split(',') : [])].filter(Boolean).length;
+
+  // Determine which style options to show based on the active single category
+  const activeSingleSlug = selectedCategories.length === 1 ? selectedCategories[0]
+    : (category && !getParam('category') ? category : null);
+  const styleOptions = activeSingleSlug ? (STYLES_BY_CATEGORY[activeSingleSlug] || []) : [];
+  const selectedStyles = filters.product_style ? filters.product_style.split(',').filter(Boolean) : [];
+
+  const filterPanel = (
     <div className="space-y-0">
-      <FilterSection title="Price Range">
-        <div className="flex gap-2 mt-2">
-          <input type="number" placeholder="Min ₹" value={filters.price_min}
-            onChange={e => updateParam('price_min', e.target.value)}
-            className="w-1/2 border border-gray-200 px-3 py-2 text-sm font-sans focus:outline-none focus:border-rose-gold-500" />
-          <input type="number" placeholder="Max ₹" value={filters.price_max}
-            onChange={e => updateParam('price_max', e.target.value)}
-            className="w-1/2 border border-gray-200 px-3 py-2 text-sm font-sans focus:outline-none focus:border-rose-gold-500" />
-        </div>
-      </FilterSection>
-
+      {/* Jewellery Type */}
       {!limitFilters && (
-        <FilterSection title="Metal Type">
+        <FilterSection title="Jewellery Type">
           <div className="space-y-2.5 mt-2">
-            {metalTypes.map(m => (
-              <label key={m} className="flex items-center gap-2.5 cursor-pointer">
-                <input type="radio" name="metal" value={m}
-                  checked={filters.metal_type === m}
-                  onChange={() => updateParam('metal_type', filters.metal_type === m ? '' : m)}
-                  className="accent-rose-gold-500" />
-                <span className="text-sm font-sans text-luxury-black">{m}</span>
+            {categories.map(cat => (
+              <label key={cat.slug} className="flex items-center justify-between gap-2.5 cursor-pointer group">
+                <div className="flex items-center gap-2.5">
+                  <input type="checkbox"
+                    checked={selectedCategories.includes(cat.slug)}
+                    onChange={() => toggleMultiParam('category', cat.slug)}
+                    className="accent-rose-gold-500" />
+                  <span className="text-sm font-sans text-luxury-black group-hover:text-rose-gold-500 transition-colors">{cat.name}</span>
+                </div>
+                {cat.product_count > 0 && (
+                  <span className="text-xs text-luxury-gray font-sans">({cat.product_count})</span>
+                )}
               </label>
             ))}
           </div>
         </FilterSection>
       )}
 
+      {/* Price Range */}
+      <FilterSection title="Price Range">
+        {/* Dual-handle slider */}
+        <div className="mt-3 px-1">
+          <Slider.Root
+            className="relative flex items-center w-full h-5 cursor-pointer select-none"
+            min={0} max={5000} step={10} minStepsBetweenThumbs={1}
+            value={[Number(priceMin) || 0, Number(priceMax) || 5000]}
+            onValueChange={([min, max]) => {
+              setPriceMin(min === 0 ? '' : String(min));
+              setPriceMax(max === 5000 ? '' : String(max));
+            }}
+            onValueCommit={commitPrice}
+          >
+            <Slider.Track className="relative h-1 flex-1 bg-gray-200 rounded-full">
+              <Slider.Range className="absolute h-full bg-rose-gold-500 rounded-full" />
+            </Slider.Track>
+            <Slider.Thumb className="block w-4 h-4 bg-white border-2 border-rose-gold-500 rounded-full shadow hover:shadow-md focus:outline-none focus:ring-2 focus:ring-rose-gold-300 transition-shadow" />
+            <Slider.Thumb className="block w-4 h-4 bg-white border-2 border-rose-gold-500 rounded-full shadow hover:shadow-md focus:outline-none focus:ring-2 focus:ring-rose-gold-300 transition-shadow" />
+          </Slider.Root>
+        </div>
+        {/* Inputs synced with slider */}
+        <div className="flex gap-2 mt-3">
+          <input type="number" placeholder="Min ₹" value={priceMin}
+            onChange={e => setPriceMin(e.target.value)}
+            onBlur={() => {
+              const min = Number(priceMin) || 0;
+              const max = Number(priceMax) || 5000;
+              if (min >= max) setPriceMin(String(Math.max(0, max - 10)));
+              commitPrice();
+            }}
+            onKeyDown={e => { if (e.key === 'Enter') { const min = Number(priceMin)||0, max = Number(priceMax)||5000; if (min >= max) setPriceMin(String(Math.max(0,max-10))); commitPrice(); }}}
+            className="w-1/2 border border-gray-200 px-3 py-2 text-sm font-sans focus:outline-none focus:border-rose-gold-500" />
+          <input type="number" placeholder="Max ₹" value={priceMax}
+            onChange={e => setPriceMax(e.target.value)}
+            onBlur={() => {
+              const min = Number(priceMin) || 0;
+              const max = Number(priceMax) || 5000;
+              if (max <= min) setPriceMax(String(Math.min(5000, min + 10)));
+              commitPrice();
+            }}
+            onKeyDown={e => { if (e.key === 'Enter') { const min = Number(priceMin)||0, max = Number(priceMax)||5000; if (max <= min) setPriceMax(String(Math.min(5000,min+10))); commitPrice(); }}}
+            className="w-1/2 border border-gray-200 px-3 py-2 text-sm font-sans focus:outline-none focus:border-rose-gold-500" />
+        </div>
+      </FilterSection>
+
+      {/* Style — only when a single category with known styles is active */}
+      {!limitFilters && styleOptions.length > 0 && (
+        <FilterSection title="Style">
+          <div className="space-y-2.5 mt-2">
+            {styleOptions.map(s => (
+              <label key={s} className="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" value={s}
+                  checked={selectedStyles.includes(s)}
+                  onChange={() => toggleMultiParam('product_style', s)}
+                  className="accent-rose-gold-500" />
+                <span className="text-sm font-sans text-luxury-black">{s}</span>
+              </label>
+            ))}
+          </div>
+        </FilterSection>
+      )}
+
+      {/* Metal Color */}
+      {!limitFilters && (
+        <FilterSection title="Metal Color">
+          <div className="space-y-2.5 mt-2">
+            {metalColors.map(c => (
+              <label key={c} className="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" value={c}
+                  checked={filters.metal_color.split(',').filter(Boolean).includes(c)}
+                  onChange={() => toggleMultiParam('metal_color', c)}
+                  className="accent-rose-gold-500" />
+                <span className="text-sm font-sans text-luxury-black">{c}</span>
+              </label>
+            ))}
+          </div>
+        </FilterSection>
+      )}
+
+      {/* Occasion */}
       {!limitFilters && (
         <FilterSection title="Occasion">
           <div className="space-y-2.5 mt-2">
             {occasions.map(o => (
               <label key={o} className="flex items-center gap-2.5 cursor-pointer">
                 <input type="checkbox" value={o}
-                  checked={filters.occasion === o}
-                  onChange={() => updateParam('occasion', filters.occasion === o ? '' : o)}
+                  checked={filters.occasion.split(',').filter(Boolean).includes(o)}
+                  onChange={() => toggleMultiParam('occasion', o)}
                   className="accent-rose-gold-500" />
                 <span className="text-sm font-sans text-luxury-black">{o}</span>
-              </label>
-            ))}
-          </div>
-        </FilterSection>
-      )}
-
-      {!limitFilters && (
-        <FilterSection title="Gemstone">
-          <div className="space-y-2.5 mt-2">
-            {gemstones.map(g => (
-              <label key={g} className="flex items-center gap-2.5 cursor-pointer">
-                <input type="radio" name="gem" value={g}
-                  checked={filters.gemstone === g}
-                  onChange={() => updateParam('gemstone', filters.gemstone === g ? '' : g)}
-                  className="accent-rose-gold-500" />
-                <span className="text-sm font-sans text-luxury-black">{g}</span>
               </label>
             ))}
           </div>
@@ -143,7 +263,7 @@ export default function ProductGrid({ category, occasion: occasionProp, gender: 
       <aside className="hidden lg:block w-64 flex-shrink-0">
         <div className="sticky top-28">
           <h3 className="font-sans text-sm tracking-[0.3em] uppercase font-semibold mb-4">Filter</h3>
-          <FilterPanel />
+          {filterPanel}
         </div>
       </aside>
 
@@ -162,16 +282,38 @@ export default function ProductGrid({ category, occasion: occasionProp, gender: 
             {data && <p className="text-sm text-luxury-gray font-sans">{data.pagination?.total || 0} products</p>}
           </div>
 
-          <select value={filters.sort} onChange={e => updateParam('sort', e.target.value)}
-            className="text-sm font-sans border border-gray-200 px-4 py-2 focus:outline-none focus:border-rose-gold-500 bg-white">
-            {sortOptions.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
-          </select>
+          <div className="relative">
+            <button onClick={() => setShowSort(v => !v)}
+              className="flex items-center gap-2 text-sm font-sans border border-gray-200 px-4 py-2 bg-white hover:border-rose-gold-400 transition-colors">
+              <span className="text-luxury-gray">Sort By:</span>
+              <span className="font-semibold text-luxury-black flex items-center gap-1.5">
+                {(() => { const o = sortOptions.find(o => o.value === filters.sort); return o ? <><o.Icon size={14} />{o.label}</> : null; })()}
+              </span>
+              <ChevronDown size={14} className={`text-luxury-gray transition-transform ${showSort ? 'rotate-180' : ''}`} />
+            </button>
+            {showSort && (
+              <>
+                <div className="fixed inset-0 z-10" onMouseDown={() => setShowSort(false)} />
+                <div className="absolute right-0 top-full mt-1 w-52 bg-white border border-gray-100 shadow-lg z-30 py-1">
+                  {sortOptions.map(o => (
+                    <button key={o.value}
+                      onMouseDown={e => e.stopPropagation()}
+                      onClick={() => { updateParam('sort', o.value); setShowSort(false); }}
+                      className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-sans hover:bg-rose-gold-50 transition-colors text-left ${filters.sort === o.value ? 'text-rose-gold-500 font-semibold bg-rose-gold-50' : 'text-luxury-black'}`}>
+                      <o.Icon size={16} className="flex-shrink-0" />
+                      {o.label}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
         </div>
 
         {/* Mobile filters */}
         {showFilters && (
           <div className="lg:hidden mb-6 p-4 bg-pink-50 border border-pink-100">
-            <FilterPanel />
+            {filterPanel}
           </div>
         )}
 
@@ -196,9 +338,20 @@ export default function ProductGrid({ category, occasion: occasionProp, gender: 
         )}
 
         {!isLoading && data?.data?.length === 0 && (
-          <div className="text-center py-20">
-            <p className="font-serif text-2xl text-luxury-black mb-3">No products found</p>
-            <p className="text-luxury-gray font-sans text-sm">Try adjusting your filters</p>
+          <div className="text-center py-20 px-4">
+            <div className="text-5xl mb-4">🪬</div>
+            <p className="font-serif text-2xl text-luxury-black mb-2">Nothing here yet</p>
+            <p className="text-luxury-gray font-sans text-sm mb-8">
+              We're still adding pieces to this collection.<br />Explore what's new while you wait.
+            </p>
+            <button
+              onClick={() => navigate('/collections?is_new_arrival=true')}
+              className="inline-flex items-center gap-2 bg-luxury-black text-white font-sans text-xs uppercase tracking-[0.2em] px-8 py-4 hover:bg-rose-gold-500 transition-colors duration-300 group"
+            >
+              <Sparkles size={14} className="group-hover:animate-spin" />
+              Explore New Arrivals
+              <Sparkles size={14} className="group-hover:animate-spin" />
+            </button>
           </div>
         )}
       </div>

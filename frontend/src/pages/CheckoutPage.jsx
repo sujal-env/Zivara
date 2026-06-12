@@ -82,7 +82,7 @@ export default function CheckoutPage() {
         name: 'Zivara Jewellery',
         description: `Order #${order.order_number}`,
         order_id: razorpayOrder.id,
-        prefill: { name: user?.name, email: user?.email },
+        prefill: { name: user?.name, email: user?.email, contact: user?.phone },
         theme: { color: '#B76E79' },
         handler: async (response) => {
           try {
@@ -115,7 +115,7 @@ export default function CheckoutPage() {
     </div>
   );
 
-  const shipping = subtotal >= 999 ? 0 : 99;
+  const shipping = subtotal >= 1299 ? 0 : 99;
   const total = subtotal + shipping;
 
   return (

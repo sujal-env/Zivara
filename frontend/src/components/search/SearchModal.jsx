@@ -1,13 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, X, Loader } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import api from '../../lib/api';
 
 export default function SearchModal({ isOpen, onClose }) {
   const [q, setQ] = useState('');
   const inputRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (isOpen) setTimeout(() => inputRef.current?.focus(), 100);
@@ -20,6 +21,13 @@ export default function SearchModal({ isOpen, onClose }) {
     enabled: q.trim().length >= 2,
     staleTime: 30000,
   });
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' && q.trim().length >= 2) {
+      onClose();
+      navigate(`/collections?search=${encodeURIComponent(q.trim())}`);
+    }
+  };
 
   return (
     <AnimatePresence>
@@ -40,6 +48,7 @@ export default function SearchModal({ isOpen, onClose }) {
                   ref={inputRef}
                   value={q}
                   onChange={e => setQ(e.target.value)}
+                  onKeyDown={handleKeyDown}
                   placeholder="Search for jewellery, metals, collections..."
                   className="flex-1 font-sans text-base focus:outline-none text-luxury-black placeholder-gray-400"
                 />

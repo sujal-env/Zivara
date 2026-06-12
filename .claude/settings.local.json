@@ -16,7 +16,19 @@
       "Bash(node -e \"const d=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\); const j=JSON.parse\\(d\\); j.data?.forEach\\(p => console.log\\(p.name, '| image:', p.primary_image\\)\\);\")",
       "Bash(node -e \"const d=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\); const j=JSON.parse\\(d\\); j.data?.forEach\\(p => console.log\\(p.name, '| url:', p.primary_image\\)\\);\")",
       "Bash(redis-cli FLUSHALL *)",
-      "WebFetch(domain:www.bluestone.com)"
+      "WebFetch(domain:www.bluestone.com)",
+      "Bash(mkdir -p /Users/I578479/Documents/Zivara/frontend/public && cp /Users/I578479/Downloads/Gemini_Generated_Image_sj9grdsj9grdsj9g.png /Users/I578479/Documents/Zivara/frontend/public/gift-hampers-banner.png)",
+      "Bash(docker info *)",
+      "Bash(git -C /Users/I578479/Documents/Zivara status --short)",
+      "Bash(npx vercel *)",
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(pkill -f \"nodemon src/server.js\")",
+      "Bash(pkill -f \"node src/server.js\")",
+      "Read(//private/tmp/**)"
+    ],
+    "additionalDirectories": [
+      "/Users/I578479/Downloads"
     ]
   }
 }
