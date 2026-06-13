@@ -59,6 +59,41 @@ const getTopProducts = async (req, res) => {
   res.json({ success: true, data: rows });
 };
 
+const getOrdersByStatus = async (req, res) => {
+  const { rows } = await query(
+    `SELECT status, COUNT(*) as count FROM orders GROUP BY status ORDER BY count DESC`
+  );
+  res.json({ success: true, data: rows });
+};
+
+const getRevenueByCategory = async (req, res) => {
+  const { rows } = await query(
+    `SELECT c.name as category, COALESCE(SUM(oi.total_price),0) as revenue, COALESCE(SUM(oi.quantity),0) as units_sold
+     FROM categories c
+     LEFT JOIN products p ON p.category_id = c.id
+     LEFT JOIN order_items oi ON oi.product_id = p.id
+     LEFT JOIN orders o ON oi.order_id = o.id AND o.payment_status = 'paid'
+     WHERE c.is_active = true
+     GROUP BY c.id, c.name ORDER BY revenue DESC`
+  );
+  res.json({ success: true, data: rows });
+};
+
+const getInventoryHealth = async (req, res) => {
+  const [counts, atRisk] = await Promise.all([
+    query(`SELECT
+      COUNT(CASE WHEN stock_quantity = 0 THEN 1 END) as out_of_stock,
+      COUNT(CASE WHEN stock_quantity > 0 AND stock_quantity <= low_stock_threshold THEN 1 END) as low_stock,
+      COUNT(CASE WHEN stock_quantity > low_stock_threshold THEN 1 END) as healthy
+     FROM products WHERE is_active = true`),
+    query(`SELECT name, stock_quantity, low_stock_threshold,
+      CASE WHEN stock_quantity = 0 THEN 'out' ELSE 'low' END as status
+     FROM products WHERE is_active = true AND stock_quantity <= low_stock_threshold
+     ORDER BY stock_quantity ASC LIMIT 10`),
+  ]);
+  res.json({ success: true, data: { counts: counts.rows[0], products: atRisk.rows } });
+};
+
 // ===================== PRODUCTS =====================
 const adminGetProduct = async (req, res, next) => {
   const { productId } = req.params;
@@ -461,7 +496,7 @@ const adminSaveBanner = async (req, res, next) => {
 };
 
 module.exports = {
-  getAnalyticsOverview, getSalesChart, getTopProducts,
+  getAnalyticsOverview, getSalesChart, getTopProducts, getOrdersByStatus, getRevenueByCategory, getInventoryHealth,
   adminGetProduct, adminListProducts, adminCreateProduct, adminUpdateProduct, adminDeleteProduct, uploadProductImages, saveProductVariants, bulkImportProducts,
   adminListOrders, adminGetOrderItems, adminUpdateOrderStatus,
   adminListCustomers,

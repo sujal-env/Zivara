@@ -9,6 +9,9 @@ router.use(authenticate, requireAdmin);
 router.get('/analytics/overview', ctrl.getAnalyticsOverview);
 router.get('/analytics/sales', ctrl.getSalesChart);
 router.get('/analytics/top-products', ctrl.getTopProducts);
+router.get('/analytics/orders-by-status', ctrl.getOrdersByStatus);
+router.get('/analytics/revenue-by-category', ctrl.getRevenueByCategory);
+router.get('/analytics/inventory-health', ctrl.getInventoryHealth);
 
 // Products
 router.get('/products', ctrl.adminListProducts);
