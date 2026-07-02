@@ -48,7 +48,6 @@ export default function HomePage() {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
       <div className="bg-white">
-    <div className="bg-white">
       {/* 1. Category icon strip */}
       <CategoryShowcase />
 
