@@ -139,6 +139,7 @@ CREATE TABLE IF NOT EXISTS product_images (
     alt_text VARCHAR(255),
     position INTEGER DEFAULT 0,
     is_primary BOOLEAN DEFAULT FALSE,
+    color VARCHAR(50),
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
