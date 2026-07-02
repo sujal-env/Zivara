@@ -1,14 +1,5 @@
 const multer = require('multer');
 const path = require('path');
-const crypto = require('crypto');
-
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, 'uploads/'),
-  filename: (req, file, cb) => {
-    const hash = crypto.randomBytes(8).toString('hex');
-    cb(null, `${hash}${path.extname(file.originalname)}`);
-  },
-});
 
 const fileFilter = (req, file, cb) => {
   const allowed = /jpeg|jpg|png|webp|gif/;
@@ -19,7 +10,7 @@ const fileFilter = (req, file, cb) => {
 };
 
 const upload = multer({
-  storage,
+  storage: multer.memoryStorage(),
   fileFilter,
   limits: { fileSize: 10 * 1024 * 1024, files: 10 },
 });

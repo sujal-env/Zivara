@@ -256,14 +256,18 @@ const saveProductVariants = async (req, res, next) => {
   res.json({ success: true, message: 'Variants saved' });
 };
 
-const uploadProductImages = async (req, res, next) => {  const { productId } = req.params;
+const uploadProductImages = async (req, res, next) => {
+  const { productId } = req.params;
   if (!req.files || !req.files.length) return next(createError(400, 'No images uploaded'));
 
   const uploadedImages = [];
   for (const file of req.files) {
-    const result = await cloudinary.uploader.upload(file.path, {
-      folder: 'zivara/products',
-      transformation: [{ width: 1200, height: 1200, crop: 'limit', quality: 'auto', fetch_format: 'auto' }],
+    const result = await new Promise((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        { folder: 'zivara/products', transformation: [{ width: 1200, height: 1200, crop: 'limit', quality: 'auto', fetch_format: 'auto' }] },
+        (error, result) => error ? reject(error) : resolve(result)
+      );
+      stream.end(file.buffer);
     });
     const { rows } = await query(
       'INSERT INTO product_images (product_id, url, alt_text, is_primary, color) VALUES ($1, $2, $3, $4, $5) RETURNING *',

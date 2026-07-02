@@ -243,9 +243,13 @@ export default function AddProductPage() {
         const formData = new FormData();
         formData.append('images', img.file);
         if (img.color) formData.append('color', img.color);
-        await api.post(`/admin/products/${pid}/images`, formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+        await api.post(`/admin/products/${pid}/images`, formData, {
+          headers: { 'Content-Type': undefined },
+        });
       }
-    } finally { setUploading(false); }
+    } finally {
+      setUploading(false);
+    }
   };
 
   const onDrop = useCallback((acceptedFiles) => {
