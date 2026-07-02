@@ -71,6 +71,7 @@ export default function AdminLayout() {
 
       {/* User */}
       {(sidebarOpen || mobileOpen) && (
+        <div className="px-4 py-4 border-t border-gray-800 flex-shrink-0">
           <p className="text-xs text-gray-400 truncate mb-2">{user?.name}</p>
           <button onClick={handleLogout} className="flex items-center gap-2 text-xs text-gray-400 hover:text-red-400 transition-colors">
             <LogOut size={14} />
