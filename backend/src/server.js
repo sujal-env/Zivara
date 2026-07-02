@@ -3,13 +3,19 @@ const config = require('./config');
 const logger = require('./utils/logger');
 const { pool } = require('./config/database');
 const { redis } = require('./config/redis');
+const { runMigrations } = require('./migrations/migrate');
 
 const server = app.listen(config.port, async () => {
   logger.info(`Zivara API running on port ${config.port} [${config.env}]`);
 
-  // Test DB connection
+  // Test DB connection and run migrations
   try {
-    await pool.query('SELECT 1');
+    const client = await pool.connect();
+    try {
+      await runMigrations(client);
+    } finally {
+      client.release();
+    }
     logger.info('PostgreSQL connected');
   } catch (err) {
     logger.error('PostgreSQL connection failed:', err.message);
