@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Helmet } from 'react-helmet-async';
 import { MapPin, Mail, Send, Loader2, Instagram } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../lib/api';
@@ -30,6 +31,14 @@ export default function ContactPage() {
   };
 
   return (
+    <>
+      <Helmet>
+        <title>Contact Us | ZIVARA Jewellery</title>
+        <meta name="description" content="Get in touch with ZIVARA. Contact us for orders, queries or feedback. Email: jewelsbyzivara@gmail.com. We're here to help!" />
+        <link rel="canonical" href="https://www.zivarajewels.online/contact" />
+        <meta property="og:title" content="Contact Us | ZIVARA" />
+        <meta property="og:url" content="https://www.zivarajewels.online/contact" />
+      </Helmet>
     <div>
       {/* Hero */}
       <section className="bg-cream py-20 px-4 text-center">
@@ -178,5 +187,6 @@ export default function ContactPage() {
         />
       </section>
     </div>
+    </>
   );
 }

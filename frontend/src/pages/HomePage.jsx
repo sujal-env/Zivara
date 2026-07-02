@@ -6,6 +6,7 @@ import CategoryCarousels from '../components/home/CategoryCarousels';
 import TrustBadges from '../components/home/TrustBadges';
 import Testimonials from '../components/home/Testimonials';
 import InstagramShowcase from '../components/home/InstagramShowcase';
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 
 const occasionBanners = [
@@ -18,7 +19,35 @@ const occasionBanners = [
 ];
 
 export default function HomePage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'ZIVARA',
+    url: 'https://www.zivarajewels.online',
+    logo: 'https://www.zivarajewels.online/favicon.png',
+    description: 'Premium artificial jewellery brand offering necklaces, earrings, rings, bracelets and gift hampers.',
+    contactPoint: { '@type': 'ContactPoint', email: 'jewelsbyzivara@gmail.com', contactType: 'customer service' },
+    sameAs: ['https://www.instagram.com/zivara.jewels'],
+  };
+
   return (
+    <>
+      <Helmet>
+        <title>ZIVARA | Premium Artificial Jewellery — Free Shipping Across India</title>
+        <meta name="description" content="Shop premium artificial jewellery at ZIVARA — earrings, necklaces, rings, bracelets, jhumkas & gift hampers. Free shipping on orders above ₹1299. Flat 10% off on first order." />
+        <link rel="canonical" href="https://www.zivarajewels.online/" />
+        <meta property="og:title" content="ZIVARA | Premium Artificial Jewellery" />
+        <meta property="og:description" content="Shop premium artificial jewellery — earrings, necklaces, rings, bracelets & gift hampers. Free shipping across India." />
+        <meta property="og:image" content="https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415161/zivara/hero-banner.jpg" />
+        <meta property="og:url" content="https://www.zivarajewels.online/" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="ZIVARA | Premium Artificial Jewellery" />
+        <meta name="twitter:description" content="Shop premium artificial jewellery — earrings, necklaces, rings & more. Free shipping across India." />
+        <meta name="twitter:image" content="https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415161/zivara/hero-banner.jpg" />
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      </Helmet>
+      <div className="bg-white">
     <div className="bg-white">
       {/* 1. Category icon strip */}
       <CategoryShowcase />
@@ -80,5 +109,6 @@ export default function HomePage() {
       {/* 13. Instagram Showcase */}
       <InstagramShowcase />
     </div>
+    </>
   );
 }

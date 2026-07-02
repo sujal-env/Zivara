@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
+import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, ShoppingBag, Star, Shield, Truck, RefreshCw, ChevronRight, Minus, Plus, ZoomIn, Ruler, X, Bell } from 'lucide-react';
 import Zoom from 'react-medium-image-zoom';
@@ -159,17 +160,64 @@ export default function ProductPage() {
   const isOutOfStock = (selectedVariant ? selectedVariant.stock_quantity : product.stock_quantity) === 0;
 
   const getImageIndexForColor = (color) => {
-    // First try explicit color tag on image
     const tagged = images.findIndex(img => img.color === color);
     if (tagged !== -1) return tagged;
-    // Fallback: map color by its index in the colors array to image index
     const colorIndex = colors.indexOf(color);
     if (colorIndex !== -1 && colorIndex < images.length) return colorIndex;
     return 0;
   };
 
+  const productImage = images[0]?.url || '';
+  const productPrice = price.toFixed(2);
+  const metaDescription = product.short_description
+    ? `${product.short_description} — Buy ${product.name} online at ₹${Math.round(price).toLocaleString('en-IN')} on ZIVARA. Free shipping across India.`
+    : `Buy ${product.name} online at ₹${Math.round(price).toLocaleString('en-IN')} on ZIVARA. Premium artificial jewellery. Free shipping across India.`;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: product.description || product.short_description || '',
+    image: images.map(i => i.url),
+    sku: product.sku,
+    brand: { '@type': 'Brand', name: 'ZIVARA' },
+    offers: {
+      '@type': 'Offer',
+      url: `https://www.zivarajewels.online/product/${product.slug}`,
+      priceCurrency: 'INR',
+      price: productPrice,
+      availability: isOutOfStock ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+      seller: { '@type': 'Organization', name: 'ZIVARA' },
+    },
+    ...(product.review_count > 0 && {
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: product.average_rating?.toFixed(1) || '4.5',
+        reviewCount: product.review_count,
+      },
+    }),
+  };
+
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
+    <>
+      <Helmet>
+        <title>{product.name} | ZIVARA</title>
+        <meta name="description" content={metaDescription} />
+        <link rel="canonical" href={`https://www.zivarajewels.online/product/${product.slug}`} />
+        <meta property="og:title" content={`${product.name} | ZIVARA`} />
+        <meta property="og:description" content={metaDescription} />
+        <meta property="og:image" content={productImage} />
+        <meta property="og:url" content={`https://www.zivarajewels.online/product/${product.slug}`} />
+        <meta property="og:type" content="product" />
+        <meta property="product:price:amount" content={productPrice} />
+        <meta property="product:price:currency" content="INR" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${product.name} | ZIVARA`} />
+        <meta name="twitter:description" content={metaDescription} />
+        <meta name="twitter:image" content={productImage} />
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      </Helmet>
+      <div className="max-w-7xl mx-auto px-4 py-10">
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-xs font-sans text-luxury-gray mb-8">
         <Link to="/" className="hover:text-rose-gold-500">Home</Link>
@@ -490,5 +538,6 @@ export default function ProductPage() {
         {showSizeGuide && <SizeGuideModal onClose={() => setShowSizeGuide(false)} category={product.category_name} />}
       </AnimatePresence>
     </div>
+    </>
   );
 }

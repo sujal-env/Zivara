@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { Heart, Award, Leaf, Users, ArrowRight } from 'lucide-react';
 
 const values = [
@@ -17,6 +18,15 @@ const team = [
 
 export default function AboutPage() {
   return (
+    <>
+      <Helmet>
+        <title>About Us | ZIVARA Premium Artificial Jewellery</title>
+        <meta name="description" content="Learn about ZIVARA — a premium artificial jewellery brand crafted with love. Our story, values and commitment to quality jewellery at affordable prices." />
+        <link rel="canonical" href="https://www.zivarajewels.online/about" />
+        <meta property="og:title" content="About Us | ZIVARA" />
+        <meta property="og:description" content="Learn about ZIVARA — premium artificial jewellery crafted with love." />
+        <meta property="og:url" content="https://www.zivarajewels.online/about" />
+      </Helmet>
     <div>
       {/* Hero */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
@@ -144,5 +154,6 @@ export default function AboutPage() {
         </div>
       </section>
     </div>
+    </>
   );
 }
