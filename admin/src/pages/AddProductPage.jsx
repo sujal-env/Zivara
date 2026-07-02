@@ -98,10 +98,15 @@ export default function AddProductPage() {
 
   const formValues = watch();
 
-  // Save draft on every change (new products only)
+  // Save draft on every change (new products only), but skip initial mount
   const draftTimerRef = useRef(null);
+  const isMountedRef = useRef(false);
   useEffect(() => {
     if (isEdit) return;
+    if (!isMountedRef.current) {
+      isMountedRef.current = true;
+      return;
+    }
     clearTimeout(draftTimerRef.current);
     draftTimerRef.current = setTimeout(() => {
       const draft = { formValues, tags, selectedOccasions, selectedCategories, selectedCategorySlug, selectedMetalColors, variants };
