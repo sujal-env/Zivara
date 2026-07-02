@@ -2,7 +2,7 @@ import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { useQuery } from '@tanstack/react-query';
-import { Check, CreditCard, Smartphone, Banknote } from 'lucide-react';
+import { Check, CreditCard, Smartphone } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../lib/api';
 import { useCartStore } from '../store/cartStore';
@@ -180,7 +180,6 @@ export default function CheckoutPage() {
               <div className="space-y-3">
                 {[
                   { value: 'razorpay', label: 'Online Payment', desc: 'UPI, Cards, Net Banking, GPay, PhonePe, Paytm', icon: Smartphone },
-                  { value: 'cod', label: 'Cash on Delivery', desc: 'Pay when you receive your order', icon: Banknote },
                 ].map(pm => (
                   <label key={pm.value} className={`flex items-start gap-4 p-4 border-2 cursor-pointer transition-colors ${paymentMethod === pm.value ? 'border-rose-gold-500 bg-rose-gold-50' : 'border-gray-200 hover:border-rose-gold-200'}`}>
                     <input type="radio" name="payment" value={pm.value} checked={paymentMethod === pm.value} onChange={() => setPaymentMethod(pm.value)} className="mt-1 accent-rose-gold-500" />
@@ -219,7 +218,7 @@ export default function CheckoutPage() {
                 <button onClick={placeOrder} disabled={loading}
                   className="btn-primary flex-1 py-3 flex items-center justify-center gap-2">
                   <CreditCard size={16} />
-                  {loading ? 'Placing...' : paymentMethod === 'cod' ? 'Place Order (COD)' : 'Pay Now'}
+                  {loading ? 'Placing...' : 'Pay Now'}
                 </button>
               </div>
             </div>
