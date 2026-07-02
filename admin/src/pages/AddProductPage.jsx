@@ -302,7 +302,7 @@ export default function AddProductPage() {
   }
 
   return (
-    <div className="max-w-4xl pb-24">
+    <div className="max-w-4xl pb-20">
       {/* Header */}
       <div className="flex items-center gap-3 mb-6">
         <button onClick={() => navigate('/products')} className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
@@ -560,9 +560,9 @@ export default function AddProductPage() {
 
       </form>
 
-      {/* Sticky Save Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-gray-200 shadow-lg">
-        <div className="max-w-4xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
+      {/* Save Bar */}
+      <div className="sticky bottom-0 z-30 bg-white border-t border-gray-200 shadow-lg -mx-4 lg:-mx-6 mt-6">
+        <div className="px-6 py-3 flex items-center justify-between gap-4">
           <button type="button" onClick={() => navigate('/products')} className="text-sm text-gray-500 hover:text-gray-800 font-medium transition-colors">
             Cancel
           </button>
