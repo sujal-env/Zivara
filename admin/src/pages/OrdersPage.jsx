@@ -19,10 +19,15 @@ const STATUS_COLORS = {
 export default function OrdersPage() {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+  const [dateFilter, setDateFilter] = useState('');
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
   const [page, setPage] = useState(1);
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [newStatus, setNewStatus] = useState('');
   const [note, setNote] = useState('');
+  const [trackingNumber, setTrackingNumber] = useState('');
+  const [trackingUrl, setTrackingUrl] = useState('');
   const qc = useQueryClient();
 
   const { data: orderItemsData, isLoading: itemsLoading } = useQuery({
@@ -32,13 +37,13 @@ export default function OrdersPage() {
   });
 
   const { data, isLoading } = useQuery({
-    queryKey: ['admin-orders', search, statusFilter, page],
-    queryFn: () => api.get('/admin/orders', { params: { search, status: statusFilter, page, limit: 20 } }).then(r => r.data),
+    queryKey: ['admin-orders', search, statusFilter, dateFilter, minPrice, maxPrice, page],
+    queryFn: () => api.get('/admin/orders', { params: { search, status: statusFilter, date: dateFilter, min_price: minPrice, max_price: maxPrice, page, limit: 20 } }).then(r => r.data),
     keepPreviousData: true,
   });
 
   const updateMutation = useMutation({
-    mutationFn: ({ orderId, status, note }) => api.patch(`/admin/orders/${orderId}/status`, { status, note }),
+    mutationFn: ({ orderId, status, note, tracking_number, tracking_url }) => api.patch(`/admin/orders/${orderId}/status`, { status, note, tracking_number, tracking_url }),
     onSuccess: () => { toast.success('Order status updated'); qc.invalidateQueries(['admin-orders']); setSelectedOrder(null); },
   });
 
@@ -55,6 +60,21 @@ export default function OrdersPage() {
           <option value="">All Status</option>
           {STATUS_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
         </select>
+        <select value={dateFilter} onChange={e => { setDateFilter(e.target.value); setPage(1); }} className="input w-36 text-sm">
+          <option value="">All Time</option>
+          <option value="today">Today</option>
+          <option value="week">This Week</option>
+          <option value="month">This Month</option>
+          <option value="3months">Last 3 Months</option>
+        </select>
+        <div className="flex items-center gap-1">
+          <input value={minPrice} onChange={e => { setMinPrice(e.target.value); setPage(1); }} placeholder="Min ₹" type="number" min="0" className="input w-24 text-sm" />
+          <span className="text-gray-400 text-sm">–</span>
+          <input value={maxPrice} onChange={e => { setMaxPrice(e.target.value); setPage(1); }} placeholder="Max ₹" type="number" min="0" className="input w-24 text-sm" />
+        </div>
+        {(statusFilter || dateFilter || minPrice || maxPrice) && (
+          <button onClick={() => { setStatusFilter(''); setDateFilter(''); setMinPrice(''); setMaxPrice(''); setPage(1); }} className="btn-ghost text-xs px-3">Clear filters</button>
+        )}
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
@@ -92,7 +112,7 @@ export default function OrdersPage() {
                   <span className={`badge ${STATUS_COLORS[order.status] || 'bg-gray-100 text-gray-600'}`}>{order.status}</span>
                 </td>
                 <td className="table-td">
-                  <button onClick={() => { setSelectedOrder(order); setNewStatus(order.status); setNote(''); }}
+                  <button onClick={() => { setSelectedOrder(order); setNewStatus(order.status); setNote(''); setTrackingNumber(order.tracking_number || ''); setTrackingUrl(order.tracking_url || ''); }}
                     className="btn-ghost p-1.5"><Eye size={14} /></button>
                 </td>
               </tr>
@@ -121,6 +141,23 @@ export default function OrdersPage() {
               <p><span className="text-gray-500">Method:</span> {selectedOrder.payment_method || '—'}</p>
               <p><span className="text-gray-500">Date:</span> {new Date(selectedOrder.created_at).toLocaleDateString('en-IN')}</p>
             </div>
+
+            {/* Shipping Address */}
+            {selectedOrder.shipping_address && (() => {
+              const a = typeof selectedOrder.shipping_address === 'string'
+                ? JSON.parse(selectedOrder.shipping_address)
+                : selectedOrder.shipping_address;
+              return (
+                <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-sm">
+                  <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-1.5">Ship To</p>
+                  <p className="font-medium text-luxury-black">{a.name || selectedOrder.customer_name}</p>
+                  {a.phone && <p className="text-gray-600">{a.phone}</p>}
+                  <p className="text-gray-700">{[a.line1, a.line2].filter(Boolean).join(', ')}</p>
+                  <p className="text-gray-700">{[a.city, a.state, a.pincode].filter(Boolean).join(', ')}</p>
+                  {a.country && <p className="text-gray-500">{a.country}</p>}
+                </div>
+              );
+            })()}
 
             {/* Order Items */}
             <div className="border-t pt-4">
@@ -172,14 +209,24 @@ export default function OrdersPage() {
                   {STATUS_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
               </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-gray-600 mb-1.5">Tracking Number</label>
+                  <input value={trackingNumber} onChange={e => setTrackingNumber(e.target.value)} className="input text-sm" placeholder="e.g., IN12345678" />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-gray-600 mb-1.5">Tracking URL</label>
+                  <input value={trackingUrl} onChange={e => setTrackingUrl(e.target.value)} className="input text-sm" placeholder="https://track..." />
+                </div>
+              </div>
               <div>
                 <label className="block text-xs font-medium text-gray-600 mb-1.5">Note (optional)</label>
-                <input value={note} onChange={e => setNote(e.target.value)} className="input text-sm" placeholder="e.g., Tracking: IN12345678" />
+                <input value={note} onChange={e => setNote(e.target.value)} className="input text-sm" placeholder="Internal note about this update" />
               </div>
             </div>
             <div className="flex gap-3 pt-2">
               <button onClick={() => setSelectedOrder(null)} className="btn-ghost flex-1">Cancel</button>
-              <button onClick={() => updateMutation.mutate({ orderId: selectedOrder.id, status: newStatus, note })}
+              <button onClick={() => updateMutation.mutate({ orderId: selectedOrder.id, status: newStatus, note, tracking_number: trackingNumber, tracking_url: trackingUrl })}
                 disabled={updateMutation.isPending} className="btn-primary flex-1">
                 {updateMutation.isPending ? 'Updating...' : 'Update Order'}
               </button>
