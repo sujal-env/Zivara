@@ -9,7 +9,7 @@ export const useAdminAuth = create(
       refreshToken: null,
       login: (user, accessToken, refreshToken) => set({ user, accessToken, refreshToken }),
       logout: () => set({ user: null, accessToken: null, refreshToken: null }),
-      isAuthenticated: () => !!get().accessToken,
+      isAuthenticated: () => !!(get().accessToken || get().refreshToken),
     }),
     { name: 'zivara_admin_auth' }
   )

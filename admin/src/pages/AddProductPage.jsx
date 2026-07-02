@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useDropzone } from 'react-dropzone';
@@ -88,10 +88,61 @@ export default function AddProductPage() {
   const [tagInput, setTagInput] = useState('');
   const [tags, setTags] = useState([]);
   const [selectedMetalColors, setSelectedMetalColors] = useState([]);
+  const [hasDraft, setHasDraft] = useState(false);
+
+  const DRAFT_KEY = 'zivara_product_draft';
 
   const { register, handleSubmit, reset, watch, formState: { errors, isSubmitting } } = useForm({
     defaultValues: { is_active: true, is_featured: false, is_new_arrival: false, is_bestseller: false }
   });
+
+  const formValues = watch();
+
+  // Save draft on every change (new products only)
+  const draftTimerRef = useRef(null);
+  useEffect(() => {
+    if (isEdit) return;
+    clearTimeout(draftTimerRef.current);
+    draftTimerRef.current = setTimeout(() => {
+      const draft = { formValues, tags, selectedOccasions, selectedCategories, selectedCategorySlug, selectedMetalColors, variants };
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    }, 800);
+    return () => clearTimeout(draftTimerRef.current);
+  }, [formValues, tags, selectedOccasions, selectedCategories, selectedCategorySlug, selectedMetalColors, variants, isEdit]);
+
+  // Restore draft on mount (new products only)
+  useEffect(() => {
+    if (isEdit) return;
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) return;
+    try {
+      const draft = JSON.parse(raw);
+      if (draft.formValues && Object.keys(draft.formValues).some(k => draft.formValues[k])) {
+        setHasDraft(true);
+      }
+    } catch {}
+  }, [isEdit]);
+
+  const restoreDraft = () => {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) return;
+    try {
+      const draft = JSON.parse(raw);
+      if (draft.formValues) reset(draft.formValues);
+      if (draft.tags) setTags(draft.tags);
+      if (draft.selectedOccasions) setSelectedOccasions(draft.selectedOccasions);
+      if (draft.selectedCategories) setSelectedCategories(draft.selectedCategories);
+      if (draft.selectedCategorySlug) setSelectedCategorySlug(draft.selectedCategorySlug);
+      if (draft.selectedMetalColors) setSelectedMetalColors(draft.selectedMetalColors);
+      if (draft.variants) setVariants(draft.variants);
+      setHasDraft(false);
+    } catch {}
+  };
+
+  const clearDraft = () => {
+    localStorage.removeItem(DRAFT_KEY);
+    setHasDraft(false);
+  };
 
   const { data: categoriesData } = useQuery({
     queryKey: ['categories-list'],
@@ -178,6 +229,7 @@ export default function AddProductPage() {
       if (validVariants.length > 0) await api.post(`/admin/products/${pid}/variants`, { variants: validVariants });
       const newImages = uploadedImages.filter(img => img.file);
       if (newImages.length > 0) await uploadImages(pid, newImages);
+      clearDraft();
       navigate('/products');
     } catch (err) {
       toast.error(err.response?.data?.message || 'Save failed');
@@ -264,7 +316,16 @@ export default function AddProductPage() {
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
 
-        {/* Basic Info */}
+        {/* Draft restore banner */}
+        {hasDraft && !isEdit && (
+          <div className="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">
+            <p className="text-sm text-amber-800 font-medium">You have an unsaved draft. Restore it?</p>
+            <div className="flex gap-2">
+              <button type="button" onClick={restoreDraft} className="text-xs font-semibold bg-amber-600 text-white px-3 py-1.5 rounded-lg hover:bg-amber-700 transition-colors">Restore Draft</button>
+              <button type="button" onClick={clearDraft} className="text-xs font-medium text-amber-700 hover:text-amber-900 px-2 transition-colors">Discard</button>
+            </div>
+          </div>
+        )}
         <SectionCard title="Basic Information">
           <div>
             <Label required>Product Name</Label>
