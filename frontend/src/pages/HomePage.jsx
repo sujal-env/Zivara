@@ -4,7 +4,6 @@ import FeaturedCollections from '../components/home/FeaturedCollections';
 import BestSelling from '../components/home/BestSelling';
 import CategoryCarousels from '../components/home/CategoryCarousels';
 import TrustBadges from '../components/home/TrustBadges';
-import GiftHampers from '../components/home/GiftHampers';
 import Testimonials from '../components/home/Testimonials';
 import InstagramShowcase from '../components/home/InstagramShowcase';
 import { Link } from 'react-router-dom';
@@ -24,8 +23,16 @@ export default function HomePage() {
       {/* 1. Category icon strip */}
       <CategoryShowcase />
 
-      {/* 2. Gift Hampers banner */}
-      <GiftHampers />
+      {/* 2. Hero banner — Crafted for Compliments */}
+      <section className="relative overflow-hidden">
+        <Link to="/collections">
+          <img
+            src="https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415161/zivara/hero-banner.jpg"
+            alt="Zivara Jewels — Crafted for Compliments"
+            className="w-full object-cover object-center"
+          />
+        </Link>
+      </section>
 
       {/* 3. Category image grid */}
       <CategoryGrid />
@@ -63,17 +70,6 @@ export default function HomePage() {
 
       {/* 7. Per-category carousels with EXPLORE ALL buttons */}
       <CategoryCarousels />
-
-      {/* Bridal Banner */}
-      <section className="relative overflow-hidden">
-        <Link to="/collections">
-          <img
-            src="https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415161/zivara/hero-banner.jpg"
-            alt="Zivara Jewels — Crafted for Compliments"
-            className="w-full object-cover object-center"
-          />
-        </Link>
-      </section>
 
       {/* 11. Trust badges */}
       <TrustBadges />
