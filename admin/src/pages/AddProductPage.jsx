@@ -280,7 +280,8 @@ export default function AddProductPage() {
               <Label>Category</Label>
               <select {...register('category_id')} className="input"
                 onChange={e => {
-                  const sel = flattenCategories(categoriesData || []).find(c => c.id === e.target.value);
+                  register('category_id').onChange(e);
+                  const sel = flattenCategories(categoriesData || []).find(c => String(c.id) === e.target.value);
                   setSelectedCategorySlug(sel?.slug || '');
                 }}>
                 <option value="">Select category</option>
@@ -305,25 +306,25 @@ export default function AddProductPage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="col-span-2 sm:col-span-1">
               <Label required>Selling Price (₹)</Label>
-              <input {...register('price', { required: true })} type="number" className="input font-semibold text-green-700" placeholder="0" />
+              <input {...register('price', { required: true, valueAsNumber: true })} type="number" className="input font-semibold text-green-700" placeholder="0" />
               {errors.price && <p className="text-red-500 text-xs mt-1">Required</p>}
             </div>
             <div>
               <Label>MRP / Compare (₹)</Label>
-              <input {...register('compare_price')} type="number" className="input" placeholder="0" />
+              <input {...register('compare_price', { setValueAs: v => v === '' ? null : Number(v) })} type="number" className="input" placeholder="0" />
             </div>
             <div>
               <Label>Cost Price (₹)</Label>
-              <input {...register('cost_price')} type="number" className="input" placeholder="0" />
+              <input {...register('cost_price', { setValueAs: v => v === '' ? null : Number(v) })} type="number" className="input" placeholder="0" />
             </div>
             <div>
               <Label required>Stock Qty</Label>
-              <input {...register('stock_quantity', { required: true })} type="number" className="input" placeholder="0" />
+              <input {...register('stock_quantity', { required: true, valueAsNumber: true })} type="number" className="input" placeholder="0" />
             </div>
           </div>
           <div className="w-32">
             <Label>Low Stock Alert</Label>
-            <input {...register('low_stock_threshold')} type="number" className="input" placeholder="5" />
+            <input {...register('low_stock_threshold', { setValueAs: v => v === '' ? 5 : Number(v) })} type="number" className="input" placeholder="5" />
           </div>
         </SectionCard>
 
@@ -356,7 +357,7 @@ export default function AddProductPage() {
             </div>
             <div>
               <Label>Weight (grams)</Label>
-              <input {...register('weight_grams')} type="number" step="0.001" className="input" placeholder="0.000" />
+              <input {...register('weight_grams', { setValueAs: v => v === '' ? null : Number(v) })} type="number" step="0.001" className="input" placeholder="0.000" />
             </div>
             {styleOptions.length > 0 && (
               <div className="sm:col-span-1">

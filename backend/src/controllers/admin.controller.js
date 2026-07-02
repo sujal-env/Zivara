@@ -157,7 +157,7 @@ const adminCreateProduct = async (req, res, next) => {
      metal_type || null, metal_purity || null, gemstone || null, gemstone_carat || null, weight_grams || null,
      category_id || null, is_active, is_featured, is_new_arrival, is_bestseller,
      Array.isArray(tags) ? tags : [], Array.isArray(occasion) ? occasion : [],
-     stock_quantity || 0, low_stock_threshold, meta_title || null, meta_description || null, product_style || null]
+     stock_quantity || 0, low_stock_threshold || 5, meta_title || null, meta_description || null, product_style || null]
   );
 
   await cache.delPattern('products:*');
@@ -173,6 +173,9 @@ const adminUpdateProduct = async (req, res, next) => {
     'metal_type','metal_purity','gemstone','weight_grams','category_id','is_active','is_featured',
     'is_new_arrival','is_bestseller','stock_quantity','low_stock_threshold','meta_title','meta_description','product_style'];
 
+  const nullableIntFields = new Set(['category_id']);
+  const nullableNumFields = new Set(['compare_price','cost_price','weight_grams']);
+
   const updates = [];
   const params = [];
   let idx = 1;
@@ -180,7 +183,9 @@ const adminUpdateProduct = async (req, res, next) => {
   fields.forEach(field => {
     if (req.body[field] !== undefined) {
       updates.push(`${field} = $${idx++}`);
-      params.push(req.body[field]);
+      let val = req.body[field];
+      if ((nullableIntFields.has(field) || nullableNumFields.has(field)) && val === '') val = null;
+      params.push(val);
     }
   });
 
@@ -312,7 +317,7 @@ const bulkImportProducts = async (req, res, next) => {
 
 // ===================== ORDERS =====================
 const adminListOrders = async (req, res) => {
-  const { page = 1, limit = 20, status, payment_status, search } = req.query;
+  const { page = 1, limit = 20, status, payment_status, search, date, min_price, max_price } = req.query;
   const offset = (Number(page) - 1) * Number(limit);
   const conditions = [];
   const params = [];
@@ -320,7 +325,13 @@ const adminListOrders = async (req, res) => {
 
   if (status) { conditions.push(`o.status = $${idx++}`); params.push(status); }
   if (payment_status) { conditions.push(`o.payment_status = $${idx++}`); params.push(payment_status); }
-  if (search) { conditions.push(`(o.order_number ILIKE $${idx} OR u.email ILIKE $${idx})`); params.push(`%${search}%`); idx++; }
+  if (search) { conditions.push(`(o.order_number ILIKE $${idx} OR u.email ILIKE $${idx} OR u.name ILIKE $${idx})`); params.push(`%${search}%`); idx++; }
+  if (min_price) { conditions.push(`o.total >= $${idx++}`); params.push(Number(min_price)); }
+  if (max_price) { conditions.push(`o.total <= $${idx++}`); params.push(Number(max_price)); }
+  if (date === 'today') { conditions.push(`o.created_at >= DATE_TRUNC('day', NOW() AT TIME ZONE 'Asia/Kolkata') AT TIME ZONE 'Asia/Kolkata'`); }
+  else if (date === 'week') { conditions.push(`o.created_at >= NOW() - INTERVAL '7 days'`); }
+  else if (date === 'month') { conditions.push(`o.created_at >= NOW() - INTERVAL '1 month'`); }
+  else if (date === '3months') { conditions.push(`o.created_at >= NOW() - INTERVAL '3 months'`); }
 
   const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
   const countResult = await query(`SELECT COUNT(*) FROM orders o JOIN users u ON o.user_id = u.id ${where}`, params);
