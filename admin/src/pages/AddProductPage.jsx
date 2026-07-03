@@ -244,14 +244,11 @@ export default function AddProductPage() {
   const uploadImages = async (pid, images) => {
     setUploading(true);
     try {
-      for (const img of images) {
-        const formData = new FormData();
-        formData.append('images', img.file);
-        if (img.color) formData.append('color', img.color);
-        await api.post(`/admin/products/${pid}/images`, formData, {
-          headers: { 'Content-Type': undefined },
-        });
-      }
+      const formData = new FormData();
+      images.forEach(img => formData.append('images', img.file));
+      await api.post(`/admin/products/${pid}/images`, formData, {
+        headers: { 'Content-Type': undefined },
+      });
     } finally {
       setUploading(false);
     }

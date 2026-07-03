@@ -260,6 +260,13 @@ const uploadProductImages = async (req, res, next) => {
   const { productId } = req.params;
   if (!req.files || !req.files.length) return next(createError(400, 'No images uploaded'));
 
+  const { rows: existing } = await query(
+    'SELECT COUNT(*) as count FROM product_images WHERE product_id = $1',
+    [productId]
+  );
+  let nextPosition = parseInt(existing[0].count, 10);
+  const hasExisting = nextPosition > 0;
+
   const uploadedImages = [];
   for (const file of req.files) {
     const result = await new Promise((resolve, reject) => {
@@ -269,9 +276,10 @@ const uploadProductImages = async (req, res, next) => {
       );
       stream.end(file.buffer);
     });
+    const isPrimary = !hasExisting && uploadedImages.length === 0;
     const { rows } = await query(
-      'INSERT INTO product_images (product_id, url, alt_text, is_primary, color) VALUES ($1, $2, $3, $4, $5) RETURNING *',
-      [productId, result.secure_url, req.body.alt_text || null, uploadedImages.length === 0, req.body.color || null]
+      'INSERT INTO product_images (product_id, url, alt_text, is_primary, color, position) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *',
+      [productId, result.secure_url, req.body.alt_text || null, isPrimary, req.body.color || null, nextPosition++]
     );
     uploadedImages.push(rows[0]);
   }
