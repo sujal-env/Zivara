@@ -105,7 +105,7 @@ export default function AddProductPage() {
 
   const DRAFT_KEY = 'zivara_product_draft';
 
-  const { register, handleSubmit, reset, watch, formState: { errors, isSubmitting } } = useForm({
+  const { register, handleSubmit, reset, watch, setValue, formState: { errors, isSubmitting } } = useForm({
     defaultValues: { is_active: true, is_featured: false, is_new_arrival: false, is_bestseller: false }
   });
 
@@ -222,6 +222,13 @@ export default function AddProductPage() {
       setSelectedMetalColors([]);
     }
   }, [productData]);
+
+  // Keep top-level stock_quantity in sync with sum of variant stocks
+  useEffect(() => {
+    if (variants.length === 0) return;
+    const total = variants.reduce((sum, v) => sum + (Number(v.stock_quantity) || 0), 0);
+    setValue('stock_quantity', total, { shouldDirty: false });
+  }, [variants, setValue]);
 
   const addTag = (raw) => {
     const newTags = raw.split(',').map(t => t.trim()).filter(t => t && !tags.includes(t));
@@ -399,7 +406,16 @@ export default function AddProductPage() {
             </div>
             <div>
               <Label required>Stock Qty</Label>
-              <input {...register('stock_quantity', { required: true, valueAsNumber: true })} type="number" className="input" placeholder="0" />
+              <input
+                {...register('stock_quantity', { required: true, valueAsNumber: true })}
+                type="number"
+                className={`input ${variants.length > 0 ? 'bg-gray-50 text-gray-500 cursor-not-allowed' : ''}`}
+                placeholder="0"
+                readOnly={variants.length > 0}
+              />
+              {variants.length > 0 && (
+                <p className="text-[10px] text-gray-400 mt-1">Auto-calculated from variant stocks</p>
+              )}
             </div>
           </div>
           <div className="w-32">
