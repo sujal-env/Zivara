@@ -598,37 +598,39 @@ export default function ProductPage() {
                   )}
                 </div>
               ) : (
-                <div className="flex gap-2.5 mb-5">
-                  {/* Qty stepper */}
-                  <div className="flex items-center border border-gray-200 rounded-sm">
-                    <button onClick={() => setQuantity(q => Math.max(1, q - 1))} className="w-10 h-12 flex items-center justify-center hover:bg-gray-50 transition-colors">
+                <div className="flex flex-col gap-2.5 mb-5">
+                  {/* Row 1: Qty stepper */}
+                  <div className="flex items-center border border-gray-200 rounded-sm w-fit">
+                    <button onClick={() => setQuantity(q => Math.max(1, q - 1))} className="w-10 h-11 flex items-center justify-center hover:bg-gray-50 transition-colors">
                       <Minus size={13} />
                     </button>
                     <span className="w-10 text-center font-sans text-sm select-none">{quantity}</span>
-                    <button onClick={() => setQuantity(q => q + 1)} className="w-10 h-12 flex items-center justify-center hover:bg-gray-50 transition-colors">
+                    <button onClick={() => setQuantity(q => q + 1)} className="w-10 h-11 flex items-center justify-center hover:bg-gray-50 transition-colors">
                       <Plus size={13} />
                     </button>
                   </div>
 
-                  {/* Add to Bag */}
-                  <button
-                    onClick={() => {
-                      if (sizes.length > 0 && !selectedVariant) { setShowSizePicker(true); return; }
-                      addItem(product.id, selectedVariant?.id, quantity);
-                    }}
-                    className="flex-1 btn-primary h-12 flex items-center justify-center gap-2 text-xs tracking-widest whitespace-nowrap"
-                  >
-                    <ShoppingBag size={15} />
-                    Add to Bag
-                  </button>
+                  {/* Row 2: Add to Bag + Wishlist */}
+                  <div className="flex gap-2.5">
+                    <button
+                      onClick={() => {
+                        if (sizes.length > 0 && !selectedVariant) { setShowSizePicker(true); return; }
+                        addItem(product.id, selectedVariant?.id, quantity);
+                      }}
+                      className="flex-1 btn-primary h-12 flex items-center justify-center gap-2 text-xs tracking-widest whitespace-nowrap"
+                    >
+                      <ShoppingBag size={15} />
+                      Add to Bag
+                    </button>
 
-                  {/* Wishlist */}
-                  <button
-                    onClick={() => toggle(product.id)}
-                    className={`w-12 h-12 border flex items-center justify-center transition-all flex-shrink-0 rounded-sm ${wishlisted ? 'border-rose-gold-500 bg-rose-gold-50 text-rose-gold-500' : 'border-gray-200 hover:border-luxury-black text-luxury-gray hover:text-luxury-black'}`}
-                  >
-                    <Heart size={17} className={wishlisted ? 'fill-rose-gold-500' : ''} />
-                  </button>
+                    {/* Wishlist */}
+                    <button
+                      onClick={() => toggle(product.id)}
+                      className={`w-12 h-12 border flex items-center justify-center transition-all flex-shrink-0 rounded-sm ${wishlisted ? 'border-rose-gold-500 bg-rose-gold-50 text-rose-gold-500' : 'border-gray-200 hover:border-luxury-black text-luxury-gray hover:text-luxury-black'}`}
+                    >
+                      <Heart size={17} className={wishlisted ? 'fill-rose-gold-500' : ''} />
+                    </button>
+                  </div>
                 </div>
               )}
 
