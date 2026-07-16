@@ -289,53 +289,81 @@ export default function ProductPage() {
       </nav>
 
       <div className="grid lg:grid-cols-2 gap-5 sm:gap-10 lg:gap-16">
-        {/* Image Gallery */}
-        <div>
-          {/* Constrained so the image doesn't overflow the viewport */}
-          <div className="relative bg-cream overflow-hidden mb-3 group aspect-[4/5] max-h-[70vh]">
-            {images.map((img, i) => (
-              <img
-                key={img.url}
-                src={img.url}
-                alt={product.name}
-                onClick={() => setShowLightbox(true)}
-                className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-300 cursor-zoom-in ${i === selectedImage ? 'opacity-100' : 'opacity-0'}`}
-              />
-            ))}
-            {discount > 0 && <span className="absolute top-4 left-4 badge-sale z-10">{discount}% Off</span>}
-            {product.is_new_arrival && <span className="absolute top-4 right-4 badge-new z-10">New</span>}
-            <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 bg-white/80 px-2 py-1 text-[10px] font-sans text-luxury-gray pointer-events-none">
-              <ZoomIn size={10} />
-              Click to zoom
-            </div>
-          </div>
+        {/* Image Gallery — vertical filmstrip */}
+        <div className="flex gap-3">
 
-          {/* Lightbox */}
-          {showLightbox && (
-            <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4" onClick={() => setShowLightbox(false)}>
-              <button className="absolute top-4 right-4 text-white/70 hover:text-white" onClick={() => setShowLightbox(false)}>
-                <X size={28} />
-              </button>
-              <img
-                src={images[selectedImage]?.url}
-                alt={product.name}
-                className="max-w-full max-h-full object-contain"
-                onClick={e => e.stopPropagation()}
-              />
-            </div>
-          )}
-
+          {/* Thumbnail strip — hidden on mobile, shown on desktop */}
           {images.length > 1 && (
-            <div className="grid grid-cols-5 gap-2">
+            <div className="hidden sm:flex flex-col gap-2 w-[72px] flex-shrink-0">
               {images.map((img, i) => (
-                <button key={i} onClick={() => setSelectedImage(i)}
-                  className={`aspect-square overflow-hidden border-2 transition-colors ${selectedImage === i ? 'border-rose-gold-500' : 'border-transparent'}`}>
+                <button
+                  key={i}
+                  onClick={() => setSelectedImage(i)}
+                  className={`w-full aspect-square overflow-hidden border-2 transition-all duration-200 flex-shrink-0 ${
+                    selectedImage === i
+                      ? 'border-rose-gold-500 shadow-sm'
+                      : 'border-transparent hover:border-rose-gold-200'
+                  }`}
+                >
                   <img src={img.url} alt="" className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>
           )}
+
+          {/* Main image */}
+          <div className="flex-1 flex flex-col gap-3">
+            <div className="relative bg-[#f9f5f2] overflow-hidden group aspect-[4/5] max-h-[75vh]">
+              {images.map((img, i) => (
+                <img
+                  key={img.url}
+                  src={img.url}
+                  alt={product.name}
+                  onClick={() => setShowLightbox(true)}
+                  className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-300 cursor-zoom-in ${i === selectedImage ? 'opacity-100' : 'opacity-0'}`}
+                />
+              ))}
+              {discount > 0 && <span className="absolute top-4 left-4 badge-sale z-10">{discount}% Off</span>}
+              {product.is_new_arrival && <span className="absolute top-4 right-4 badge-new z-10">New</span>}
+              <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 bg-white/80 backdrop-blur-sm px-2 py-1 text-[10px] font-sans text-luxury-gray pointer-events-none rounded-sm">
+                <ZoomIn size={10} />
+                Click to zoom
+              </div>
+            </div>
+
+            {/* Mobile thumbnails — horizontal strip below image */}
+            {images.length > 1 && (
+              <div className="flex sm:hidden gap-2 overflow-x-auto scrollbar-hide">
+                {images.map((img, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setSelectedImage(i)}
+                    className={`w-14 h-14 flex-shrink-0 overflow-hidden border-2 transition-all duration-200 ${
+                      selectedImage === i ? 'border-rose-gold-500' : 'border-transparent hover:border-rose-gold-200'
+                    }`}
+                  >
+                    <img src={img.url} alt="" className="w-full h-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
+
+        {/* Lightbox */}
+        {showLightbox && (
+          <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4" onClick={() => setShowLightbox(false)}>
+            <button className="absolute top-4 right-4 text-white/70 hover:text-white" onClick={() => setShowLightbox(false)}>
+              <X size={28} />
+            </button>
+            <img
+              src={images[selectedImage]?.url}
+              alt={product.name}
+              className="max-w-full max-h-full object-contain"
+              onClick={e => e.stopPropagation()}
+            />
+          </div>
+        )}
 
         {/* Product Info */}
         <div>
