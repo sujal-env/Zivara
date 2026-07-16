@@ -26,7 +26,7 @@ function CategoryCarousel({ slug, label, bg }) {
   });
 
   const products = data?.data || [];
-  if (!isLoading && products.length === 0) return null;
+  if (!isLoading && products.length < 3) return null;
 
   const scroll = (dir) => scrollRef.current?.scrollBy({ left: dir * 260, behavior: 'smooth' });
 
