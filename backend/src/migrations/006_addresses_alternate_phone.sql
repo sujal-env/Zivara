@@ -1,0 +1,1 @@
+ALTER TABLE addresses ADD COLUMN IF NOT EXISTS alternate_phone VARCHAR(15);

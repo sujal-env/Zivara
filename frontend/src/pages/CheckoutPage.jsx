@@ -1,8 +1,8 @@
-import { useState, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { useQuery } from '@tanstack/react-query';
-import { Check, CreditCard, Smartphone, Tag, X } from 'lucide-react';
+import { Check, CreditCard, Smartphone, Tag, X, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../lib/api';
 import { useCartStore } from '../store/cartStore';
@@ -25,12 +25,41 @@ export default function CheckoutPage() {
   const [paymentMethod, setPaymentMethod] = useState('razorpay');
   const [loading, setLoading] = useState(false);
   const [showAddressForm, setShowAddressForm] = useState(false);
+  const [pincodeLoading, setPincodeLoading] = useState(false);
   const navigate = useNavigate();
   const { user } = useAuthStore();
   const { items, subtotal, appliedCoupon, clearLocalCart, getDiscountedTotal } = useCartStore();
-  const { register, handleSubmit, reset, formState: { errors } } = useForm();
+  const { register, handleSubmit, reset, setValue, watch, formState: { errors } } = useForm({
+    defaultValues: { phone: user?.phone || '' }
+  });
   const [couponCode, setCouponCode] = useState('');
   const [couponLoading, setCouponLoading] = useState(false);
+
+  const watchedPincode = watch('pincode');
+
+  useEffect(() => {
+    const pin = watchedPincode?.trim();
+    if (!pin || pin.length !== 6 || !/^\d{6}$/.test(pin)) return;
+
+    let cancelled = false;
+    setPincodeLoading(true);
+    fetch(`https://api.postalpincode.in/pincode/${pin}`)
+      .then(r => r.json())
+      .then(data => {
+        if (cancelled) return;
+        const postOffice = data?.[0]?.PostOffice?.[0];
+        if (postOffice) {
+          setValue('city', postOffice.District, { shouldValidate: true });
+          setValue('state', postOffice.State, { shouldValidate: true });
+        } else {
+          toast.error('Pincode not found. Please enter city and state manually.');
+        }
+      })
+      .catch(() => { if (!cancelled) toast.error('Could not fetch pincode details.'); })
+      .finally(() => { if (!cancelled) setPincodeLoading(false); });
+
+    return () => { cancelled = true; };
+  }, [watchedPincode, setValue]);
 
   const applyCoupon = async () => {
     if (!couponCode.trim()) return;
@@ -179,13 +208,46 @@ export default function CheckoutPage() {
               </button>
               {showAddressForm && (
                 <form onSubmit={handleSubmit(addAddress)} className="grid grid-cols-2 gap-3 mt-2">
-                  <input {...register('name', { required: true })} placeholder="Full Name" className="input-field col-span-2" />
-                  <input {...register('phone', { required: true })} placeholder="Phone Number" className="input-field" />
-                  <input {...register('pincode', { required: true })} placeholder="Pincode" className="input-field" />
-                  <input {...register('line1', { required: true })} placeholder="Address Line 1" className="input-field col-span-2" />
+                  <input {...register('name', { required: true })} placeholder="Full Name *" className="input-field col-span-2" />
+
+                  {/* Phone pre-filled from account */}
+                  <input
+                    {...register('phone', { required: true })}
+                    placeholder="Phone Number *"
+                    className="input-field"
+                    defaultValue={user?.phone || ''}
+                  />
+                  {/* Alternate phone — optional */}
+                  <input {...register('alternate_phone')} placeholder="Alternate Phone (optional)" className="input-field" />
+
+                  {/* Pincode with auto-fetch */}
+                  <div className="relative col-span-2">
+                    <input
+                      {...register('pincode', { required: true, pattern: /^\d{6}$/ })}
+                      placeholder="Pincode *"
+                      maxLength={6}
+                      className="input-field w-full pr-8"
+                    />
+                    {pincodeLoading && (
+                      <Loader2 size={14} className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-rose-gold-400" />
+                    )}
+                  </div>
+
+                  <input {...register('line1', { required: true })} placeholder="Address Line 1 *" className="input-field col-span-2" />
                   <input {...register('line2')} placeholder="Address Line 2 (optional)" className="input-field col-span-2" />
-                  <input {...register('city', { required: true })} placeholder="City" className="input-field" />
-                  <input {...register('state', { required: true })} placeholder="State" className="input-field" />
+
+                  {/* City/District and State — auto-filled from pincode, still editable */}
+                  <input
+                    {...register('city', { required: true })}
+                    placeholder="District / City *"
+                    className={`input-field ${pincodeLoading ? 'bg-gray-50 text-luxury-gray' : ''}`}
+                  />
+                  <input
+                    {...register('state', { required: true })}
+                    placeholder="State *"
+                    className={`input-field ${pincodeLoading ? 'bg-gray-50 text-luxury-gray' : ''}`}
+                  />
+
                   <button type="submit" className="btn-primary col-span-2 py-3">Save Address</button>
                 </form>
               )}
