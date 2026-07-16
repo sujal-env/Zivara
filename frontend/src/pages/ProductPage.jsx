@@ -616,7 +616,7 @@ export default function ProductPage() {
                       if (sizes.length > 0 && !selectedVariant) { setShowSizePicker(true); return; }
                       addItem(product.id, selectedVariant?.id, quantity);
                     }}
-                    className="flex-1 btn-primary h-12 flex items-center justify-center gap-2 text-[11px] tracking-[0.2em]"
+                    className="flex-1 btn-primary h-12 flex items-center justify-center gap-2 text-xs tracking-widest whitespace-nowrap"
                   >
                     <ShoppingBag size={15} />
                     Add to Bag
