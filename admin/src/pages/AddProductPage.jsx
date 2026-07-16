@@ -201,6 +201,8 @@ export default function AddProductPage() {
       low_stock_threshold: p.low_stock_threshold || 5,
       gemstone: p.gemstone || '',
       weight_grams: p.weight_grams || '',
+      metal_type: p.metal_type || '',
+      metal_purity: p.metal_purity || '',
       is_active: p.is_active ?? true,
       is_featured: p.is_featured ?? false,
       is_new_arrival: p.is_new_arrival ?? false,
@@ -448,9 +450,20 @@ export default function AddProductPage() {
 
           <div className="grid sm:grid-cols-3 gap-4">
             <div>
+              <Label>Metal Type</Label>
+              <input {...register('metal_type')} className="input" placeholder="e.g., Gold, Silver, Rose Gold" />
+            </div>
+            <div>
+              <Label>Metal Purity</Label>
+              <input {...register('metal_purity')} className="input" placeholder="e.g., 925 Sterling, 18K, 22K" />
+            </div>
+            <div>
               <Label>Gemstone / Stone</Label>
               <input {...register('gemstone')} className="input" placeholder="e.g., Opal (Synthetic)" />
             </div>
+          </div>
+
+          <div className="grid sm:grid-cols-3 gap-4">
             <div>
               <Label>Weight (grams)</Label>
               <input {...register('weight_grams', { setValueAs: v => v === '' ? null : Number(v) })} type="number" step="0.001" className="input" placeholder="0.000" />
