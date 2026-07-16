@@ -11,35 +11,76 @@ import { useWishlistStore } from '../store/wishlistStore';
 
 const SIZE_GUIDE = {
   rings: [
-    { size: '5', diameter: '15.7mm', circumference: '49.3mm', indian: '10' },
-    { size: '6', diameter: '16.5mm', circumference: '51.9mm', indian: '12' },
-    { size: '7', diameter: '17.3mm', circumference: '54.4mm', indian: '14' },
-    { size: '8', diameter: '18.2mm', circumference: '57.2mm', indian: '16' },
-    { size: '9', diameter: '19.0mm', circumference: '59.7mm', indian: '18' },
-    { size: '10', diameter: '19.8mm', circumference: '62.1mm', indian: '20' },
-    { size: '11', diameter: '20.6mm', circumference: '64.6mm', indian: '22' },
-    { size: '12', diameter: '21.4mm', circumference: '67.2mm', indian: '24' },
+    { 'Indian Size': '10', 'US Size': '5', 'Diameter': '15.7mm', 'Circumference': '49.3mm' },
+    { 'Indian Size': '12', 'US Size': '6', 'Diameter': '16.5mm', 'Circumference': '51.9mm' },
+    { 'Indian Size': '14', 'US Size': '7', 'Diameter': '17.3mm', 'Circumference': '54.4mm' },
+    { 'Indian Size': '16', 'US Size': '8', 'Diameter': '18.2mm', 'Circumference': '57.2mm' },
+    { 'Indian Size': '18', 'US Size': '9', 'Diameter': '19.0mm', 'Circumference': '59.7mm' },
+    { 'Indian Size': '20', 'US Size': '10', 'Diameter': '19.8mm', 'Circumference': '62.1mm' },
+    { 'Indian Size': '22', 'US Size': '11', 'Diameter': '20.6mm', 'Circumference': '64.6mm' },
+    { 'Indian Size': '24', 'US Size': '12', 'Diameter': '21.4mm', 'Circumference': '67.2mm' },
   ],
   bangles: [
-    { size: '2/2', diameter: '52mm', wrist: 'XS — up to 6"' },
-    { size: '2/4', diameter: '56mm', wrist: 'S — 6" to 6.5"' },
-    { size: '2/6', diameter: '60mm', wrist: 'M — 6.5" to 7"' },
-    { size: '2/8', diameter: '64mm', wrist: 'L — 7" to 7.5"' },
-    { size: '2/10', diameter: '68mm', wrist: 'XL — above 7.5"' },
+    { 'Size': '2/2', 'Inner Diameter': '52mm', 'Wrist Fit': 'XS — up to 6" / 15.2cm' },
+    { 'Size': '2/4', 'Inner Diameter': '54mm', 'Wrist Fit': 'S — 6" to 6.5" / 15.2–16.5cm' },
+    { 'Size': '2/6', 'Inner Diameter': '56mm', 'Wrist Fit': 'M — 6.5" to 7" / 16.5–17.8cm' },
+    { 'Size': '2/8', 'Inner Diameter': '58mm', 'Wrist Fit': 'L — 7" to 7.5" / 17.8–19cm' },
+    { 'Size': '2/10', 'Inner Diameter': '60mm', 'Wrist Fit': 'XL — above 7.5" / 19cm+' },
+  ],
+  bracelets: [
+    { 'Type': 'Adjustable', 'Fits Wrist': 'Up to 8" / 20cm', 'Note': 'Pull-string or hook closure' },
+    { 'Type': 'Free Size', 'Fits Wrist': '6" to 8" / 15–20cm', 'Note': 'Flexible chain or elastic' },
+    { 'Type': 'S (Petite)', 'Fits Wrist': 'Up to 6.5" / 16.5cm', 'Note': 'Fixed chain' },
+    { 'Type': 'M (Regular)', 'Fits Wrist': '6.5" to 7.5" / 16.5–19cm', 'Note': 'Fixed chain' },
+    { 'Type': 'L (Plus)', 'Fits Wrist': 'Above 7.5" / 19cm+', 'Note': 'Fixed chain' },
   ],
   necklaces: [
-    { length: '14"', style: 'Choker', fits: 'Close to neck' },
-    { length: '16"', style: 'Collar', fits: 'Just below collar' },
-    { length: '18"', style: 'Princess', fits: 'At collarbone' },
-    { length: '20"', style: 'Matinee', fits: 'Below collarbone' },
-    { length: '24"', style: 'Opera', fits: 'Above bust' },
+    { 'Length': '14" / 35cm', 'Style': 'Choker', 'Sits At': 'Close to neck' },
+    { 'Length': '16" / 40cm', 'Style': 'Collar', 'Sits At': 'Just below collar' },
+    { 'Length': '18" / 45cm', 'Style': 'Princess', 'Sits At': 'At collarbone' },
+    { 'Length': '20" / 50cm', 'Style': 'Matinee', 'Sits At': 'Below collarbone' },
+    { 'Length': '24" / 60cm', 'Style': 'Opera', 'Sits At': 'Above bust' },
+    { 'Length': 'Adjustable', 'Style': 'All styles', 'Sits At': 'Customise as needed' },
+    { 'Length': 'Free Size', 'Style': 'Chain / Thread', 'Sits At': 'One size fits all' },
+  ],
+  pendants: [
+    { 'Chain Length': '16" / 40cm', 'Pendant Drop': 'Up to 1.5cm', 'Note': 'Short, sits high' },
+    { 'Chain Length': '18" / 45cm', 'Pendant Drop': '1.5–3cm', 'Note': 'Most popular length' },
+    { 'Chain Length': '20" / 50cm', 'Pendant Drop': '3–5cm', 'Note': 'Statement look' },
+    { 'Chain Length': 'Adjustable', 'Pendant Drop': 'Varies', 'Note': 'Extender included' },
+    { 'Chain Length': 'Free Size', 'Pendant Drop': 'Varies', 'Note': 'Flexible thread/cord' },
+  ],
+  anklets: [
+    { 'Size': 'Free Size', 'Fits Ankle': 'Up to 10" / 25cm', 'Note': 'Adjustable extension chain' },
+    { 'Size': 'S', 'Fits Ankle': 'Up to 8.5" / 21.5cm', 'Note': 'Fixed length' },
+    { 'Size': 'M', 'Fits Ankle': '8.5"–10" / 21.5–25cm', 'Note': 'Fixed length' },
+    { 'Size': 'L', 'Fits Ankle': 'Above 10" / 25cm+', 'Note': 'Fixed length' },
   ],
 };
 
-function SizeGuideModal({ onClose, category }) {
+const SIZE_GUIDE_LABELS = {
+  rings: 'Rings',
+  bangles: 'Bangles',
+  bracelets: 'Bracelets',
+  necklaces: 'Necklaces',
+  pendants: 'Pendants',
+  anklets: 'Anklets',
+};
+
+function getDefaultTab(category) {
   const cat = category?.toLowerCase() || '';
-  const type = cat.includes('ring') ? 'rings' : cat.includes('bangle') || cat.includes('bracelet') ? 'bangles' : 'necklaces';
-  const data = SIZE_GUIDE[type];
+  if (cat.includes('ring')) return 'rings';
+  if (cat.includes('bangle')) return 'bangles';
+  if (cat.includes('bracelet')) return 'bracelets';
+  if (cat.includes('necklace')) return 'necklaces';
+  if (cat.includes('pendant')) return 'pendants';
+  if (cat.includes('anklet')) return 'anklets';
+  return 'bangles';
+}
+
+function SizeGuideModal({ onClose, category }) {
+  const [activeTab, setActiveTab] = useState(getDefaultTab(category));
+  const data = SIZE_GUIDE[activeTab];
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onClose}>
@@ -47,43 +88,57 @@ function SizeGuideModal({ onClose, category }) {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="bg-white max-w-lg w-full p-6 shadow-2xl"
+        className="bg-white max-w-2xl w-full p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
         onClick={e => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between mb-5">
+        <div className="flex items-center justify-between mb-4">
           <h3 className="font-serif text-xl text-luxury-black">Size Guide</h3>
           <button onClick={onClose} className="text-luxury-gray hover:text-luxury-black"><X size={18} /></button>
         </div>
 
-        <div className="flex gap-3 mb-5">
+        {/* Category tabs */}
+        <div className="flex flex-wrap gap-2 mb-5">
           {Object.keys(SIZE_GUIDE).map(t => (
-            <button key={t} onClick={() => {}} className={`text-xs font-sans uppercase tracking-widest px-3 py-1.5 border transition-colors ${type === t ? 'border-rose-gold-500 bg-rose-gold-50 text-rose-gold-600' : 'border-gray-200 text-luxury-gray'}`}>
-              {t}
+            <button
+              key={t}
+              onClick={() => setActiveTab(t)}
+              className={`text-xs font-sans uppercase tracking-widest px-3 py-1.5 border rounded-full transition-colors ${activeTab === t ? 'border-rose-gold-500 bg-rose-gold-500 text-white' : 'border-gray-200 text-luxury-gray hover:border-rose-gold-300'}`}
+            >
+              {SIZE_GUIDE_LABELS[t]}
             </button>
           ))}
         </div>
 
-        <table className="w-full text-sm font-sans">
-          <thead>
-            <tr className="border-b border-pink-100">
-              {Object.keys(data[0]).map(k => (
-                <th key={k} className="text-left py-2 text-xs text-luxury-gray uppercase tracking-wider capitalize">{k.replace('_', ' ')}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((row, i) => (
-              <tr key={i} className="border-b border-pink-50">
-                {Object.values(row).map((v, j) => (
-                  <td key={j} className="py-2.5 text-luxury-black">{v}</td>
+        {/* Tip for adjustable/free size categories */}
+        {(activeTab === 'bracelets' || activeTab === 'pendants' || activeTab === 'anklets') && (
+          <div className="bg-rose-gold-50 border border-rose-gold-100 rounded-lg px-4 py-2.5 mb-4 text-xs font-sans text-rose-gold-700">
+            💡 Most Zivara {SIZE_GUIDE_LABELS[activeTab].toLowerCase()} are adjustable or free size — they fit most wrist/neck sizes.
+          </div>
+        )}
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm font-sans">
+            <thead>
+              <tr className="border-b border-pink-100 bg-rose-gold-50">
+                {Object.keys(data[0]).map(k => (
+                  <th key={k} className="text-left px-3 py-2.5 text-xs text-luxury-gray uppercase tracking-wider whitespace-nowrap">{k}</th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {data.map((row, i) => (
+                <tr key={i} className={`border-b border-pink-50 ${i % 2 === 0 ? 'bg-white' : 'bg-gray-50/50'}`}>
+                  {Object.values(row).map((v, j) => (
+                    <td key={j} className="px-3 py-2.5 text-luxury-black text-sm">{v}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
-        <p className="text-xs text-luxury-gray font-sans mt-4">
-          * Sizes may vary slightly. If between sizes, we recommend the larger size.
+        <p className="text-xs text-luxury-gray font-sans mt-4 leading-relaxed">
+          * Sizes may vary slightly. If between sizes, we recommend the larger size. For assistance, WhatsApp us at +91-XXXXXXXXXX.
         </p>
       </motion.div>
     </div>
@@ -286,7 +341,12 @@ export default function ProductPage() {
           {product.category_name && (
             <p className="section-subtitle mb-2 text-sm">{product.category_name}</p>
           )}
-          <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl text-luxury-black mb-2 sm:mb-4 leading-tight">{product.name}</h1>
+          <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl text-luxury-black mb-2 sm:mb-3 leading-tight">{product.name}</h1>
+
+          {/* Short description — tagline */}
+          {product.short_description && (
+            <p className="font-sans text-sm text-luxury-gray leading-relaxed mb-3 sm:mb-4 italic">{product.short_description}</p>
+          )}
 
           {/* Rating */}
           {product.average_rating > 0 && (
