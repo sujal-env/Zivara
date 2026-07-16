@@ -31,6 +31,7 @@ export default function LoginPage() {
   const [showPass, setShowPass] = useState(false);
   const [remember, setRemember] = useState(false);
   const [showNotFound, setShowNotFound] = useState(false);
+  const [notFoundDismissable, setNotFoundDismissable] = useState(false);
   const [formError, setFormError] = useState('');
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm();
   const { login } = useAuthStore();
@@ -48,7 +49,9 @@ export default function LoginPage() {
     } catch (err) {
       const status = err.response?.status;
       if (status === 404) {
+        setNotFoundDismissable(false);
         setShowNotFound(true);
+        setTimeout(() => setNotFoundDismissable(true), 400);
       } else {
         const msg = err.response?.data?.message || 'Login failed. Please try again.';
         setFormError(msg);
@@ -330,7 +333,7 @@ export default function LoginPage() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center px-4"
             style={{ background: 'rgba(0,0,0,0.45)' }}
-            onClick={() => setShowNotFound(false)}
+            onClick={() => notFoundDismissable && setShowNotFound(false)}
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.92, y: 20 }}
