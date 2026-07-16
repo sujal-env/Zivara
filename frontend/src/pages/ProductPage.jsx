@@ -217,9 +217,9 @@ export default function ProductPage() {
         <meta name="twitter:image" content={productImage} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-10">
-      {/* Breadcrumb — hidden on mobile to save space */}
-      <nav className="hidden sm:flex items-center gap-2 text-xs font-sans text-luxury-gray mb-8">
+      <div className="max-w-7xl mx-auto px-4 py-4 sm:py-10">
+      {/* Breadcrumb */}
+      <nav className="flex items-center gap-2 text-xs font-sans text-luxury-gray mb-4 sm:mb-8">
         <Link to="/" className="hover:text-rose-gold-500">Home</Link>
         <ChevronRight size={12} />
         <Link to="/collections" className="hover:text-rose-gold-500">Collections</Link>
@@ -233,142 +233,7 @@ export default function ProductPage() {
         <span className="text-luxury-black">{product.name}</span>
       </nav>
 
-      {/* Mobile: side-by-side. Desktop: 2-col grid */}
-      <div className="flex gap-3 sm:hidden mb-3">
-        {/* Mobile image — left half */}
-        <div className="w-[48%] flex-shrink-0">
-          <div className="relative bg-cream overflow-hidden mb-2 group">
-            <Zoom>
-              <img
-                src={images[selectedImage]?.url}
-                alt={product.name}
-                className="w-full object-contain max-h-[42vh]"
-              />
-            </Zoom>
-            {discount > 0 && <span className="absolute top-2 left-2 badge-sale z-10 text-[9px] px-1.5 py-0.5">{discount}% Off</span>}
-            {product.is_new_arrival && <span className="absolute top-2 right-2 badge-new z-10 text-[9px] px-1.5 py-0.5">New</span>}
-          </div>
-          {images.length > 1 && (
-            <div className="flex gap-1 overflow-x-auto scrollbar-hide">
-              {images.map((img, i) => (
-                <button key={i} onClick={() => setSelectedImage(i)}
-                  className={`flex-shrink-0 w-8 h-8 overflow-hidden border-2 transition-colors ${selectedImage === i ? 'border-rose-gold-500' : 'border-transparent'}`}>
-                  <img src={img.url} alt="" className="w-full h-full object-cover" />
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Mobile info — right half */}
-        <div className="flex-1 min-w-0 flex flex-col">
-          {product.category_name && (
-            <p className="font-sans text-[9px] uppercase tracking-widest text-rose-gold-500 mb-0.5">{product.category_name}</p>
-          )}
-          <h1 className="font-serif text-base leading-tight text-luxury-black mb-1">{product.name}</h1>
-
-          {product.average_rating > 0 && (
-            <div className="flex items-center gap-1 mb-1">
-              <div className="flex gap-0.5">
-                {[1,2,3,4,5].map(i => (
-                  <Star key={i} size={10} className={i <= Math.round(product.average_rating) ? 'fill-gold text-gold' : 'text-gray-200 fill-gray-200'} />
-                ))}
-              </div>
-              <a href="#reviews" className="text-[10px] text-rose-gold-500 font-sans">{product.review_count}</a>
-            </div>
-          )}
-
-          <div className="flex items-center gap-1 mb-1.5 flex-wrap">
-            <span className="font-sans font-bold text-base text-luxury-black">₹{price.toLocaleString('en-IN')}</span>
-            {product.compare_price && (
-              <span className="text-[11px] text-luxury-gray line-through font-sans">₹{parseFloat(product.compare_price).toLocaleString('en-IN')}</span>
-            )}
-            {discount > 0 && <span className="bg-rose-gold-500 text-white font-sans text-[9px] font-semibold px-1.5 py-0.5 rounded-full whitespace-nowrap">-{discount}%</span>}
-          </div>
-
-          {/* Size guide */}
-          <button onClick={() => setShowSizeGuide(true)} className="flex items-center gap-1 text-[10px] text-rose-gold-500 font-sans mb-2">
-            <Ruler size={10} /> Size Guide
-          </button>
-
-          {/* Colors */}
-          {colors.length > 0 && (
-            <div className="flex gap-1.5 flex-wrap mb-2">
-              {colors.map(color => {
-                const colorMap = {
-                  'Gold': '#D4AF37', 'Rose Gold': '#B76E79', 'Silver': '#C0C0C0',
-                  'White Gold': '#E8E8E8', 'Platinum': '#E5E4E2', 'Yellow Gold': '#FFD700',
-                  'Black': '#1A1A1A', 'Red': '#DC143C', 'Blue': '#4169E1', 'Green': '#228B22',
-                };
-                return (
-                  <button key={color} onClick={() => { const c = selectedColor === color ? null : color; setSelectedColor(c); setSelectedImage(c ? getImageIndexForColor(c) : 0); }}
-                    title={color}
-                    className={`w-5 h-5 rounded-full border-2 transition-all ${selectedColor === color ? 'border-rose-gold-500 scale-110' : 'border-gray-200'}`}
-                    style={{ backgroundColor: colorMap[color] || '#B76E79' }}
-                  />
-                );
-              })}
-            </div>
-          )}
-
-          {/* Sizes */}
-          {sizes.length > 0 && (
-            <div className="flex gap-1 flex-wrap mb-2">
-              {sizes.map(v => (
-                <button key={v.id} onClick={() => setSelectedVariant(selectedVariant?.id === v.id ? null : v)}
-                  className={`px-2 py-0.5 text-[10px] font-sans border transition-colors ${selectedVariant?.id === v.id ? 'border-rose-gold-500 bg-rose-gold-50 text-rose-gold-600' : 'border-gray-200'} ${v.stock_quantity === 0 ? 'opacity-40 cursor-not-allowed line-through' : ''}`}
-                  disabled={v.stock_quantity === 0}>
-                  {v.size?.toLowerCase() === 'free size' ? 'Free' : v.size}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Qty + stock */}
-          <div className="flex items-center gap-2 mb-2">
-            <div className="flex items-center border border-gray-200">
-              <button onClick={() => setQuantity(q => Math.max(1, q - 1))} className="w-7 h-7 flex items-center justify-center"><Minus size={11} /></button>
-              <span className="w-7 text-center font-sans text-xs">{quantity}</span>
-              <button onClick={() => setQuantity(q => q + 1)} className="w-7 h-7 flex items-center justify-center"><Plus size={11} /></button>
-            </div>
-            <p className="text-[10px] text-luxury-gray font-sans">
-              {isOutOfStock ? <span className="text-red-400">Out of stock</span> : `${product.stock_quantity} avail.`}
-            </p>
-          </div>
-
-          {/* Add to bag */}
-          <div className="flex gap-2 mb-3">
-            {isOutOfStock ? (
-              <button onClick={() => setShowNotifyForm(true)}
-                className="flex-1 border border-rose-gold-500 text-rose-gold-500 py-2 text-[10px] font-sans uppercase tracking-wider">
-                Notify Me
-              </button>
-            ) : (
-              <button onClick={() => addItem(product.id, selectedVariant?.id, quantity)}
-                className="flex-1 btn-primary py-2 flex items-center justify-center gap-1 text-[11px] whitespace-nowrap">
-                <ShoppingBag size={11} /> Add to Bag
-              </button>
-            )}
-            <button onClick={() => toggle(product.id)}
-              className={`w-9 h-9 border flex items-center justify-center ${wishlisted ? 'border-rose-gold-500 bg-rose-gold-50' : 'border-gray-200'}`}>
-              <Heart size={14} className={wishlisted ? 'fill-rose-gold-500 text-rose-gold-500' : ''} />
-            </button>
-          </div>
-
-          {/* Trust */}
-          <div className="space-y-1 border-t border-pink-100 pt-2">
-            <div className="flex items-center gap-1.5 text-[10px] text-luxury-gray font-sans">
-              <Shield size={11} className="text-rose-gold-400 flex-shrink-0" /> BIS Hallmark — 100% Genuine
-            </div>
-            <div className="flex items-center gap-1.5 text-[10px] text-luxury-gray font-sans">
-              <Truck size={11} className="text-rose-gold-400 flex-shrink-0" /> Free delivery on ₹1299+
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Desktop layout */}
-      <div className="hidden sm:grid lg:grid-cols-2 gap-10 lg:gap-16">
+      <div className="grid lg:grid-cols-2 gap-5 sm:gap-10 lg:gap-16">
         {/* Image Gallery */}
         <div>
           <div className="relative bg-cream overflow-hidden mb-3 group">
@@ -600,14 +465,14 @@ export default function ProductPage() {
             ))}
           </div>
         </div>
-      </div>{/* end desktop grid */}
+      </div>
 
       {/* Tabs */}
-      <div className="mt-6 sm:mt-16 border-t border-pink-100 pt-4 sm:pt-10">
-        <div className="flex gap-5 sm:gap-8 border-b border-pink-100 mb-5 sm:mb-8">
+      <div className="mt-16 border-t border-pink-100 pt-10">
+        <div className="flex gap-8 border-b border-pink-100 mb-8">
           {['description', 'details', 'reviews'].map(tab => (
             <button key={tab} onClick={() => setActiveTab(tab)}
-              className={`pb-3 text-[10px] sm:text-xs font-sans uppercase tracking-[0.2em] border-b-2 transition-colors ${activeTab === tab ? 'border-rose-gold-500 text-rose-gold-500' : 'border-transparent text-luxury-gray hover:text-luxury-black'}`}>
+              className={`pb-3 text-xs font-sans uppercase tracking-[0.2em] border-b-2 transition-colors ${activeTab === tab ? 'border-rose-gold-500 text-rose-gold-500' : 'border-transparent text-luxury-gray hover:text-luxury-black'}`}>
               {tab === 'reviews' ? `Reviews (${product.review_count})` : tab}
             </button>
           ))}
