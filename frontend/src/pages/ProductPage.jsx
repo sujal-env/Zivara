@@ -439,7 +439,7 @@ export default function ProductPage() {
 
               {/* Price */}
               <div className="flex items-baseline gap-2.5 mb-4">
-                <span className="font-sans font-semibold text-2xl sm:text-3xl text-luxury-black">
+                <span className="font-sans font-medium text-xl sm:text-2xl text-luxury-black">
                   ₹{price.toLocaleString('en-IN')}
                 </span>
                 {product.compare_price && (

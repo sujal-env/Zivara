@@ -602,6 +602,38 @@ export default function AddProductPage() {
             <Label>Also Appears In <span className="normal-case text-gray-400 font-normal">(cross-category visibility)</span></Label>
             <ChipGroup options={EXTRA_CATEGORIES} selected={selectedCategories} onChange={setSelectedCategories} />
           </div>
+
+          {/* Physical & Packaging Details */}
+          <div className="grid sm:grid-cols-3 gap-4">
+            <div>
+              <Label>Finish</Label>
+              <input {...register('finish')} className="input" placeholder="e.g., Gold Plated, Matte, Polished" />
+            </div>
+            <div>
+              <Label>Plating</Label>
+              <input {...register('plating')} className="input" placeholder="e.g., 18K Gold, Rhodium, Rose Gold" />
+            </div>
+            <div>
+              <Label>Closure Type</Label>
+              <input {...register('closure_type')} className="input" placeholder="e.g., Lobster Clasp, Push Back, Hook" />
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-3 gap-4">
+            <div>
+              <Label>Chain Length (cm)</Label>
+              <input {...register('chain_length_cm', { setValueAs: v => v === '' ? null : Number(v) })} type="number" step="0.1" className="input" placeholder="e.g., 40, 45, 50" />
+            </div>
+            <div>
+              <Label>Packaging</Label>
+              <input {...register('packaging')} className="input" placeholder="e.g., Zivara Gift Box, Pouch" />
+            </div>
+          </div>
+
+          <div>
+            <Label>Care Instructions</Label>
+            <textarea {...register('care_instructions')} rows={2} className="input resize-none" placeholder="e.g., Avoid water & perfume. Wipe with soft cloth. Store in box." />
+          </div>
         </SectionCard>
 
         {/* Variants — Color + Size */}
@@ -705,42 +737,6 @@ export default function AddProductPage() {
               ))}
             </div>
           )}
-        </SectionCard>
-
-        {/* Product Details — shown in Details tab */}
-        <SectionCard title="Product Details" badge="Details Tab">
-          <p className="text-xs text-gray-400 -mt-2">These fields appear in the Details tab on the product page.</p>
-
-          <div className="grid sm:grid-cols-3 gap-4">
-            <div>
-              <Label>Finish</Label>
-              <input {...register('finish')} className="input" placeholder="e.g., Gold Plated, Matte, Polished" />
-            </div>
-            <div>
-              <Label>Plating</Label>
-              <input {...register('plating')} className="input" placeholder="e.g., 18K Gold, Rhodium, Rose Gold" />
-            </div>
-            <div>
-              <Label>Closure Type</Label>
-              <input {...register('closure_type')} className="input" placeholder="e.g., Lobster Clasp, Push Back, Hook" />
-            </div>
-          </div>
-
-          <div className="grid sm:grid-cols-3 gap-4">
-            <div>
-              <Label>Chain Length (cm)</Label>
-              <input {...register('chain_length_cm', { setValueAs: v => v === '' ? null : Number(v) })} type="number" step="0.1" className="input" placeholder="e.g., 40, 45, 50" />
-            </div>
-            <div>
-              <Label>Packaging</Label>
-              <input {...register('packaging')} className="input" placeholder="e.g., Zivara Gift Box, Pouch" />
-            </div>
-          </div>
-
-          <div>
-            <Label>Care Instructions</Label>
-            <textarea {...register('care_instructions')} rows={2} className="input resize-none" placeholder="e.g., Avoid water & perfume. Wipe with soft cloth. Store in box." />
-          </div>
         </SectionCard>
 
         {/* Flags */}
