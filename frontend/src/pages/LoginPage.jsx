@@ -44,6 +44,7 @@ export default function LoginPage() {
       const res = await api.post('/auth/login', data);
       login(res.data.data.user, res.data.data.accessToken, res.data.data.refreshToken);
       await fetchCart();
+      await useCartStore.getState().flushPendingItem();
       navigate('/');
       toast.success(`Welcome back, ${res.data.data.user.name}!`);
     } catch (err) {

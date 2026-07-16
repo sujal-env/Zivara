@@ -31,7 +31,26 @@ export const useCartStore = create(
           set({ isDrawerOpen: true });
           toast.success('Added to cart');
         } catch (err) {
+          if (err.response?.status === 401) {
+            sessionStorage.setItem('pending_cart_item', JSON.stringify({ productId, variantId, quantity }));
+            window.location.href = '/login';
+            return;
+          }
           toast.error(err.response?.data?.message || 'Failed to add to cart');
+        }
+      },
+
+      flushPendingItem: async () => {
+        const raw = sessionStorage.getItem('pending_cart_item');
+        if (!raw) return;
+        sessionStorage.removeItem('pending_cart_item');
+        try {
+          const { productId, variantId, quantity } = JSON.parse(raw);
+          const { data } = await api.post('/cart/items', { product_id: productId, variant_id: variantId, quantity });
+          get().setCart(data.data.items);
+          toast.success('Item added to your cart!');
+        } catch {
+          // silent — item just won't be added
         }
       },
 

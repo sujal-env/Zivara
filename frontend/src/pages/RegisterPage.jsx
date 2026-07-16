@@ -6,6 +6,7 @@ import { PhoneCall } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../lib/api';
 import { useAuthStore } from '../store/authStore';
+import { useCartStore } from '../store/cartStore';
 
 const GOOGLE_AUTH_URL = `${import.meta.env.VITE_API_URL?.replace('/api', '') || 'https://zivara-backend.onrender.com'}/api/auth/google`;
 
@@ -22,6 +23,7 @@ export default function RegisterPage() {
       const res = await api.post('/auth/register', payload);
       login(res.data.data.user, res.data.data.accessToken, res.data.data.refreshToken);
       if (res.data.data.isNewUser) useAuthStore.getState().setShowWelcomePopup(true);
+      await useCartStore.getState().flushPendingItem();
       navigate('/');
       toast.success('Welcome to Zivara!');
     } catch (err) {

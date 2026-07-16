@@ -33,6 +33,7 @@ export default function AuthCallbackPage() {
           setNeedsProfile(true);
         } else {
           await fetchCart();
+          await useCartStore.getState().flushPendingItem();
           navigate('/');
         }
       } catch {
@@ -49,6 +50,7 @@ export default function AuthCallbackPage() {
       if (data.password) payload.password = data.password;
       await api.put('/users/me', payload);
       await fetchCart();
+      await useCartStore.getState().flushPendingItem();
       toast.success('Welcome to Zivara!');
       navigate('/');
     } catch {
