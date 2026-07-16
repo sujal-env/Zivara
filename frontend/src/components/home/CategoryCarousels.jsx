@@ -33,10 +33,10 @@ function CategoryCarousel({ slug, label, bg }) {
   const scroll = (dir) => scrollRef.current?.scrollBy({ left: dir * 260, behavior: 'smooth' });
 
   return (
-    <section className={`py-12 ${bg}`}>
+    <section className={`py-8 sm:py-12 ${bg}`}>
       <div className="max-w-7xl mx-auto px-4">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="font-serif text-2xl sm:text-3xl text-luxury-black">{label}</h2>
+        <div className="flex items-center justify-between mb-4 sm:mb-6">
+          <h2 className="font-serif text-xl sm:text-3xl text-luxury-black">{label}</h2>
           <div className="flex items-center gap-2">
             <button
               onClick={() => scroll(-1)}
@@ -53,13 +53,13 @@ function CategoryCarousel({ slug, label, bg }) {
           </div>
         </div>
 
-        <div ref={scrollRef} className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
+        <div ref={scrollRef} className="flex gap-3 sm:gap-4 overflow-x-auto pb-2 scrollbar-hide">
           {isLoading
             ? Array(5).fill(0).map((_, i) => (
-                <div key={i} className="flex-shrink-0 w-52"><ProductCardSkeleton /></div>
+                <div key={i} className="flex-shrink-0 w-[150px] sm:w-52"><ProductCardSkeleton /></div>
               ))
             : products.map((product, i) => (
-                <div key={product.id} className="flex-shrink-0 w-52">
+                <div key={product.id} className="flex-shrink-0 w-[150px] sm:w-52">
                   <ProductCard product={product} index={i} />
                 </div>
               ))

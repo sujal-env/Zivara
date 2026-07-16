@@ -23,8 +23,7 @@ export default function TrustBadges() {
               className="bg-white rounded-2xl p-4 sm:p-8 flex flex-col items-center text-center shadow-sm hover:shadow-luxury transition-shadow duration-300"
             >
               <div className="w-11 h-11 sm:w-16 sm:h-16 rounded-full bg-rose-gold-500 flex items-center justify-center mb-3 sm:mb-5 shadow-md">
-                <badge.icon size={18} className="sm:hidden text-white" />
-                <badge.icon size={26} className="hidden sm:block text-white" />
+                <badge.icon size={20} className="text-white" />
               </div>
               <h3 className="font-serif text-sm sm:text-lg text-luxury-black mb-1 sm:mb-2">{badge.title}</h3>
               <p className="font-sans text-[11px] sm:text-sm text-luxury-gray leading-relaxed hidden sm:block">{badge.desc}</p>

@@ -37,13 +37,13 @@ export default function Testimonials() {
   const scrollRef = useRef(null);
 
   return (
-    <section className="py-16 bg-[#f9f5f2]">
+    <section className="py-10 sm:py-16 bg-[#f9f5f2]">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 className="font-serif text-2xl sm:text-3xl text-luxury-black text-center mb-2">What our customers say</h2>
-        <p className="text-center text-luxury-gray font-sans text-sm mb-8">Real reviews from real Zivara customers</p>
+        <h2 className="font-serif text-xl sm:text-3xl text-luxury-black text-center mb-2">What our customers say</h2>
+        <p className="text-center text-luxury-gray font-sans text-sm mb-6 sm:mb-8">Real reviews from real Zivara customers</p>
 
         {/* Rating summary card */}
-        <div className="max-w-xs mx-auto bg-white rounded-2xl p-5 shadow-sm mb-10 border border-gray-100">
+        <div className="max-w-xs mx-auto bg-white rounded-2xl p-4 sm:p-5 shadow-sm mb-6 sm:mb-10 border border-gray-100">
           <div className="flex items-center gap-4">
             <div className="text-center">
               <p className="font-sans font-bold text-luxury-black text-4xl leading-none">4.8</p>
@@ -57,10 +57,10 @@ export default function Testimonials() {
         </div>
 
         {/* Review cards scroll */}
-        <div ref={scrollRef} className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
+        <div ref={scrollRef} className="flex gap-3 sm:gap-4 overflow-x-auto pb-2 scrollbar-hide">
           {reviews.map((r, i) => (
-            <div key={i} className="flex-shrink-0 w-64 bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-luxury transition-shadow duration-300">
-              <div className="flex items-center gap-3 mb-3">
+            <div key={i} className="flex-shrink-0 w-[220px] sm:w-64 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-gray-100 hover:shadow-luxury transition-shadow duration-300">
+              <div className="flex items-center gap-2 sm:gap-3 mb-3">
                 <Avatar review={r} />
                 <div>
                   <p className="font-sans font-semibold text-sm text-luxury-black">{r.name}</p>
@@ -68,7 +68,7 @@ export default function Testimonials() {
                   <StarRow count={r.rating} />
                 </div>
               </div>
-              <p className="font-sans text-sm text-luxury-gray leading-relaxed">"{r.text}"</p>
+              <p className="font-sans text-xs sm:text-sm text-luxury-gray leading-relaxed">"{r.text}"</p>
             </div>
           ))}
         </div>
