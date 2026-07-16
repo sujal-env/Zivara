@@ -70,7 +70,7 @@ function CategoryCarousel({ slug, label, bg }) {
       {/* Full-width EXPLORE ALL button */}
       <Link
         to={`/collections/${slug}`}
-        className="mt-8 flex items-center justify-center w-full bg-luxury-black text-white py-4 font-sans text-sm tracking-[0.4em] uppercase hover:bg-luxury-charcoal transition-colors"
+        className="mt-5 sm:mt-8 flex items-center justify-center w-full bg-luxury-black text-white py-3 sm:py-4 font-sans text-[11px] sm:text-sm tracking-[0.2em] sm:tracking-[0.4em] uppercase hover:bg-luxury-charcoal transition-colors"
       >
         Explore All {label}
       </Link>
