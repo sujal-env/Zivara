@@ -230,7 +230,7 @@ export default function Navbar() {
       </header>
 
       <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
-      <div className="h-[96px]" />
+      <div className="h-[104px]" />
     </>
   );
 }
