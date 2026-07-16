@@ -252,7 +252,7 @@ export default function ProductPage() {
             <div className="flex gap-1 overflow-x-auto scrollbar-hide">
               {images.map((img, i) => (
                 <button key={i} onClick={() => setSelectedImage(i)}
-                  className={`flex-shrink-0 w-10 h-10 overflow-hidden border-2 transition-colors ${selectedImage === i ? 'border-rose-gold-500' : 'border-transparent'}`}>
+                  className={`flex-shrink-0 w-8 h-8 overflow-hidden border-2 transition-colors ${selectedImage === i ? 'border-rose-gold-500' : 'border-transparent'}`}>
                   <img src={img.url} alt="" className="w-full h-full object-cover" />
                 </button>
               ))}
@@ -278,12 +278,12 @@ export default function ProductPage() {
             </div>
           )}
 
-          <div className="flex items-baseline gap-1.5 mb-2">
-            <span className="font-sans font-bold text-lg text-luxury-black">₹{price.toLocaleString('en-IN')}</span>
+          <div className="flex items-center gap-1 mb-1.5 flex-wrap">
+            <span className="font-sans font-bold text-base text-luxury-black">₹{price.toLocaleString('en-IN')}</span>
             {product.compare_price && (
-              <span className="text-xs text-luxury-gray line-through font-sans">₹{parseFloat(product.compare_price).toLocaleString('en-IN')}</span>
+              <span className="text-[11px] text-luxury-gray line-through font-sans">₹{parseFloat(product.compare_price).toLocaleString('en-IN')}</span>
             )}
-            {discount > 0 && <span className="bg-rose-gold-500 text-white font-sans text-[9px] font-semibold px-1.5 py-0.5 rounded-full">-{discount}%</span>}
+            {discount > 0 && <span className="bg-rose-gold-500 text-white font-sans text-[9px] font-semibold px-1.5 py-0.5 rounded-full whitespace-nowrap">-{discount}%</span>}
           </div>
 
           {/* Size guide */}
@@ -345,8 +345,8 @@ export default function ProductPage() {
               </button>
             ) : (
               <button onClick={() => addItem(product.id, selectedVariant?.id, quantity)}
-                className="flex-1 btn-primary py-2 flex items-center justify-center gap-1 text-xs">
-                <ShoppingBag size={12} /> Add to Bag
+                className="flex-1 btn-primary py-2 flex items-center justify-center gap-1 text-[11px] whitespace-nowrap">
+                <ShoppingBag size={11} /> Add to Bag
               </button>
             )}
             <button onClick={() => toggle(product.id)}
