@@ -6,6 +6,7 @@ import CategoryCarousels from '../components/home/CategoryCarousels';
 import TrustBadges from '../components/home/TrustBadges';
 import Testimonials from '../components/home/Testimonials';
 import InstagramShowcase from '../components/home/InstagramShowcase';
+import GiftStudio from '../components/home/GiftStudio';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 
@@ -98,6 +99,9 @@ export default function HomePage() {
 
       {/* 7. Per-category carousels with EXPLORE ALL buttons */}
       <CategoryCarousels />
+
+      {/* 8. Gift Studio — interactive hamper builder */}
+      <GiftStudio />
 
       {/* 11. Trust badges */}
       <TrustBadges />
