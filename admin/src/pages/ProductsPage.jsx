@@ -92,33 +92,37 @@ export default function ProductsPage() {
               ))
             )}
             {data?.data?.map(p => (
-              <tr key={p.id} className="hover:bg-gray-50 transition-colors">
+              <tr key={p.id} className="hover:bg-gray-50 transition-colors cursor-pointer group">
                 <td className="table-td">
-                  <div className="flex items-center gap-3">
+                  <Link to={`/products/view/${p.id}`} className="flex items-center gap-3">
                     <img src={p.primary_image || 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=80'}
                       alt={p.name} className="w-10 h-10 object-cover bg-gray-100 rounded flex-shrink-0" />
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-luxury-black truncate max-w-[180px]">{p.name}</p>
                       <p className="text-xs text-gray-400">{p.category_name || '—'}</p>
                     </div>
-                  </div>
+                  </Link>
                 </td>
-                <td className="table-td font-mono text-xs text-gray-500">{p.sku}</td>
-                <td className="table-td font-medium">₹{parseFloat(p.price).toLocaleString('en-IN')}</td>
+                <td className="table-td"><Link to={`/products/view/${p.id}`} className="font-mono text-xs text-gray-500 block">{p.sku}</Link></td>
+                <td className="table-td"><Link to={`/products/view/${p.id}`} className="font-medium block">₹{parseFloat(p.price).toLocaleString('en-IN')}</Link></td>
                 <td className="table-td">
-                  <span className={`flex items-center gap-1 text-xs ${p.stock_quantity <= p.low_stock_threshold && p.stock_quantity > 0 ? 'text-amber-600' : p.stock_quantity === 0 ? 'text-red-500' : 'text-gray-700'}`}>
-                    {p.stock_quantity <= p.low_stock_threshold && p.stock_quantity > 0 && <AlertCircle size={12} />}
-                    {p.stock_quantity}
-                  </span>
+                  <Link to={`/products/view/${p.id}`} className="block">
+                    <span className={`flex items-center gap-1 text-xs ${p.stock_quantity <= p.low_stock_threshold && p.stock_quantity > 0 ? 'text-amber-600' : p.stock_quantity === 0 ? 'text-red-500' : 'text-gray-700'}`}>
+                      {p.stock_quantity <= p.low_stock_threshold && p.stock_quantity > 0 && <AlertCircle size={12} />}
+                      {p.stock_quantity}
+                    </span>
+                  </Link>
                 </td>
                 <td className="table-td">
-                  <span className={`badge ${p.is_active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
-                    {p.is_active ? 'Active' : 'Inactive'}
-                  </span>
+                  <Link to={`/products/view/${p.id}`} className="block">
+                    <span className={`badge ${p.is_active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+                      {p.is_active ? 'Active' : 'Inactive'}
+                    </span>
+                  </Link>
                 </td>
                 <td className="table-td">
                   <div className="flex gap-1">
-                    <Link to={`/products/edit/${p.id}`} className="btn-ghost p-1.5"><Edit2 size={14} /></Link>
+                    <Link to={`/products/edit/${p.id}`} className="btn-ghost p-1.5" title="Edit product"><Edit2 size={14} /></Link>
                     <button onClick={() => { if(confirm('Deactivate this product?')) deleteMutation.mutate(p.id); }}
                       className="btn-ghost p-1.5 text-red-400 hover:text-red-600"><Trash2 size={14} /></button>
                   </div>
