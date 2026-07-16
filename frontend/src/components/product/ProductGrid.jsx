@@ -270,31 +270,31 @@ export default function ProductGrid({ category, occasion: occasionProp, gender: 
       {/* Main content */}
       <div className="flex-1 min-w-0">
         {/* Toolbar */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between mb-6 gap-2">
+          <div className="flex items-center gap-2 min-w-0">
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="lg:hidden flex items-center gap-2 text-xs font-sans uppercase tracking-widest border border-gray-200 px-4 py-2"
+              className="lg:hidden flex items-center gap-1.5 text-xs font-sans uppercase tracking-widest border border-gray-200 px-3 py-2 whitespace-nowrap"
             >
-              <SlidersHorizontal size={14} />
+              <SlidersHorizontal size={13} />
               Filters {activeFilterCount > 0 && `(${activeFilterCount})`}
             </button>
-            {data && <p className="text-sm text-luxury-gray font-sans">{data.pagination?.total || 0} products</p>}
+            {data && <p className="text-xs sm:text-sm text-luxury-gray font-sans whitespace-nowrap">{data.pagination?.total || 0} products</p>}
           </div>
 
-          <div className="relative">
+          <div className="relative flex-shrink-0">
             <button onClick={() => setShowSort(v => !v)}
-              className="flex items-center gap-2 text-sm font-sans border border-gray-200 px-4 py-2 bg-white hover:border-rose-gold-400 transition-colors">
-              <span className="text-luxury-gray">Sort By:</span>
-              <span className="font-semibold text-luxury-black flex items-center gap-1.5">
-                {(() => { const o = sortOptions.find(o => o.value === filters.sort); return o ? <><o.Icon size={14} />{o.label}</> : null; })()}
+              className="flex items-center gap-1.5 text-xs sm:text-sm font-sans border border-gray-200 px-3 py-2 bg-white hover:border-rose-gold-400 transition-colors whitespace-nowrap">
+              <span className="text-luxury-gray hidden sm:inline">Sort By:</span>
+              <span className="font-semibold text-luxury-black flex items-center gap-1">
+                {(() => { const o = sortOptions.find(o => o.value === filters.sort); return o ? <><o.Icon size={13} /><span className="hidden xs:inline">{o.label}</span></> : null; })()}
               </span>
-              <ChevronDown size={14} className={`text-luxury-gray transition-transform ${showSort ? 'rotate-180' : ''}`} />
+              <ChevronDown size={13} className={`text-luxury-gray transition-transform ${showSort ? 'rotate-180' : ''}`} />
             </button>
             {showSort && (
               <>
                 <div className="fixed inset-0 z-10" onMouseDown={() => setShowSort(false)} />
-                <div className="absolute right-0 top-full mt-1 w-52 bg-white border border-gray-100 shadow-lg z-30 py-1">
+                <div className="absolute right-0 top-full mt-1 w-48 sm:w-52 bg-white border border-gray-100 shadow-lg z-30 py-1">
                   {sortOptions.map(o => (
                     <button key={o.value}
                       onMouseDown={e => e.stopPropagation()}
@@ -318,7 +318,7 @@ export default function ProductGrid({ category, occasion: occasionProp, gender: 
         )}
 
         {/* Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
           {isLoading
             ? Array(12).fill(0).map((_, i) => <ProductCardSkeleton key={i} />)
             : data?.data?.map((product, i) => <ProductCard key={product.id} product={product} index={i} />)
