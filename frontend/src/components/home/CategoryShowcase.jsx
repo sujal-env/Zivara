@@ -10,6 +10,7 @@ const categories = [
   { slug: 'rings',        name: 'Rings',        image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=300&q=80', path: '/collections/rings' },
   { slug: 'anklets',      name: 'Anklets',      image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415139/zivara/anklets.jpg', path: '/collections/anklets' },
   { slug: 'bracelets',    name: 'Bracelets',    image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415144/zivara/bracelets.jpg', path: '/collections/bracelets' },
+  { slug: 'bangles',      name: 'Bangles',      image: 'https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1784202006/zivara/products/zhz5th4xrzvsaukyukpf.jpg', path: '/collections/bangles' },
   { slug: 'gift-hampers', name: 'Gift Hampers', image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=300&q=80', path: '/hampers' },
 ];
 
