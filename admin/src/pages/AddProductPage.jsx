@@ -474,6 +474,39 @@ export default function AddProductPage() {
             <p className="text-xs text-gray-400 mt-1">Press <kbd className="px-1 py-0.5 bg-gray-100 rounded text-[10px]">Enter</kbd> or <kbd className="px-1 py-0.5 bg-gray-100 rounded text-[10px]">,</kbd> to add. Tags improve search results.</p>
           </div>
 
+          {/* Hamper Type — only shown for Gift Hamper category */}
+          {selectedCategorySlug === 'gift-hampers' && (
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
+              <Label>Hamper Type <span className="text-red-400">*</span> <span className="normal-case text-gray-400 font-normal">(determines which hamper page this appears on)</span></Label>
+              <div className="flex flex-wrap gap-2 mt-1">
+                {[
+                  { label: 'Birthday Hamper',     occasion: 'Birthday' },
+                  { label: 'Anniversary Hamper',  occasion: 'Anniversary' },
+                  { label: 'Festive Hamper',       occasion: 'Festive' },
+                  { label: 'For Her',              occasion: 'For Her' },
+                  { label: 'For Him',              occasion: 'For Him' },
+                ].map(({ label, occasion }) => {
+                  const active = selectedOccasions.includes(occasion);
+                  return (
+                    <button key={occasion} type="button"
+                      onClick={() => setSelectedOccasions(active
+                        ? selectedOccasions.filter(o => o !== occasion)
+                        : [...selectedOccasions, occasion]
+                      )}
+                      className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all ${
+                        active
+                          ? 'bg-amber-500 text-white border-amber-500 shadow-sm'
+                          : 'bg-white text-gray-600 border-amber-300 hover:border-amber-500 hover:text-amber-600'
+                      }`}>
+                      {active ? '✓ ' : ''}{label}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="text-xs text-amber-700 mt-2">Select all types this hamper should appear under. A hamper can appear in multiple sections.</p>
+            </div>
+          )}
+
           {/* Occasion */}
           <div>
             <Label>Occasion <span className="normal-case text-gray-400 font-normal">(powers Occasion filter)</span></Label>

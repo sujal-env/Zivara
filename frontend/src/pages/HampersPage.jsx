@@ -42,7 +42,7 @@ const hamperTypes = [
     bg: 'bg-rose-50',
     iconColor: 'text-rose-gold-500',
     border: 'border-rose-gold-200',
-    filters: { occasion: 'Gift', gender: 'Female' },
+    filters: { occasion: 'For Her' },
   },
   {
     name: 'For Him',
@@ -52,7 +52,7 @@ const hamperTypes = [
     bg: 'bg-blue-50',
     iconColor: 'text-blue-400',
     border: 'border-blue-200',
-    filters: { occasion: 'Gift', gender: 'Male' },
+    filters: { occasion: 'For Him' },
   },
 ];
 
@@ -123,7 +123,6 @@ export default function HampersPage() {
           </h2>
           <ProductGrid
             occasion={selected ? selected.filters.occasion : 'Gift'}
-            gender={selected?.filters.gender}
             limitFilters
           />
         </div>
