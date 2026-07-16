@@ -1,13 +1,12 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Heart, ShoppingBag, Star } from 'lucide-react';
-import { useCartStore } from '../../store/cartStore';
 import { useWishlistStore } from '../../store/wishlistStore';
 
 export default function ProductCard({ product, index = 0 }) {
-  const { addItem } = useCartStore();
   const { toggle, isWishlisted } = useWishlistStore();
   const wishlisted = isWishlisted(product.id);
+  const navigate = useNavigate();
   const discount = product.compare_price
     ? Math.round(((product.compare_price - product.price) / product.compare_price) * 100)
     : 0;
@@ -88,7 +87,7 @@ export default function ProductCard({ product, index = 0 }) {
           </button>
         ) : (
           <button
-            onClick={() => addItem(product.id)}
+            onClick={() => navigate(`/product/${product.slug}`)}
             className="w-full py-2 text-xs font-sans font-semibold tracking-widest uppercase bg-rose-gold-500 text-white rounded hover:bg-rose-gold-600 transition-colors flex items-center justify-center gap-1.5"
           >
             <ShoppingBag size={12} />
