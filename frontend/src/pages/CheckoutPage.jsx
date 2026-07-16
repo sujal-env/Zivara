@@ -2,7 +2,7 @@ import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { useQuery } from '@tanstack/react-query';
-import { Check, CreditCard, Smartphone } from 'lucide-react';
+import { Check, CreditCard, Smartphone, Tag, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../lib/api';
 import { useCartStore } from '../store/cartStore';
@@ -27,8 +27,27 @@ export default function CheckoutPage() {
   const [showAddressForm, setShowAddressForm] = useState(false);
   const navigate = useNavigate();
   const { user } = useAuthStore();
-  const { items, subtotal, appliedCoupon, clearLocalCart } = useCartStore();
+  const { items, subtotal, appliedCoupon, clearLocalCart, getDiscountedTotal } = useCartStore();
   const { register, handleSubmit, reset, formState: { errors } } = useForm();
+  const [couponCode, setCouponCode] = useState('');
+  const [couponLoading, setCouponLoading] = useState(false);
+
+  const applyCoupon = async () => {
+    if (!couponCode.trim()) return;
+    setCouponLoading(true);
+    try {
+      const { data } = await api.post('/cart/apply-coupon', { code: couponCode });
+      useCartStore.setState({ appliedCoupon: data.data });
+      toast.success(`Coupon "${data.data.code}" applied!`);
+      setCouponCode('');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Invalid coupon');
+    } finally {
+      setCouponLoading(false);
+    }
+  };
+
+  const removeCoupon = () => useCartStore.setState({ appliedCoupon: null });
 
   const { data: addressData, refetch } = useQuery({
     queryKey: ['addresses'],
@@ -116,7 +135,9 @@ export default function CheckoutPage() {
   );
 
   const shipping = subtotal >= 1299 ? 0 : 99;
-  const total = subtotal + shipping;
+  const discountedSubtotal = getDiscountedTotal();
+  const discount = subtotal - discountedSubtotal;
+  const total = discountedSubtotal + shipping;
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-10">
@@ -229,8 +250,43 @@ export default function CheckoutPage() {
         <div className="lg:col-span-1">
           <div className="bg-white shadow-card p-5 sticky top-28">
             <h3 className="font-serif text-lg mb-4">Summary</h3>
+
+            {/* Coupon input */}
+            {appliedCoupon ? (
+              <div className="flex items-center justify-between bg-green-50 border border-green-200 rounded-xl px-3 py-2 mb-4">
+                <div className="flex items-center gap-2">
+                  <Tag size={14} className="text-green-600" />
+                  <span className="font-sans text-xs font-semibold text-green-700 tracking-wider">{appliedCoupon.code}</span>
+                  <span className="font-sans text-xs text-green-600">applied</span>
+                </div>
+                <button onClick={removeCoupon} className="text-green-500 hover:text-green-700 transition-colors">
+                  <X size={14} />
+                </button>
+              </div>
+            ) : (
+              <div className="flex gap-2 mb-4">
+                <input
+                  value={couponCode}
+                  onChange={e => setCouponCode(e.target.value.toUpperCase())}
+                  onKeyDown={e => e.key === 'Enter' && applyCoupon()}
+                  placeholder="Coupon code"
+                  className="flex-1 border border-gray-200 rounded-xl px-3 py-2 font-sans text-xs focus:outline-none focus:border-rose-gold-400 uppercase tracking-wider"
+                />
+                <button
+                  onClick={applyCoupon}
+                  disabled={couponLoading || !couponCode.trim()}
+                  className="px-3 py-2 bg-luxury-black text-white font-sans text-xs rounded-xl hover:bg-luxury-charcoal transition-colors disabled:opacity-40"
+                >
+                  {couponLoading ? '...' : 'Apply'}
+                </button>
+              </div>
+            )}
+
             <div className="space-y-2 text-sm font-sans">
               <div className="flex justify-between text-luxury-gray"><span>Subtotal</span><span>₹{subtotal.toLocaleString('en-IN')}</span></div>
+              {discount > 0 && (
+                <div className="flex justify-between text-green-600"><span>Discount</span><span>− ₹{discount.toLocaleString('en-IN')}</span></div>
+              )}
               <div className="flex justify-between text-luxury-gray"><span>Shipping</span><span>{shipping === 0 ? <span className="text-green-600">FREE</span> : `₹${shipping}`}</span></div>
               <div className="flex justify-between border-t border-pink-100 pt-2 font-semibold">
                 <span className="font-serif">Total</span>
