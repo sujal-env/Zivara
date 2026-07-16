@@ -419,7 +419,7 @@ export default function ProductPage() {
               )}
 
               {/* Title */}
-              <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-luxury-black leading-snug mb-2">
+              <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-luxury-black leading-snug mb-2">
                 {product.name}
               </h1>
 
@@ -439,7 +439,7 @@ export default function ProductPage() {
 
               {/* Price */}
               <div className="flex items-baseline gap-2.5 mb-4">
-                <span className="font-sans font-bold text-2xl sm:text-3xl text-luxury-black">
+                <span className="font-sans font-semibold text-2xl sm:text-3xl text-luxury-black">
                   ₹{price.toLocaleString('en-IN')}
                 </span>
                 {product.compare_price && (
