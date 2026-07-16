@@ -24,7 +24,7 @@ export default function CartPage() {
     }
   };
 
-  const shipping = getDiscountedTotal() >= 999 ? 0 : 99;
+  const shipping = getDiscountedTotal() >= 1299 ? 0 : 99;
   const total = getDiscountedTotal() + shipping;
   const discount = subtotal - getDiscountedTotal();
 

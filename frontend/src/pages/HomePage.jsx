@@ -33,17 +33,17 @@ export default function HomePage() {
   return (
     <>
       <Helmet>
-        <title>ZIVARA | Premium Artificial Jewellery — Free Shipping Across India</title>
-        <meta name="description" content="Shop premium artificial jewellery at ZIVARA — earrings, necklaces, rings, bracelets, jhumkas & gift hampers. Free shipping on orders above ₹1299. Flat 10% off on first order." />
+        <title>ZIVARA | Premium Artificial Jewellery — Crafted for Compliments</title>
+        <meta name="description" content="Zivara Jewels — Crafted for Compliments. Stylish anti-tarnish jewellery including earrings, necklaces, rings, bracelets, jhumkas & curated gift hampers." />
         <link rel="canonical" href="https://www.zivarajewels.online/" />
         <meta property="og:title" content="ZIVARA | Premium Artificial Jewellery" />
-        <meta property="og:description" content="Shop premium artificial jewellery — earrings, necklaces, rings, bracelets & gift hampers. Free shipping across India." />
+        <meta property="og:description" content="Stylish anti-tarnish jewellery — earrings, necklaces, rings, bracelets & curated gift hampers. Crafted for Compliments." />
         <meta property="og:image" content="https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415161/zivara/hero-banner.jpg" />
         <meta property="og:url" content="https://www.zivarajewels.online/" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="ZIVARA | Premium Artificial Jewellery" />
-        <meta name="twitter:description" content="Shop premium artificial jewellery — earrings, necklaces, rings & more. Free shipping across India." />
+        <meta name="twitter:description" content="Stylish anti-tarnish jewellery — earrings, necklaces, rings & curated gift hampers. Crafted for Compliments." />
         <meta name="twitter:image" content="https://res.cloudinary.com/dh1hdvhfa/image/upload/q_auto,f_auto/v1778415161/zivara/hero-banner.jpg" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>

@@ -26,6 +26,8 @@ export default function AuthCallbackPage() {
         useAuthStore.getState().setTokens(token, refresh);
         const { data } = await api.get('/users/me');
         login(data.data, token, refresh);
+        const isNewUser = Date.now() - new Date(data.data.created_at).getTime() < 30000;
+        if (isNewUser) useAuthStore.getState().setShowWelcomePopup(true);
         if (!data.data.phone) {
           setValue('name', data.data.name || '');
           setNeedsProfile(true);
@@ -95,7 +97,7 @@ export default function AuthCallbackPage() {
             </div>
             <div>
               <label className="block text-xs font-sans uppercase tracking-widest text-luxury-gray mb-1.5">
-                Set Password <span className="normal-case text-luxury-gray/60">(optional — enables email login)</span>
+                Set Password
               </label>
               <div className="relative">
                 <input

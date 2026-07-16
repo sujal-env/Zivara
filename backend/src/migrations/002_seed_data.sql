@@ -15,6 +15,11 @@ INSERT INTO users (email, password_hash, name, role, is_verified) VALUES
   ('jewelsbyzivara@gmail.com', '$2a$10$0uIWaNpkuW.3ouGWj6mCQenaT6NXSIwOQrZqUwyGK6b3mrJhd7E4S', 'Zivara Admin', 'admin', true)
 ON CONFLICT (email) DO NOTHING;
 
+-- Welcome coupon for new users
+INSERT INTO coupons (code, description, type, value, min_order_amount, usage_limit, user_limit, valid_from, valid_until, is_active)
+VALUES ('WELCOME10', 'Welcome gift — 10% off your first order', 'percent', 10, 0, NULL, 1, NOW(), NOW() + INTERVAL '10 years', true)
+ON CONFLICT (code) DO NOTHING;
+
 -- Sample banners
 INSERT INTO banners (title, subtitle, image_url, cta_text, cta_link, position, is_active) VALUES
   ('Bridal Collection 2025', 'Timeless elegance for your special day', 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1920', 'Shop Now', '/collections/bridal', 1, true),

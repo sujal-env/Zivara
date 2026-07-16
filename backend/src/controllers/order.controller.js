@@ -72,7 +72,7 @@ const createOrder = async (req, res, next) => {
       }
     }
 
-    const shipping = subtotal - discount >= 999 ? 0 : 99;
+    const shipping = subtotal - discount >= 1299 ? 0 : 99;
     const tax = 0;
     const total = subtotal - discount + shipping + tax;
 

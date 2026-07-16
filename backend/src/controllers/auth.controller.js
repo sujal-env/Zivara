@@ -38,7 +38,7 @@ const register = async (req, res, next) => {
   res.status(201).json({
     success: true,
     message: 'Account created successfully',
-    data: { user: sanitizeUser(user), accessToken, refreshToken },
+    data: { user: sanitizeUser(user), accessToken, refreshToken, isNewUser: true },
   });
 };
 
@@ -253,6 +253,7 @@ const verifyFirebasePhone = async (req, res, next) => {
   const cleaned = decoded.phone_number.replace(/^\+91/, '').replace(/\D/g, '');
   const fakeEmail = `${cleaned}@phone.zivara.in`;
 
+  let isNewUser = false;
   let { rows } = await query('SELECT * FROM users WHERE phone = $1', [cleaned]);
   if (!rows[0]) {
     // Check for email collision from a prior failed attempt
@@ -265,6 +266,7 @@ const verifyFirebasePhone = async (req, res, next) => {
         ['Customer', cleaned, fakeEmail]
       );
       rows = result.rows;
+      isNewUser = true;
     }
   }
 
@@ -290,9 +292,8 @@ const verifyFirebasePhone = async (req, res, next) => {
   res.json({
     success: true,
     message: 'Login successful',
-    data: { user: sanitizeUser(user), accessToken, refreshToken },
-  });
-};
+    data: { user: sanitizeUser(user), accessToken, refreshToken, isNewUser },
+  });};
 
 const changePassword = async (req, res, next) => {
   const { currentPassword, newPassword } = req.body;

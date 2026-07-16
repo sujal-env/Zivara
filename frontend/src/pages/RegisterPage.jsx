@@ -17,6 +17,7 @@ export default function RegisterPage() {
       if (data.phone) payload.phone = data.phone.replace(/\D/g, '').slice(-10);
       const res = await api.post('/auth/register', payload);
       login(res.data.data.user, res.data.data.accessToken, res.data.data.refreshToken);
+      if (res.data.data.isNewUser) useAuthStore.getState().setShowWelcomePopup(true);
       navigate('/');
       toast.success('Welcome to Zivara!');
     } catch (err) {

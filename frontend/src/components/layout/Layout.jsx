@@ -2,10 +2,15 @@ import { Outlet } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import CartDrawer from '../cart/CartDrawer';
+import WelcomeCouponModal from '../shared/WelcomeCouponModal';
+import { useAuthStore } from '../../store/authStore';
 
 const WHATSAPP_URL = 'https://wa.me/917258999512';
 
 export default function Layout() {
+  const showWelcomePopup = useAuthStore((s) => s.showWelcomePopup);
+  const setShowWelcomePopup = useAuthStore((s) => s.setShowWelcomePopup);
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
@@ -14,6 +19,7 @@ export default function Layout() {
       </main>
       <Footer />
       <CartDrawer />
+      <WelcomeCouponModal isOpen={showWelcomePopup} onClose={() => setShowWelcomePopup(false)} />
 
       {/* Floating WhatsApp button */}
       <a

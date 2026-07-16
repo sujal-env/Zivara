@@ -7,9 +7,11 @@ export const useAuthStore = create(
       user: null,
       accessToken: null,
       refreshToken: null,
+      showWelcomePopup: false,
 
       setUser: (user) => set({ user }),
       setTokens: (accessToken, refreshToken) => set({ accessToken, refreshToken }),
+      setShowWelcomePopup: (val) => set({ showWelcomePopup: val }),
 
       login: (user, accessToken, refreshToken) => set({ user, accessToken, refreshToken }),
 
