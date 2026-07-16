@@ -667,6 +667,7 @@ export default function ProductPage() {
                       ['Weight', product.weight_grams && `${product.weight_grams}g`],
                       ['Packaging', product.packaging],
                       ['Category', product.category_name],
+                      ...(Array.isArray(product.custom_fields) ? product.custom_fields.filter(f => f.label && f.value).map(f => [f.label, f.value]) : []),
                     ].filter(([, v]) => v).map(([label, value]) => (
                       <div key={label} className="flex items-center justify-between py-1.5 border-b border-gray-50">
                         <span className="text-[11px] uppercase tracking-wider text-luxury-gray">{label}</span>
@@ -681,6 +682,65 @@ export default function ProductPage() {
                     )}
                   </div>
                 </Accordion>
+
+                {!product.category_slug?.includes('gift') && (
+                  <Accordion title="Care Guide">
+                    <div className="space-y-2 text-xs text-luxury-gray leading-relaxed">
+                      {(() => {
+                        const slug = product.category_slug?.toLowerCase() || '';
+                        const tips = [
+                          { match: ['bracelet','bangle'], icon: '✦', lines: [
+                            'Store in the Zivara box or a soft pouch — avoid tossing in a bag.',
+                            'Anti-tarnish coating is active; still avoid soaking in water or soap.',
+                            'Remove before washing hands, swimming, or applying lotion.',
+                            'Wipe gently with a dry microfibre cloth after wear.',
+                            'Avoid stacking with harder metals that can scratch the finish.',
+                          ]},
+                          { match: ['necklace','pendant','chain'], icon: '✦', lines: [
+                            'Unclasp and lay flat when storing — prevents kinking and tangling.',
+                            'Keep away from perfume, sweat, and hairspray.',
+                            'Pat dry immediately if it gets wet.',
+                            'Polish lightly with a jewellery cloth to restore shine.',
+                            'Store separately to avoid chain knots.',
+                          ]},
+                          { match: ['earring','jhumka','stud','ear'], icon: '✦', lines: [
+                            'Wipe the post and back with a dry cloth after each use.',
+                            'Avoid contact with foundation, hairspray, or water.',
+                            'Store in the box with the push-backs secured.',
+                            'For heavy jhumkas, remove before sleeping to protect the hook.',
+                            'Clean lightly with a cotton bud if stones look dull.',
+                          ]},
+                          { match: ['ring'], icon: '✦', lines: [
+                            'Remove before washing dishes, cooking, or using hand sanitiser.',
+                            'Store in the pouch — not loose in a drawer.',
+                            'Avoid resizing attempts at home; visit a jeweller for adjustments.',
+                            'Wipe inside the band where skin contact occurs regularly.',
+                          ]},
+                          { match: ['anklet'], icon: '✦', lines: [
+                            'Remove before bathing, swimming, or exercising.',
+                            'Dry thoroughly if it gets wet — moisture speeds tarnish.',
+                            'Store flat or coiled loosely in the pouch.',
+                            'Clean with a dry soft cloth weekly.',
+                          ]},
+                        ];
+                        const matched = tips.find(t => t.match.some(m => slug.includes(m)));
+                        const list = matched?.lines || [
+                          'Store in the original Zivara box or pouch when not in use.',
+                          'Avoid contact with water, sweat, perfume, and chemicals.',
+                          'Wipe with a soft dry cloth after every wear.',
+                          'Remove before sleeping, bathing, or exercising.',
+                          'Keep away from direct sunlight and humidity.',
+                        ];
+                        return list.map((line, i) => (
+                          <div key={i} className="flex gap-2">
+                            <span className="text-rose-gold-400 text-[10px] mt-0.5 flex-shrink-0">✦</span>
+                            <p>{line}</p>
+                          </div>
+                        ));
+                      })()}
+                    </div>
+                  </Accordion>
+                )}
 
                 <Accordion title={`Reviews (${product.review_count || 0})`}>
                   <div id="reviews" className="space-y-5">

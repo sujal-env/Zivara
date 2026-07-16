@@ -100,6 +100,7 @@ export default function AddProductPage() {
   const [selectedCategorySlug, setSelectedCategorySlug] = useState('');
   const [tagInput, setTagInput] = useState('');
   const [tags, setTags] = useState([]);
+  const [customFields, setCustomFields] = useState([]);
   const [selectedMetalColors, setSelectedMetalColors] = useState([]);
   const [hasDraft, setHasDraft] = useState(false);
 
@@ -222,6 +223,7 @@ export default function AddProductPage() {
     setSelectedOccasions(p.occasion ? (Array.isArray(p.occasion) ? p.occasion : p.occasion.split(',').map(o => o.trim())) : []);
     setSelectedCategories(p.extra_categories ? (Array.isArray(p.extra_categories) ? p.extra_categories : p.extra_categories.split(',').map(c => c.trim())) : []);
     setTags(p.tags ? (Array.isArray(p.tags) ? p.tags : p.tags.split(',').map(t => t.trim()).filter(Boolean)) : []);
+    setCustomFields(Array.isArray(p.custom_fields) ? p.custom_fields : []);
     if (p.variants?.length) {
       setVariants(p.variants.map(v => ({ id: v.id, size: v.size || '', color: v.color || '', price_adjustment: v.price_adjustment || 0, stock_quantity: v.stock_quantity || 0, sku: v.sku || '' })));
       const colors = [...new Set(p.variants.map(v => v.color).filter(Boolean))];
@@ -247,7 +249,7 @@ export default function AddProductPage() {
 
   const onSubmit = async (data) => {
     try {
-      const payload = { ...data, tags, occasion: selectedOccasions, extra_categories: selectedCategories };
+      const payload = { ...data, tags, occasion: selectedOccasions, extra_categories: selectedCategories, custom_fields: customFields };
       let pid = productId;
       if (isEdit) {
         await api.put(`/admin/products/${id}`, payload);
@@ -633,6 +635,48 @@ export default function AddProductPage() {
           <div>
             <Label>Care Instructions</Label>
             <textarea {...register('care_instructions')} rows={2} className="input resize-none" placeholder="e.g., Avoid water & perfume. Wipe with soft cloth. Store in box." />
+          </div>
+
+          {/* Custom Fields */}
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <Label>Custom Fields <span className="normal-case text-gray-400 font-normal">(any extra spec you want shown on product page)</span></Label>
+              <button
+                type="button"
+                onClick={() => setCustomFields(prev => [...prev, { label: '', value: '' }])}
+                className="text-xs text-primary hover:text-primary/80 font-medium flex items-center gap-1 transition-colors"
+              >
+                <Plus size={12} /> Add Field
+              </button>
+            </div>
+            {customFields.length === 0 && (
+              <p className="text-xs text-gray-300 italic">No custom fields yet. Click "Add Field" to add one.</p>
+            )}
+            <div className="space-y-2">
+              {customFields.map((cf, i) => (
+                <div key={i} className="flex gap-2 items-center">
+                  <input
+                    value={cf.label}
+                    onChange={e => setCustomFields(prev => prev.map((f, idx) => idx === i ? { ...f, label: e.target.value } : f))}
+                    className="input flex-1 text-sm"
+                    placeholder="Field name (e.g., Chain Type)"
+                  />
+                  <input
+                    value={cf.value}
+                    onChange={e => setCustomFields(prev => prev.map((f, idx) => idx === i ? { ...f, value: e.target.value } : f))}
+                    className="input flex-1 text-sm"
+                    placeholder="Value (e.g., Box Chain)"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setCustomFields(prev => prev.filter((_, idx) => idx !== i))}
+                    className="text-gray-300 hover:text-red-500 transition-colors flex-shrink-0"
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
         </SectionCard>
 
