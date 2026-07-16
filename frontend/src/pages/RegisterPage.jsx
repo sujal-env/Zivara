@@ -1,5 +1,8 @@
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { PhoneCall } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../lib/api';
 import { useAuthStore } from '../store/authStore';
@@ -10,6 +13,7 @@ export default function RegisterPage() {
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm();
   const { login } = useAuthStore();
   const navigate = useNavigate();
+  const [conflictModal, setConflictModal] = useState(null); // 'phone' | 'email' | null
 
   const onSubmit = async (data) => {
     try {
@@ -21,7 +25,14 @@ export default function RegisterPage() {
       navigate('/');
       toast.success('Welcome to Zivara!');
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Registration failed');
+      const msg = err.response?.data?.message || '';
+      if (msg.toLowerCase().includes('phone')) {
+        setConflictModal('phone');
+      } else if (msg.toLowerCase().includes('email')) {
+        setConflictModal('email');
+      } else {
+        toast.error(msg || 'Registration failed');
+      }
     }
   };
 
@@ -96,6 +107,51 @@ export default function RegisterPage() {
           <Link to="/login" className="text-rose-gold-500 hover:underline">Sign in</Link>
         </p>
       </div>
+
+      {/* Conflict modal */}
+      <AnimatePresence>
+        {conflictModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center px-4"
+            style={{ background: 'rgba(0,0,0,0.45)' }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92, y: 20 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              className="bg-white rounded-2xl p-8 max-w-sm w-full text-center shadow-2xl"
+            >
+              <div className="w-14 h-14 rounded-full bg-rose-gold-50 border border-rose-gold-100 flex items-center justify-center mx-auto mb-5">
+                <PhoneCall size={24} className="text-rose-gold-500" />
+              </div>
+              <h3 className="font-serif text-2xl text-luxury-black mb-2">
+                {conflictModal === 'phone' ? 'Number Already Registered' : 'Email Already Registered'}
+              </h3>
+              <p className="font-sans text-sm text-luxury-gray leading-relaxed mb-6">
+                {conflictModal === 'phone'
+                  ? 'This phone number is already linked to an account. Please try a different number or sign in to your existing account.'
+                  : 'This email is already registered. Please sign in or use a different email address.'}
+              </p>
+              <Link
+                to="/login"
+                className="block w-full bg-rose-gold-500 text-white py-3.5 rounded-xl font-sans text-sm tracking-[0.15em] uppercase hover:bg-rose-gold-600 transition-all duration-300 shadow-luxury mb-3"
+              >
+                Sign In Instead
+              </Link>
+              <button
+                onClick={() => setConflictModal(null)}
+                className="block w-full py-3 font-sans text-sm text-luxury-gray hover:text-luxury-black transition-colors"
+              >
+                Use a different {conflictModal === 'phone' ? 'number' : 'email'}
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
