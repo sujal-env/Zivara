@@ -475,7 +475,7 @@ export default function AddProductPage() {
           </div>
 
           {/* Hamper Type — only shown for Gift Hamper category */}
-          {selectedCategorySlug === 'gift-hampers' && (
+          {(selectedCategorySlug === 'gift-hamper' || selectedCategorySlug === 'gift-hampers') && (
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
               <Label>Hamper Type <span className="text-red-400">*</span> <span className="normal-case text-gray-400 font-normal">(determines which hamper page this appears on)</span></Label>
               <div className="flex flex-wrap gap-2 mt-1">
