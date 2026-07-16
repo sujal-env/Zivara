@@ -502,8 +502,56 @@ export default function AddProductPage() {
                     </button>
                   );
                 })}
+
+                {/* Custom occasion tags added via input */}
+                {selectedOccasions
+                  .filter(o => !['Birthday','Anniversary','Festive','For Her','For Him','Bridal','Daily Wear','Party','Gift'].includes(o))
+                  .map(custom => (
+                    <span key={custom} className="flex items-center gap-1 px-3 py-2 rounded-full text-xs font-semibold bg-amber-500 text-white border border-amber-500">
+                      ✓ {custom}
+                      <button type="button" onClick={() => setSelectedOccasions(selectedOccasions.filter(o => o !== custom))} className="ml-0.5 hover:text-amber-200">
+                        <X size={10} />
+                      </button>
+                    </span>
+                  ))
+                }
               </div>
-              <p className="text-xs text-amber-700 mt-2">Select all types this hamper should appear under. A hamper can appear in multiple sections.</p>
+
+              {/* Custom type input */}
+              <div className="flex gap-2 mt-3">
+                <input
+                  id="custom-hamper-input"
+                  type="text"
+                  placeholder="Custom type e.g. Wedding Hamper, Diwali Special..."
+                  className="flex-1 border border-amber-300 rounded-lg px-3 py-1.5 text-xs bg-white focus:outline-none focus:border-amber-500 placeholder-amber-300"
+                  onKeyDown={e => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      const val = e.target.value.trim();
+                      if (val && !selectedOccasions.includes(val)) {
+                        setSelectedOccasions([...selectedOccasions, val]);
+                      }
+                      e.target.value = '';
+                    }
+                  }}
+                />
+                <button
+                  type="button"
+                  className="px-3 py-1.5 bg-amber-500 text-white text-xs rounded-lg hover:bg-amber-600 transition-colors font-semibold"
+                  onClick={() => {
+                    const input = document.getElementById('custom-hamper-input');
+                    const val = input.value.trim();
+                    if (val && !selectedOccasions.includes(val)) {
+                      setSelectedOccasions([...selectedOccasions, val]);
+                    }
+                    input.value = '';
+                  }}
+                >
+                  + Add
+                </button>
+              </div>
+
+              <p className="text-xs text-amber-700 mt-2">Select preset types or type a custom one and press Enter. A hamper can appear in multiple sections.</p>
             </div>
           )}
 
