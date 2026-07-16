@@ -36,7 +36,7 @@ const navLinks = [
     label: 'Hampers',
     path: '/hampers',
     children: [
-      { label: 'All Hampers',        path: '/hampers' },
+      { label: 'All Hampers',        path: '/hampers#products' },
       { label: 'Birthday Hamper',    path: '/hampers/birthday' },
       { label: 'Anniversary Hamper', path: '/hampers/anniversary' },
       { label: 'Festive Hamper',     path: '/hampers/festive' },

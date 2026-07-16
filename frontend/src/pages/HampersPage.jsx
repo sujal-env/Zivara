@@ -116,7 +116,7 @@ export default function HampersPage() {
       )}
 
       {/* Products */}
-      <section className="py-14 bg-white">
+      <section id="products" className="py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4">
           <h2 className="font-serif text-2xl text-luxury-black mb-8 text-center">
             {selected ? selected.name : 'All Gift Hampers'}
