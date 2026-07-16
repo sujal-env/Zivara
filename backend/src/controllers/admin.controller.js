@@ -107,6 +107,8 @@ const adminGetProduct = async (req, res, next) => {
   const product = rows[0];
   const imagesResult = await query('SELECT * FROM product_images WHERE product_id = $1 ORDER BY position ASC', [product.id]);
   product.images = imagesResult.rows;
+  const variantsResult = await query('SELECT * FROM product_variants WHERE product_id = $1 ORDER BY created_at ASC', [product.id]);
+  product.variants = variantsResult.rows;
   res.json({ success: true, data: product });
 };
 

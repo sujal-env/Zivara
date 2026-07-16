@@ -466,18 +466,36 @@ export default function ProductPage() {
               <div className="flex gap-2 flex-wrap">
                 {sizes.map(v => {
                   const isFreeSize = v.size?.toLowerCase() === 'free size';
+                  const outOfStock = v.stock_quantity === 0;
+                  const lowStock = v.stock_quantity > 0 && v.stock_quantity <= 5;
                   return (
                     <button key={v.id} onClick={() => { setSelectedVariant(selectedVariant?.id === v.id ? null : v); }}
-                      className={`px-4 py-2 text-xs font-sans border transition-colors
+                      className={`relative px-4 py-2 text-xs font-sans border transition-colors
                         ${isFreeSize ? 'border-rose-gold-300 bg-rose-gold-50 text-rose-gold-600 italic' : ''}
                         ${selectedVariant?.id === v.id ? 'border-rose-gold-500 bg-rose-gold-50 text-rose-gold-600' : !isFreeSize ? 'border-gray-200 hover:border-rose-gold-300' : ''}
-                        ${v.stock_quantity === 0 ? 'opacity-40 cursor-not-allowed line-through' : ''}`}
-                      disabled={v.stock_quantity === 0}>
+                        ${outOfStock ? 'opacity-40 cursor-not-allowed line-through' : ''}`}
+                      disabled={outOfStock}
+                      title={outOfStock ? 'Out of stock' : lowStock ? `Only ${v.stock_quantity} left` : `${v.stock_quantity} in stock`}
+                    >
                       {isFreeSize ? '✦ Free Size' : v.size}
+                      {lowStock && !outOfStock && (
+                        <span className="absolute -top-1.5 -right-1.5 w-2 h-2 bg-amber-400 rounded-full border border-white" />
+                      )}
                     </button>
                   );
                 })}
               </div>
+              {/* Per-size stock hint */}
+              {selectedVariant && (
+                <p className="font-sans text-xs mt-2">
+                  {selectedVariant.stock_quantity === 0
+                    ? <span className="text-red-400">Out of stock</span>
+                    : selectedVariant.stock_quantity <= 5
+                    ? <span className="text-amber-500">Only {selectedVariant.stock_quantity} left in size {selectedVariant.size}</span>
+                    : <span className="text-green-600">{selectedVariant.stock_quantity} available in size {selectedVariant.size}</span>
+                  }
+                </p>
+              )}
             </div>
           )}
 
