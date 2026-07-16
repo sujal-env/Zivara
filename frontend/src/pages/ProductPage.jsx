@@ -217,9 +217,9 @@ export default function ProductPage() {
         <meta name="twitter:image" content={productImage} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
-      <div className="max-w-7xl mx-auto px-4 py-10">
+      <div className="max-w-7xl mx-auto px-4 py-4 sm:py-10">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-xs font-sans text-luxury-gray mb-8">
+      <nav className="flex items-center gap-2 text-xs font-sans text-luxury-gray mb-4 sm:mb-8">
         <Link to="/" className="hover:text-rose-gold-500">Home</Link>
         <ChevronRight size={12} />
         <Link to="/collections" className="hover:text-rose-gold-500">Collections</Link>
@@ -233,7 +233,7 @@ export default function ProductPage() {
         <span className="text-luxury-black">{product.name}</span>
       </nav>
 
-      <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
+      <div className="grid lg:grid-cols-2 gap-5 sm:gap-10 lg:gap-16">
         {/* Image Gallery */}
         <div>
           <div className="relative bg-cream overflow-hidden mb-3 group">
@@ -241,7 +241,7 @@ export default function ProductPage() {
               <img
                 src={images[selectedImage]?.url}
                 alt={product.name}
-                className="w-full object-contain max-h-[70vh]"
+                className="w-full object-contain max-h-[55vh] sm:max-h-[70vh]"
               />
             </Zoom>
             {discount > 0 && <span className="absolute top-4 left-4 badge-sale z-10">{discount}% Off</span>}
@@ -268,11 +268,11 @@ export default function ProductPage() {
           {product.category_name && (
             <p className="section-subtitle mb-2 text-sm">{product.category_name}</p>
           )}
-          <h1 className="font-serif text-4xl sm:text-5xl text-luxury-black mb-4 leading-tight">{product.name}</h1>
+          <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl text-luxury-black mb-2 sm:mb-4 leading-tight">{product.name}</h1>
 
           {/* Rating */}
           {product.average_rating > 0 && (
-            <div className="flex items-center gap-2 mb-5">
+            <div className="flex items-center gap-2 mb-3 sm:mb-5">
               <div className="flex gap-0.5">
                 {[1,2,3,4,5].map(i => (
                   <Star key={i} size={16} className={i <= Math.round(product.average_rating) ? 'fill-gold text-gold' : 'text-gray-200 fill-gray-200'} />
@@ -283,16 +283,16 @@ export default function ProductPage() {
           )}
 
           {/* Price */}
-          <div className="flex items-baseline gap-3 mb-7">
-            <span className="font-sans font-bold text-4xl text-luxury-black">₹{price.toLocaleString('en-IN')}</span>
+          <div className="flex items-baseline gap-2 sm:gap-3 mb-4 sm:mb-7">
+            <span className="font-sans font-bold text-2xl sm:text-4xl text-luxury-black">₹{price.toLocaleString('en-IN')}</span>
             {product.compare_price && (
-              <span className="text-xl text-luxury-gray line-through font-sans">₹{parseFloat(product.compare_price).toLocaleString('en-IN')}</span>
+              <span className="text-base sm:text-xl text-luxury-gray line-through font-sans">₹{parseFloat(product.compare_price).toLocaleString('en-IN')}</span>
             )}
             {discount > 0 && <span className="bg-rose-gold-500 text-white font-sans text-xs font-semibold px-3 py-1 rounded-full tracking-wide">Save {discount}%</span>}
           </div>
 
           {/* Metal & Details */}
-          <div className="grid grid-cols-2 gap-3 mb-7 font-sans">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-4 sm:mb-7 font-sans">
             {product.metal_type && (
               <div className="bg-pink-50 px-4 py-3">
                 <p className="text-luxury-gray uppercase tracking-widest mb-1 text-xs">Metal</p>
@@ -315,7 +315,7 @@ export default function ProductPage() {
 
           {/* Color Selector */}
           {colors.length > 0 && (
-            <div className="mb-6">
+            <div className="mb-4 sm:mb-6">
               <div className="flex items-center justify-between mb-2">
                 <p className="font-sans text-xs uppercase tracking-[0.2em]">
                   Color {selectedColor && <span className="normal-case tracking-normal text-rose-gold-500 ml-1">— {selectedColor}</span>}
@@ -349,7 +349,7 @@ export default function ProductPage() {
 
           {/* Variants / Size */}
           {sizes.length > 0 && (
-            <div className="mb-6">
+            <div className="mb-4 sm:mb-6">
               <div className="flex items-center justify-between mb-2">
                 <p className="font-sans text-xs uppercase tracking-[0.2em]">Size</p>
                 <button onClick={() => setShowSizeGuide(true)} className="flex items-center gap-1 text-xs text-rose-gold-500 font-sans hover:underline">
@@ -376,7 +376,7 @@ export default function ProductPage() {
 
           {/* Size guide button even without variants */}
           {sizes.length === 0 && (
-            <div className="mb-6">
+            <div className="mb-4 sm:mb-6">
               <button onClick={() => setShowSizeGuide(true)} className="flex items-center gap-1.5 text-xs text-rose-gold-500 font-sans hover:underline">
                 <Ruler size={13} /> View Size Guide
               </button>
@@ -384,7 +384,7 @@ export default function ProductPage() {
           )}
 
           {/* Quantity */}
-          <div className="flex items-center gap-4 mb-6">
+          <div className="flex items-center gap-4 mb-4 sm:mb-6">
             <div className="flex items-center border border-gray-200">
               <button onClick={() => setQuantity(q => Math.max(1, q - 1))} className="w-10 h-10 flex items-center justify-center hover:bg-pink-50">
                 <Minus size={14} />
@@ -400,7 +400,7 @@ export default function ProductPage() {
           </div>
 
           {/* CTA Buttons */}
-          <div className="flex gap-3 mb-6">
+          <div className="flex gap-3 mb-4 sm:mb-6">
             {isOutOfStock ? (
               <div className="flex-1 space-y-3">
                 <p className="text-sm text-red-400 font-sans uppercase tracking-wider">Out of Stock</p>
