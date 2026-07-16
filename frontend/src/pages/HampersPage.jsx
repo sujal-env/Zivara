@@ -122,7 +122,8 @@ export default function HampersPage() {
             {selected ? selected.name : 'All Gift Hampers'}
           </h2>
           <ProductGrid
-            occasion={selected ? selected.filters.occasion : 'Gift'}
+            category={selected ? undefined : 'gift-hamper'}
+            occasion={selected ? selected.filters.occasion : undefined}
             limitFilters
           />
         </div>
