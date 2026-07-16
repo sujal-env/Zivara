@@ -4,8 +4,6 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, ShoppingBag, Star, Shield, Truck, RefreshCw, ChevronRight, Minus, Plus, ZoomIn, Ruler, X, Bell } from 'lucide-react';
-import Zoom from 'react-medium-image-zoom';
-import 'react-medium-image-zoom/dist/styles.css';
 import toast from 'react-hot-toast';
 import api from '../lib/api';
 import { useCartStore } from '../store/cartStore';
@@ -102,6 +100,7 @@ export default function ProductPage() {
   const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [notifyEmail, setNotifyEmail] = useState('');
   const [showNotifyForm, setShowNotifyForm] = useState(false);
+  const [showLightbox, setShowLightbox] = useState(false);
 
   const { addItem } = useCartStore();
   const { toggle, isWishlisted } = useWishlistStore();
@@ -236,14 +235,17 @@ export default function ProductPage() {
       <div className="grid lg:grid-cols-2 gap-5 sm:gap-10 lg:gap-16">
         {/* Image Gallery */}
         <div>
-          <div className="relative bg-cream overflow-hidden mb-3 group">
-            <Zoom>
+          {/* Fixed aspect ratio container — no layout shift when switching images */}
+          <div className="relative bg-cream overflow-hidden mb-3 group aspect-[4/5]">
+            {images.map((img, i) => (
               <img
-                src={images[selectedImage]?.url}
+                key={img.url}
+                src={img.url}
                 alt={product.name}
-                className="w-full object-contain max-h-[55vh] sm:max-h-[70vh]"
+                onClick={() => setShowLightbox(true)}
+                className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-300 cursor-zoom-in ${i === selectedImage ? 'opacity-100' : 'opacity-0'}`}
               />
-            </Zoom>
+            ))}
             {discount > 0 && <span className="absolute top-4 left-4 badge-sale z-10">{discount}% Off</span>}
             {product.is_new_arrival && <span className="absolute top-4 right-4 badge-new z-10">New</span>}
             <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 bg-white/80 px-2 py-1 text-[10px] font-sans text-luxury-gray pointer-events-none">
@@ -251,12 +253,28 @@ export default function ProductPage() {
               Click to zoom
             </div>
           </div>
+
+          {/* Lightbox */}
+          {showLightbox && (
+            <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4" onClick={() => setShowLightbox(false)}>
+              <button className="absolute top-4 right-4 text-white/70 hover:text-white" onClick={() => setShowLightbox(false)}>
+                <X size={28} />
+              </button>
+              <img
+                src={images[selectedImage]?.url}
+                alt={product.name}
+                className="max-w-full max-h-full object-contain"
+                onClick={e => e.stopPropagation()}
+              />
+            </div>
+          )}
+
           {images.length > 1 && (
             <div className="grid grid-cols-5 gap-2">
               {images.map((img, i) => (
                 <button key={i} onClick={() => setSelectedImage(i)}
-                  className={`overflow-hidden border-2 transition-colors ${selectedImage === i ? 'border-rose-gold-500' : 'border-transparent'}`}>
-                  <img src={img.url} alt="" className="w-full h-auto object-contain" />
+                  className={`aspect-square overflow-hidden border-2 transition-colors ${selectedImage === i ? 'border-rose-gold-500' : 'border-transparent'}`}>
+                  <img src={img.url} alt="" className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>
