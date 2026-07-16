@@ -66,22 +66,22 @@ export default function HomePage() {
       <CategoryGrid />
 
       {/* 4. Shop by Occasion */}
-      <section className="py-10 bg-[#faf8f4]">
+      <section className="py-8 sm:py-10 bg-[#faf8f4]">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="font-serif text-2xl sm:text-3xl font-normal text-luxury-black text-center mb-8">
+          <h2 className="font-serif text-xl sm:text-3xl font-normal text-luxury-black text-center mb-6 sm:mb-8">
             Shop by Occasion
           </h2>
-          <div className="flex flex-wrap gap-5 justify-center">
+          <div className="flex gap-3 sm:gap-5 overflow-x-auto pb-2 scrollbar-hide justify-start sm:justify-center">
             {occasionBanners.map((item) => (
               <Link
                 key={item.label}
                 to={item.path}
-                className="flex-shrink-0 group flex flex-col items-center gap-3"
+                className="flex-shrink-0 group flex flex-col items-center gap-2 sm:gap-3"
               >
-                <div className="w-[160px] h-[160px] sm:w-[180px] sm:h-[180px] overflow-hidden rounded-2xl shadow-sm group-hover:shadow-md transition-all duration-300">
+                <div className="w-[100px] h-[100px] sm:w-[160px] sm:h-[160px] lg:w-[180px] lg:h-[180px] overflow-hidden rounded-2xl shadow-sm group-hover:shadow-md transition-all duration-300">
                   <img src={item.image} alt={item.label} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
-                <span className="text-[13px] sm:text-sm font-sans font-medium text-luxury-charcoal group-hover:text-rose-gold-600 transition-colors text-center">
+                <span className="text-[11px] sm:text-sm font-sans font-medium text-luxury-charcoal group-hover:text-rose-gold-600 transition-colors text-center">
                   {item.label}
                 </span>
               </Link>

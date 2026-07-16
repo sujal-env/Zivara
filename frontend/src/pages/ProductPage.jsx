@@ -236,12 +236,12 @@ export default function ProductPage() {
       <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
         {/* Image Gallery */}
         <div>
-          <div className="relative aspect-square bg-cream overflow-hidden mb-3 group">
+          <div className="relative bg-cream overflow-hidden mb-3 group">
             <Zoom>
               <img
                 src={images[selectedImage]?.url}
                 alt={product.name}
-                className="w-full h-full object-cover"
+                className="w-full h-auto object-contain"
               />
             </Zoom>
             {discount > 0 && <span className="absolute top-4 left-4 badge-sale z-10">{discount}% Off</span>}
@@ -255,8 +255,8 @@ export default function ProductPage() {
             <div className="grid grid-cols-5 gap-2">
               {images.map((img, i) => (
                 <button key={i} onClick={() => setSelectedImage(i)}
-                  className={`aspect-square overflow-hidden border-2 transition-colors ${selectedImage === i ? 'border-rose-gold-500' : 'border-transparent'}`}>
-                  <img src={img.url} alt="" className="w-full h-full object-cover" />
+                  className={`overflow-hidden border-2 transition-colors ${selectedImage === i ? 'border-rose-gold-500' : 'border-transparent'}`}>
+                  <img src={img.url} alt="" className="w-full h-auto object-contain" />
                 </button>
               ))}
             </div>

@@ -18,21 +18,21 @@ export default function CategoryShowcase() {
     <section className="py-10 bg-white border-b border-rose-gold-100">
       <div className="max-w-7xl mx-auto px-4">
         <div className="overflow-x-auto py-3 scrollbar-hide">
-          <div className="flex gap-6 sm:gap-10 w-max px-2">
+          <div className="flex gap-4 sm:gap-8 w-max px-2">
             {categories.map((cat) => (
               <Link
                 key={cat.slug}
                 to={cat.path}
                 className="flex-shrink-0 group flex flex-col items-center gap-3"
               >
-                <div className="w-[100px] h-[100px] sm:w-[120px] sm:h-[120px] overflow-hidden rounded-full border-2 border-rose-gold-200 group-hover:border-rose-gold-500 shadow-md transition-all duration-300 group-hover:shadow-luxury">
+                <div className="w-[68px] h-[68px] sm:w-[100px] sm:h-[100px] overflow-hidden rounded-full border-2 border-rose-gold-200 group-hover:border-rose-gold-500 shadow-md transition-all duration-300 group-hover:shadow-luxury">
                   <img
                     src={cat.image}
                     alt={cat.name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 </div>
-                <span className="text-xs sm:text-[13px] font-sans font-semibold tracking-wide text-luxury-charcoal group-hover:text-rose-gold-600 transition-colors text-center max-w-[110px]">
+                <span className="text-[10px] sm:text-[13px] font-sans font-semibold tracking-wide text-luxury-charcoal group-hover:text-rose-gold-600 transition-colors text-center max-w-[80px] sm:max-w-[110px]">
                   {cat.name}
                 </span>
               </Link>

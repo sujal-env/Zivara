@@ -87,16 +87,17 @@ export default function GiftHampers() {
                 >
                   <Link
                     to={h.path}
-                    className={`flex-shrink-0 group flex flex-col items-center gap-3 w-[175px] sm:w-[195px] h-[230px] sm:h-[250px] p-6 rounded-2xl border ${h.bg} ${h.border} hover:shadow-luxury transition-all duration-300 justify-center`}
+                    className={`flex-shrink-0 group flex flex-col items-center gap-2 sm:gap-3 w-[130px] sm:w-[175px] lg:w-[195px] h-[170px] sm:h-[230px] lg:h-[250px] p-4 sm:p-6 rounded-2xl border ${h.bg} ${h.border} hover:shadow-luxury transition-all duration-300 justify-center`}
                   >
-                    <div className={`w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300`}>
-                      <Icon size={28} className={h.iconColor} />
+                    <div className={`w-11 h-11 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300`}>
+                      <Icon size={20} className={`sm:hidden ${h.iconColor}`} />
+                      <Icon size={28} className={`hidden sm:block ${h.iconColor}`} />
                     </div>
                     <div className="text-center">
-                      <p className="font-sans font-semibold text-[14px] text-luxury-charcoal leading-tight mb-1">
+                      <p className="font-sans font-semibold text-[11px] sm:text-[14px] text-luxury-charcoal leading-tight mb-1">
                         {h.name}
                       </p>
-                      <p className="font-sans text-[12px] text-luxury-gray leading-tight">
+                      <p className="font-sans text-[10px] sm:text-[12px] text-luxury-gray leading-tight hidden sm:block">
                         {h.desc}
                       </p>
                     </div>

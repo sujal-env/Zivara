@@ -47,7 +47,7 @@ export default function HeroBanner() {
   const banner = banners[current];
 
   return (
-    <div className="relative w-full h-[480px] sm:h-[560px] overflow-hidden bg-rose-gold-900">
+    <div className="relative w-full h-[360px] sm:h-[480px] lg:h-[560px] overflow-hidden bg-rose-gold-900">
       {/* Background image with crossfade */}
       {banners.map((b, i) => (
         <div
@@ -79,23 +79,23 @@ export default function HeroBanner() {
 
         {/* Brand name */}
         <h1
-          className="font-serif text-[44px] sm:text-[62px] text-white tracking-[0.3em] leading-none mb-1"
+          className="font-serif text-[32px] sm:text-[52px] lg:text-[62px] text-white tracking-[0.3em] leading-none mb-1"
           style={{ textShadow: '0 2px 20px rgba(0,0,0,0.85)' }}
         >
           ZIVARA
         </h1>
         <p
-          className="font-sans text-[9px] sm:text-[11px] tracking-[0.85em] uppercase text-rose-gold-200 mb-5"
+          className="font-sans text-[8px] sm:text-[10px] lg:text-[11px] tracking-[0.65em] sm:tracking-[0.85em] uppercase text-rose-gold-200 mb-4 sm:mb-5"
           style={{ textShadow: '0 1px 12px rgba(0,0,0,0.85)' }}
         >
           JEWELLERY
         </p>
 
         {/* Tagline with decorative rules */}
-        <div className="flex items-center gap-3 sm:gap-5 mb-6">
-          <div className="h-px w-10 sm:w-16 bg-rose-gold-300/80" />
+        <div className="flex items-center gap-2 sm:gap-5 mb-4 sm:mb-6">
+          <div className="h-px w-8 sm:w-16 bg-rose-gold-300/80" />
           <p
-            className="font-script text-lg sm:text-xl text-white/95 italic"
+            className="font-script text-base sm:text-xl text-white/95 italic"
             style={{ textShadow: '0 1px 14px rgba(0,0,0,0.9)' }}
           >
             Shine with timeless grace.

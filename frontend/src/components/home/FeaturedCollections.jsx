@@ -20,10 +20,10 @@ export default function FeaturedCollections() {
   const scroll = (dir) => scrollRef.current?.scrollBy({ left: dir * 260, behavior: 'smooth' });
 
   return (
-    <section className="py-12 bg-[#f9f5f2]">
+    <section className="py-8 sm:py-12 bg-[#f9f5f2]">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="font-serif text-2xl sm:text-3xl text-luxury-black">New Arrivals</h2>
+        <div className="flex items-center justify-between mb-5 sm:mb-8">
+          <h2 className="font-serif text-xl sm:text-3xl text-luxury-black">New Arrivals</h2>
           <div className="flex items-center gap-2">
             <button onClick={() => scroll(-1)} className="w-8 h-8 border border-gray-300 flex items-center justify-center hover:border-rose-gold-400 hover:text-rose-gold-500 transition-colors">
               <ChevronLeft size={16} />
@@ -34,11 +34,11 @@ export default function FeaturedCollections() {
           </div>
         </div>
 
-        <div ref={scrollRef} className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
+        <div ref={scrollRef} className="flex gap-3 sm:gap-4 overflow-x-auto pb-2 scrollbar-hide">
           {isLoading
-            ? Array(5).fill(0).map((_, i) => <div key={i} className="flex-shrink-0 w-52"><ProductCardSkeleton /></div>)
+            ? Array(5).fill(0).map((_, i) => <div key={i} className="flex-shrink-0 w-[150px] sm:w-52"><ProductCardSkeleton /></div>)
             : products.map((product, i) => (
-                <div key={product.id} className="flex-shrink-0 w-52">
+                <div key={product.id} className="flex-shrink-0 w-[150px] sm:w-52">
                   <ProductCard product={product} index={i} />
                 </div>
               ))
