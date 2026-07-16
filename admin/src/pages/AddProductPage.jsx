@@ -364,7 +364,7 @@ export default function AddProductPage() {
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
               <Label>Short Description</Label>
-              <input {...register('short_description')} className="input" placeholder="One-line tagline shown on cards" />
+              <input {...register('short_description')} className="input" placeholder="One-line tagline (appears below title)" />
             </div>
             <div>
               <Label>Category</Label>
