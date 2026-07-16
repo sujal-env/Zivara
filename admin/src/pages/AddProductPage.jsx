@@ -28,6 +28,19 @@ const STYLES_BY_CATEGORY = {
   'gift-hampers': ['Couple Set', 'Birthday Box', 'Festive Box', 'Bridal Set', 'Mini Set', 'Surprise Box'],
 };
 
+const SIZE_PRESETS = {
+  bangles:       ['2/2', '2/4', '2/6', '2/8', '2/10'],
+  bracelets:     ['Adjustable', 'Free Size', 'S', 'M', 'L'],
+  rings:         ['6', '8', '10', '12', '14', '16', '18', '20', '22', '24'],
+  necklaces:     ['14"', '16"', '18"', '20"', '24"', 'Adjustable', 'Free Size'],
+  necklace:      ['14"', '16"', '18"', '20"', '24"', 'Adjustable', 'Free Size'],
+  pendants:      ['16"', '18"', '20"', 'Adjustable', 'Free Size'],
+  pendant:       ['16"', '18"', '20"', 'Adjustable', 'Free Size'],
+  anklets:       ['Free Size', 'S', 'M', 'L'],
+  'anti-tarnish': ['Adjustable', 'Free Size'],
+  mangalsutra:   ['14"', '16"', '18"', '20"', 'Adjustable', 'Free Size'],
+};
+
 const OCCASIONS = ['Birthday', 'Anniversary', 'For Her', 'For Him', 'Festive', 'Bridal', 'Daily Wear', 'Party', 'Gift'];
 
 const EXTRA_CATEGORIES = [
@@ -510,6 +523,31 @@ export default function AddProductPage() {
                   </button>
                 </div>
               ))}
+            </div>
+          )}
+          {SIZE_PRESETS[selectedCategorySlug] && (
+            <div>
+              <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-2">Quick-add sizes</p>
+              <div className="flex flex-wrap gap-1.5">
+                {SIZE_PRESETS[selectedCategorySlug].map(size => {
+                  const alreadyAdded = variants.some(v => v.size === size);
+                  return (
+                    <button
+                      key={size}
+                      type="button"
+                      disabled={alreadyAdded}
+                      onClick={() => setVariants(prev => [...prev, { color: '', size, price_adjustment: 0, stock_quantity: 0, sku: '' }])}
+                      className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-all ${
+                        alreadyAdded
+                          ? 'bg-primary/10 text-primary border-primary/30 cursor-default'
+                          : 'bg-white text-gray-600 border-gray-200 hover:border-primary hover:text-primary hover:bg-primary/5'
+                      }`}
+                    >
+                      {alreadyAdded ? '✓ ' : '+ '}{size}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           )}
           <button type="button" onClick={addVariant}

@@ -25,7 +25,8 @@
       "Skill(run:*)",
       "Bash(pkill -f \"nodemon src/server.js\")",
       "Bash(pkill -f \"node src/server.js\")",
-      "Read(//private/tmp/**)"
+      "Read(//private/tmp/**)",
+      "Bash(git *)"
     ],
     "additionalDirectories": [
       "/Users/I578479/Downloads"

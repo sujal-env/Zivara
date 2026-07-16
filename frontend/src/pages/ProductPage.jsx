@@ -156,6 +156,7 @@ export default function ProductPage() {
   const [notifyEmail, setNotifyEmail] = useState('');
   const [showNotifyForm, setShowNotifyForm] = useState(false);
   const [showLightbox, setShowLightbox] = useState(false);
+  const [showSizePicker, setShowSizePicker] = useState(false);
 
   const { addItem } = useCartStore();
   const { toggle, isWishlisted } = useWishlistStore();
@@ -290,8 +291,8 @@ export default function ProductPage() {
       <div className="grid lg:grid-cols-2 gap-5 sm:gap-10 lg:gap-16">
         {/* Image Gallery */}
         <div>
-          {/* Fixed aspect ratio container — no layout shift when switching images */}
-          <div className="relative bg-cream overflow-hidden mb-3 group aspect-[4/5]">
+          {/* Constrained so the image doesn't overflow the viewport */}
+          <div className="relative bg-cream overflow-hidden mb-3 group aspect-[4/5] max-h-[70vh]">
             {images.map((img, i) => (
               <img
                 key={img.url}
@@ -438,7 +439,7 @@ export default function ProductPage() {
                 {sizes.map(v => {
                   const isFreeSize = v.size?.toLowerCase() === 'free size';
                   return (
-                    <button key={v.id} onClick={() => setSelectedVariant(selectedVariant?.id === v.id ? null : v)}
+                    <button key={v.id} onClick={() => { setSelectedVariant(selectedVariant?.id === v.id ? null : v); }}
                       className={`px-4 py-2 text-xs font-sans border transition-colors
                         ${isFreeSize ? 'border-rose-gold-300 bg-rose-gold-50 text-rose-gold-600 italic' : ''}
                         ${selectedVariant?.id === v.id ? 'border-rose-gold-500 bg-rose-gold-50 text-rose-gold-600' : !isFreeSize ? 'border-gray-200 hover:border-rose-gold-300' : ''}
@@ -517,7 +518,13 @@ export default function ProductPage() {
               </div>
             ) : (
               <button
-                onClick={() => addItem(product.id, selectedVariant?.id, quantity)}
+                onClick={() => {
+                  if (sizes.length > 0 && !selectedVariant) {
+                    setShowSizePicker(true);
+                    return;
+                  }
+                  addItem(product.id, selectedVariant?.id, quantity);
+                }}
                 className="flex-1 btn-primary py-4 flex items-center justify-center gap-2"
               >
                 <ShoppingBag size={16} />
@@ -614,6 +621,67 @@ export default function ProductPage() {
 
       <AnimatePresence>
         {showSizeGuide && <SizeGuideModal onClose={() => setShowSizeGuide(false)} category={product.category_name} />}
+      </AnimatePresence>
+
+      {/* Size Picker Modal */}
+      <AnimatePresence>
+        {showSizePicker && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setShowSizePicker(false)}
+              className="fixed inset-0 bg-black/50 z-50"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: 60 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 60 }}
+              transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+              className="fixed bottom-0 left-0 right-0 z-50 bg-white rounded-t-2xl shadow-2xl px-5 pt-5 pb-8 sm:bottom-8 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-[28rem] sm:rounded-2xl"
+            >
+              {/* Handle */}
+              <div className="w-10 h-1 bg-gray-200 rounded-full mx-auto mb-4 sm:hidden" />
+
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-serif text-lg text-luxury-black">Select Size</h3>
+                <button onClick={() => setShowSizePicker(false)} className="text-luxury-gray hover:text-luxury-black">
+                  <X size={18} />
+                </button>
+              </div>
+
+              <div className="flex flex-wrap gap-2 mb-5">
+                {sizes.map(v => {
+                  const isFreeSize = v.size?.toLowerCase() === 'free size';
+                  return (
+                    <button
+                      key={v.id}
+                      disabled={v.stock_quantity === 0}
+                      onClick={() => {
+                        setSelectedVariant(v);
+                        setShowSizePicker(false);
+                        addItem(product.id, v.id, quantity);
+                      }}
+                      className={`px-4 py-2.5 text-sm font-sans border-2 transition-colors rounded
+                        ${isFreeSize ? 'border-rose-gold-300 bg-rose-gold-50 text-rose-gold-600 italic' : 'border-gray-200 hover:border-rose-gold-400 hover:bg-rose-gold-50'}
+                        ${v.stock_quantity === 0 ? 'opacity-40 cursor-not-allowed line-through' : ''}`}
+                    >
+                      {isFreeSize ? '✦ Free Size' : v.size}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                onClick={() => setShowSizeGuide(true)}
+                className="flex items-center gap-1.5 text-xs text-rose-gold-500 font-sans hover:underline mb-1"
+              >
+                <Ruler size={12} /> Not sure about your size? View Size Guide
+              </button>
+            </motion.div>
+          </>
+        )}
       </AnimatePresence>
     </div>
     </>
