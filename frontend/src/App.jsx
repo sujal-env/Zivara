@@ -18,6 +18,7 @@ import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import SizeGuidePage from './pages/SizeGuidePage';
 import HampersPage from './pages/HampersPage';
+import GiftStudioPage from './pages/GiftStudioPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -58,6 +59,7 @@ export default function App() {
           <Route path="size-guide" element={<SizeGuidePage />} />
           <Route path="hampers" element={<HampersPage />} />
           <Route path="hampers/:type" element={<HampersPage />} />
+          <Route path="gift-studio" element={<GiftStudioPage />} />
         </Route>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />

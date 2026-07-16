@@ -519,9 +519,11 @@ export default function ProductPage() {
                 <Plus size={14} />
               </button>
             </div>
-            <p className="text-xs text-luxury-gray font-sans">
-              {isOutOfStock ? <span className="text-red-400">Out of Stock</span> : `${product.stock_quantity} available`}
-            </p>
+            {isOutOfStock && (
+              <p className="text-xs font-sans">
+                <span className="text-red-400">Out of Stock</span>
+              </p>
+            )}
           </div>
 
           {/* CTA Buttons */}
