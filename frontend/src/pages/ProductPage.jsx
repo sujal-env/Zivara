@@ -241,7 +241,7 @@ export default function ProductPage() {
               <img
                 src={images[selectedImage]?.url}
                 alt={product.name}
-                className="w-full h-auto object-contain"
+                className="w-full object-contain max-h-[70vh]"
               />
             </Zoom>
             {discount > 0 && <span className="absolute top-4 left-4 badge-sale z-10">{discount}% Off</span>}
