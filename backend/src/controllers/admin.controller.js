@@ -141,6 +141,7 @@ const adminCreateProduct = async (req, res, next) => {
   const {
     name, description, short_description, additional_details, price, compare_price, cost_price,
     metal_type, metal_purity, gemstone, gemstone_carat, weight_grams,
+    finish, plating, closure_type, chain_length_cm, packaging, care_instructions,
     category_id, is_active = true, is_featured = false, is_new_arrival = false, is_bestseller = false,
     tags, occasion, stock_quantity, low_stock_threshold = 5, meta_title, meta_description, product_style,
   } = req.body;
@@ -152,11 +153,14 @@ const adminCreateProduct = async (req, res, next) => {
 
   const { rows } = await query(
     `INSERT INTO products (sku, name, slug, description, short_description, additional_details, price, compare_price, cost_price,
-      metal_type, metal_purity, gemstone, gemstone_carat, weight_grams, category_id, is_active, is_featured,
+      metal_type, metal_purity, gemstone, gemstone_carat, weight_grams,
+      finish, plating, closure_type, chain_length_cm, packaging, care_instructions,
+      category_id, is_active, is_featured,
       is_new_arrival, is_bestseller, tags, occasion, stock_quantity, low_stock_threshold, meta_title, meta_description, product_style)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26) RETURNING *`,
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32) RETURNING *`,
     [sku, name, slug, description || null, short_description || null, additional_details || null, price, compare_price || null, cost_price || null,
      metal_type || null, metal_purity || null, gemstone || null, gemstone_carat || null, weight_grams || null,
+     finish || null, plating || null, closure_type || null, chain_length_cm || null, packaging || null, care_instructions || null,
      category_id || null, is_active, is_featured, is_new_arrival, is_bestseller,
      Array.isArray(tags) ? tags : [], Array.isArray(occasion) ? occasion : [],
      stock_quantity || 0, low_stock_threshold || 5, meta_title || null, meta_description || null, product_style || null]
@@ -172,11 +176,13 @@ const adminUpdateProduct = async (req, res, next) => {
   if (!existing.rows[0]) return next(createError(404, 'Product not found'));
 
   const fields = ['name','description','short_description','additional_details','price','compare_price','cost_price',
-    'metal_type','metal_purity','gemstone','weight_grams','category_id','is_active','is_featured',
+    'metal_type','metal_purity','gemstone','weight_grams',
+    'finish','plating','closure_type','chain_length_cm','packaging','care_instructions',
+    'category_id','is_active','is_featured',
     'is_new_arrival','is_bestseller','stock_quantity','low_stock_threshold','meta_title','meta_description','product_style'];
 
   const nullableIntFields = new Set(['category_id']);
-  const nullableNumFields = new Set(['compare_price','cost_price','weight_grams']);
+  const nullableNumFields = new Set(['compare_price','cost_price','weight_grams','chain_length_cm']);
 
   const updates = [];
   const params = [];

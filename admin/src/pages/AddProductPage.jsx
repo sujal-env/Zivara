@@ -194,6 +194,12 @@ export default function AddProductPage() {
       short_description: p.short_description || '',
       description: p.description || '',
       additional_details: p.additional_details || '',
+      finish: p.finish || '',
+      plating: p.plating || '',
+      closure_type: p.closure_type || '',
+      chain_length_cm: p.chain_length_cm || '',
+      packaging: p.packaging || '',
+      care_instructions: p.care_instructions || '',
       category_id: p.category_id || '',
       price: p.price || '',
       compare_price: p.compare_price || '',
@@ -382,10 +388,6 @@ export default function AddProductPage() {
           <div>
             <Label>Full Description</Label>
             <textarea {...register('description')} rows={3} className="input resize-none" placeholder="Detailed product description shown on product page..." />
-          </div>
-          <div>
-            <Label>Additional Details <span className="font-normal text-gray-400 text-[11px]">(shown in the Details tab on product page)</span></Label>
-            <textarea {...register('additional_details')} rows={4} className="input resize-none" placeholder={`e.g.\n• Anti-tarnish coating lasts 2+ years\n• Nickel-free, skin-safe metal\n• Comes in a Zivara gift box`} />
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
@@ -703,6 +705,42 @@ export default function AddProductPage() {
               ))}
             </div>
           )}
+        </SectionCard>
+
+        {/* Product Details — shown in Details tab */}
+        <SectionCard title="Product Details" badge="Details Tab">
+          <p className="text-xs text-gray-400 -mt-2">These fields appear in the Details tab on the product page.</p>
+
+          <div className="grid sm:grid-cols-3 gap-4">
+            <div>
+              <Label>Finish</Label>
+              <input {...register('finish')} className="input" placeholder="e.g., Gold Plated, Matte, Polished" />
+            </div>
+            <div>
+              <Label>Plating</Label>
+              <input {...register('plating')} className="input" placeholder="e.g., 18K Gold, Rhodium, Rose Gold" />
+            </div>
+            <div>
+              <Label>Closure Type</Label>
+              <input {...register('closure_type')} className="input" placeholder="e.g., Lobster Clasp, Push Back, Hook" />
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-3 gap-4">
+            <div>
+              <Label>Chain Length (cm)</Label>
+              <input {...register('chain_length_cm', { setValueAs: v => v === '' ? null : Number(v) })} type="number" step="0.1" className="input" placeholder="e.g., 40, 45, 50" />
+            </div>
+            <div>
+              <Label>Packaging</Label>
+              <input {...register('packaging')} className="input" placeholder="e.g., Zivara Gift Box, Pouch" />
+            </div>
+          </div>
+
+          <div>
+            <Label>Care Instructions</Label>
+            <textarea {...register('care_instructions')} rows={2} className="input resize-none" placeholder="e.g., Avoid water & perfume. Wipe with soft cloth. Store in box." />
+          </div>
         </SectionCard>
 
         {/* Flags */}

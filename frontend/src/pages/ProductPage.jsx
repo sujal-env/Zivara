@@ -419,7 +419,7 @@ export default function ProductPage() {
               )}
 
               {/* Title */}
-              <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-luxury-black leading-snug mb-2">
+              <h1 className="font-sans text-xl sm:text-2xl lg:text-3xl font-medium text-luxury-black leading-snug tracking-tight mb-2">
                 {product.name}
               </h1>
 
@@ -657,11 +657,15 @@ export default function ProductPage() {
                 <Accordion title="Details & Specifications">
                   <div className="space-y-2.5">
                     {[
-                      ['SKU', product.sku],
                       ['Metal Type', product.metal_type],
                       ['Metal Purity', product.metal_purity],
                       ['Gemstone', product.gemstone],
+                      ['Finish', product.finish],
+                      ['Plating', product.plating],
+                      ['Closure', product.closure_type],
+                      ['Chain Length', product.chain_length_cm && `${product.chain_length_cm} cm`],
                       ['Weight', product.weight_grams && `${product.weight_grams}g`],
+                      ['Packaging', product.packaging],
                       ['Category', product.category_name],
                     ].filter(([, v]) => v).map(([label, value]) => (
                       <div key={label} className="flex items-center justify-between py-1.5 border-b border-gray-50">
@@ -669,10 +673,11 @@ export default function ProductPage() {
                         <span className="text-xs text-luxury-black font-medium">{value}</span>
                       </div>
                     ))}
-                    {product.additional_details && (
-                      <p className="whitespace-pre-line pt-3 text-luxury-gray leading-relaxed">
-                        {product.additional_details}
-                      </p>
+                    {product.care_instructions && (
+                      <div className="pt-3 space-y-1">
+                        <p className="text-[11px] uppercase tracking-wider text-luxury-gray">Care Instructions</p>
+                        <p className="text-xs text-luxury-gray leading-relaxed">{product.care_instructions}</p>
+                      </div>
                     )}
                   </div>
                 </Accordion>
