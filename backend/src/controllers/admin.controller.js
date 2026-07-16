@@ -139,7 +139,7 @@ const adminListProducts = async (req, res) => {
 
 const adminCreateProduct = async (req, res, next) => {
   const {
-    name, description, short_description, price, compare_price, cost_price,
+    name, description, short_description, additional_details, price, compare_price, cost_price,
     metal_type, metal_purity, gemstone, gemstone_carat, weight_grams,
     category_id, is_active = true, is_featured = false, is_new_arrival = false, is_bestseller = false,
     tags, occasion, stock_quantity, low_stock_threshold = 5, meta_title, meta_description, product_style,
@@ -151,11 +151,11 @@ const adminCreateProduct = async (req, res, next) => {
   const sku = `ZIV-${Date.now().toString(36).toUpperCase()}`;
 
   const { rows } = await query(
-    `INSERT INTO products (sku, name, slug, description, short_description, price, compare_price, cost_price,
+    `INSERT INTO products (sku, name, slug, description, short_description, additional_details, price, compare_price, cost_price,
       metal_type, metal_purity, gemstone, gemstone_carat, weight_grams, category_id, is_active, is_featured,
       is_new_arrival, is_bestseller, tags, occasion, stock_quantity, low_stock_threshold, meta_title, meta_description, product_style)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25) RETURNING *`,
-    [sku, name, slug, description || null, short_description || null, price, compare_price || null, cost_price || null,
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26) RETURNING *`,
+    [sku, name, slug, description || null, short_description || null, additional_details || null, price, compare_price || null, cost_price || null,
      metal_type || null, metal_purity || null, gemstone || null, gemstone_carat || null, weight_grams || null,
      category_id || null, is_active, is_featured, is_new_arrival, is_bestseller,
      Array.isArray(tags) ? tags : [], Array.isArray(occasion) ? occasion : [],
@@ -171,7 +171,7 @@ const adminUpdateProduct = async (req, res, next) => {
   const existing = await query('SELECT id, stock_quantity FROM products WHERE id = $1', [productId]);
   if (!existing.rows[0]) return next(createError(404, 'Product not found'));
 
-  const fields = ['name','description','short_description','price','compare_price','cost_price',
+  const fields = ['name','description','short_description','additional_details','price','compare_price','cost_price',
     'metal_type','metal_purity','gemstone','weight_grams','category_id','is_active','is_featured',
     'is_new_arrival','is_bestseller','stock_quantity','low_stock_threshold','meta_title','meta_description','product_style'];
 

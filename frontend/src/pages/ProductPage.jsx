@@ -612,7 +612,7 @@ export default function ProductPage() {
         </div>
 
         {activeTab === 'description' && (
-          <div className="prose max-w-none font-sans text-sm text-luxury-gray leading-relaxed" id="description">
+          <div className="prose max-w-none font-sans text-sm text-luxury-gray leading-relaxed whitespace-pre-line" id="description">
             {product.description || product.short_description || 'No description available.'}
           </div>
         )}
@@ -635,37 +635,13 @@ export default function ProductPage() {
               ))}
             </div>
 
-            {/* Brand trust reviews */}
-            <div className="border-t border-pink-100 pt-5">
-              <p className="text-xs uppercase tracking-[0.15em] text-luxury-gray mb-4">What Our Customers Say</p>
-              <div className="space-y-4">
-                {[
-                  { name: 'Priya S.', rating: 5, text: 'Absolutely stunning craftsmanship. The packaging was luxurious and it arrived beautifully.' },
-                  { name: 'Ananya M.', rating: 5, text: 'Perfect gift — everyone asked where it was from. Will definitely order again from Zivara.' },
-                  { name: 'Ritika J.', rating: 5, text: 'The quality exceeded my expectations. Delicate yet durable, exactly as described.' },
-                  { name: 'Deepa K.', rating: 4.8, text: 'Love the design. Fits perfectly and the metal finish looks premium even after weeks of wear.' },
-                ].map((r, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0 text-rose-gold-600 text-xs font-semibold">
-                      {r.name[0]}
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2 mb-0.5">
-                        <span className="text-xs font-medium text-luxury-black">{r.name}</span>
-                        <span className="flex">
-                          {Array.from({ length: 5 }).map((_, si) => (
-                            <Star key={si} size={10} className={si < Math.floor(r.rating) ? 'fill-amber-400 text-amber-400' : 'fill-gray-200 text-gray-200'} />
-                          ))}
-                        </span>
-                        <span className="text-[10px] text-luxury-gray">{r.rating}</span>
-                      </div>
-                      <p className="text-xs text-luxury-gray leading-relaxed">{r.text}</p>
-                    </div>
-                  </div>
-                ))}
+            {product.additional_details && (
+              <div className="border-t border-pink-100 pt-5">
+                <p className="whitespace-pre-line text-sm text-luxury-gray leading-relaxed">
+                  {product.additional_details}
+                </p>
               </div>
-              <p className="text-[10px] text-luxury-gray mt-4 text-right tracking-wide">Based on 4.9 avg across all Zivara products</p>
-            </div>
+            )}
           </div>
         )}
 

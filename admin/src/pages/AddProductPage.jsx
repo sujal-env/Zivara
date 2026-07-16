@@ -193,6 +193,7 @@ export default function AddProductPage() {
       name: p.name || '',
       short_description: p.short_description || '',
       description: p.description || '',
+      additional_details: p.additional_details || '',
       category_id: p.category_id || '',
       price: p.price || '',
       compare_price: p.compare_price || '',
@@ -381,6 +382,10 @@ export default function AddProductPage() {
           <div>
             <Label>Full Description</Label>
             <textarea {...register('description')} rows={3} className="input resize-none" placeholder="Detailed product description shown on product page..." />
+          </div>
+          <div>
+            <Label>Additional Details <span className="font-normal text-gray-400 text-[11px]">(shown in the Details tab on product page)</span></Label>
+            <textarea {...register('additional_details')} rows={4} className="input resize-none" placeholder={`e.g.\n• Anti-tarnish coating lasts 2+ years\n• Nickel-free, skin-safe metal\n• Comes in a Zivara gift box`} />
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
