@@ -51,36 +51,3 @@ export default function CategoryGrid() {
   );
 }
 
-export default function CategoryGrid() {
-  return (
-    <section className="py-8 sm:py-10 bg-[#faf8f4]">
-      <div className="max-w-7xl mx-auto px-4">
-        <h2 className="font-serif text-xl sm:text-3xl font-normal text-luxury-black text-center mb-5 sm:mb-8">
-          Shop by Category
-        </h2>
-
-        <div className="flex gap-3 sm:gap-5 overflow-x-auto pb-2 scrollbar-hide justify-start">
-          {categories.map((cat) => (
-            <Link
-              key={cat.label}
-              to={cat.path}
-              className="flex-shrink-0 group flex flex-col items-center gap-3"
-            >
-              <div className="w-[100px] h-[100px] sm:w-[150px] sm:h-[150px] lg:w-[180px] lg:h-[180px] overflow-hidden rounded-2xl shadow-sm group-hover:shadow-md transition-all duration-300">
-                <img
-                  src={cat.image}
-                  alt={cat.label}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-              <span className="text-[11px] sm:text-sm font-sans font-medium text-luxury-charcoal group-hover:text-rose-gold-600 transition-colors text-center">
-                {cat.label}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}

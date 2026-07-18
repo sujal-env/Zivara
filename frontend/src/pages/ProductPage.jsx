@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet-async';
@@ -177,6 +177,16 @@ export default function ProductPage() {
   const [showNotifyForm, setShowNotifyForm] = useState(false);
   const [showLightbox, setShowLightbox] = useState(false);
   const [showSizePicker, setShowSizePicker] = useState(false);
+
+  // Lock body scroll when lightbox is open
+  useEffect(() => {
+    if (showLightbox) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [showLightbox]);
 
   const { addItem } = useCartStore();
   const { toggle, isWishlisted } = useWishlistStore();
@@ -806,8 +816,12 @@ export default function ProductPage() {
             className="fixed inset-0 bg-black/92 z-50 flex items-center justify-center p-4"
             onClick={() => setShowLightbox(false)}
           >
-            <button className="absolute top-4 right-4 text-white/60 hover:text-white" onClick={() => setShowLightbox(false)}>
-              <X size={26} />
+            <button
+              className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-lg hover:bg-gray-100 transition-colors"
+              onClick={() => setShowLightbox(false)}
+              aria-label="Close"
+            >
+              <X size={18} className="text-luxury-black" />
             </button>
             <img
               src={images[selectedImage]?.url}
