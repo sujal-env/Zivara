@@ -15,6 +15,11 @@ export default function SearchModal({ isOpen, onClose }) {
     else setQ('');
   }, [isOpen]);
 
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [isOpen]);
+
   const { data, isFetching } = useQuery({
     queryKey: ['search', q],
     queryFn: () => api.get('/products/search', { params: { q, limit: 8 } }).then(r => r.data),

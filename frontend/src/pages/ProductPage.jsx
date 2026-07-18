@@ -178,15 +178,11 @@ export default function ProductPage() {
   const [showLightbox, setShowLightbox] = useState(false);
   const [showSizePicker, setShowSizePicker] = useState(false);
 
-  // Lock body scroll when lightbox is open
+  // Lock body scroll when any overlay is open
   useEffect(() => {
-    if (showLightbox) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = (showLightbox || showSizeGuide || showSizePicker) ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
-  }, [showLightbox]);
+  }, [showLightbox, showSizeGuide, showSizePicker]);
 
   const { addItem } = useCartStore();
   const { toggle, isWishlisted } = useWishlistStore();

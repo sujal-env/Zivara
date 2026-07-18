@@ -1,6 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Eye, EyeOff, Sparkles, Package, Star, UserX } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
@@ -32,6 +32,11 @@ export default function LoginPage() {
   const [remember, setRemember] = useState(false);
   const [showNotFound, setShowNotFound] = useState(false);
   const [notFoundDismissable, setNotFoundDismissable] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = showNotFound ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [showNotFound]);
   const [formError, setFormError] = useState('');
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm();
   const { login } = useAuthStore();

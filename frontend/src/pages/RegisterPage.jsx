@@ -1,6 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PhoneCall } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -15,6 +15,11 @@ export default function RegisterPage() {
   const { login } = useAuthStore();
   const navigate = useNavigate();
   const [conflictModal, setConflictModal] = useState(null); // 'phone' | 'email' | null
+
+  useEffect(() => {
+    document.body.style.overflow = conflictModal ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [conflictModal]);
 
   const onSubmit = async (data) => {
     try {
