@@ -61,13 +61,15 @@ export default function CartDrawer() {
                   </Link>
                 </div>
               ) : (
-                items.map((item) => (
+                <AnimatePresence initial={false}>
+                {items.map((item) => (
                   <motion.div
                     key={item.id}
                     layout
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
+                    exit={{ opacity: 0, height: 0, marginBottom: 0 }}
+                    transition={{ duration: 0.2 }}
                     className="flex gap-4"
                   >
                     <Link to={`/product/${item.slug}`} onClick={closeDrawer}>
@@ -103,7 +105,8 @@ export default function CartDrawer() {
                       </div>
                     </div>
                   </motion.div>
-                ))
+                ))}
+                </AnimatePresence>
               )}
             </div>
 
