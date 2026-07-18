@@ -3,21 +3,22 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Diamond, Shield, Gem, Sparkles } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import api from '../../lib/api';
+import { imgUrl } from '../../lib/imgUrl';
 
 const fallbackBanners = [
   {
     id: 1,
-    image_url: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=1920&q=90',
+    image_url: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a',
     cta_link: '/collections',
   },
   {
     id: 2,
-    image_url: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=1920&q=90',
+    image_url: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f',
     cta_link: '/collections?is_new_arrival=true',
   },
   {
     id: 3,
-    image_url: 'https://images.unsplash.com/photo-1601121141499-4b34cc13eda7?w=1920&q=90',
+    image_url: 'https://images.unsplash.com/photo-1601121141499-4b34cc13eda7',
     cta_link: '/collections?metal_type=Gold',
   },
 ];
@@ -56,7 +57,9 @@ export default function HeroBanner() {
           style={{ opacity: i === current ? 1 : 0 }}
         >
           <img
-            src={b.image_url}
+            src={imgUrl(b.image_url, { w: 1200, q: 'auto' })}
+            srcSet={`${imgUrl(b.image_url, { w: 640, q: 'auto' })} 640w, ${imgUrl(b.image_url, { w: 1024, q: 'auto' })} 1024w, ${imgUrl(b.image_url, { w: 1440, q: 'auto' })} 1440w`}
+            sizes="100vw"
             alt="Zivara Jewellery"
             className="w-full h-full object-cover object-center"
             loading={i === 0 ? 'eager' : 'lazy'}

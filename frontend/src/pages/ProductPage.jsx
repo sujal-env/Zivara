@@ -8,6 +8,7 @@ import toast from 'react-hot-toast';
 import api from '../lib/api';
 import { useCartStore } from '../store/cartStore';
 import { useWishlistStore } from '../store/wishlistStore';
+import { imgUrl } from '../lib/imgUrl';
 
 const SIZE_GUIDE = {
   rings: [
@@ -337,7 +338,7 @@ export default function ProductPage() {
                           : 'border-transparent hover:border-gray-300'
                       }`}
                     >
-                      <img src={img.url} alt="" className="w-full h-full object-cover" />
+                      <img src={imgUrl(img.url, { w: 80, h: 80, crop: 'fill', q: 'auto' })} alt="" className="w-full h-full object-cover" loading="lazy" decoding="async" />
                     </button>
                   ))}
                 </div>
@@ -354,8 +355,11 @@ export default function ProductPage() {
                   {images.map((img, i) => (
                     <img
                       key={img.url + i}
-                      src={img.url}
+                      src={imgUrl(img.url, { w: 700, q: 'auto' })}
                       alt={product.name}
+                      loading={i === 0 ? 'eager' : 'lazy'}
+                      fetchpriority={i === 0 ? 'high' : 'low'}
+                      decoding={i === 0 ? 'sync' : 'async'}
                       className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-300 ${i === selectedImage ? 'opacity-100' : 'opacity-0'}`}
                     />
                   ))}
@@ -397,7 +401,7 @@ export default function ProductPage() {
                           selectedImage === i ? 'border-luxury-black' : 'border-transparent hover:border-gray-300'
                         }`}
                       >
-                        <img src={img.url} alt="" className="w-full h-full object-cover" />
+                        <img src={imgUrl(img.url, { w: 80, h: 80, crop: 'fill', q: 'auto' })} alt="" className="w-full h-full object-cover" loading="lazy" decoding="async" />
                       </button>
                     ))}
                   </div>

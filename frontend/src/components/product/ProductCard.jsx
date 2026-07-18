@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Heart, ShoppingBag, Star } from 'lucide-react';
 import { useWishlistStore } from '../../store/wishlistStore';
+import { imgUrl } from '../../lib/imgUrl';
 
 export default function ProductCard({ product, index = 0 }) {
   const { toggle, isWishlisted } = useWishlistStore();
@@ -22,10 +23,13 @@ export default function ProductCard({ product, index = 0 }) {
       <div className="relative overflow-hidden bg-[#f7f3ef] aspect-square">
         <Link to={`/product/${product.slug}`}>
           <img
-            src={product.primary_image || 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600'}
+            src={imgUrl(product.primary_image || 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338', { w: 480, q: 'auto' })}
             alt={product.name}
+            width={480}
+            height={480}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             loading="lazy"
+            decoding="async"
           />
         </Link>
 

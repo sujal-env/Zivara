@@ -287,7 +287,7 @@ const uploadProductImages = async (req, res, next) => {
   for (const file of req.files) {
     const result = await new Promise((resolve, reject) => {
       const stream = cloudinary.uploader.upload_stream(
-        { folder: 'zivara/products', transformation: [{ width: 1200, height: 1200, crop: 'limit', quality: 'auto', fetch_format: 'auto' }] },
+        { folder: 'zivara/products', transformation: [{ width: 800, height: 800, crop: 'limit', quality: 'auto:good', fetch_format: 'auto' }] },
         (error, result) => error ? reject(error) : resolve(result)
       );
       stream.end(file.buffer);

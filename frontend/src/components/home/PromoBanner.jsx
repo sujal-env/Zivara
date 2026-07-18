@@ -1,13 +1,18 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { imgUrl } from '../../lib/imgUrl';
 
 export default function PromoBanner() {
   return (
     <section className="relative overflow-hidden h-64 sm:h-80">
       <img
-        src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=1920&q=85"
-        alt="Promo"
+        src={imgUrl('https://images.unsplash.com/photo-1611591437281-460bfbe1220a', { w: 1200, q: 'auto' })}
+        srcSet={`${imgUrl('https://images.unsplash.com/photo-1611591437281-460bfbe1220a', { w: 640, q: 'auto' })} 640w, ${imgUrl('https://images.unsplash.com/photo-1611591437281-460bfbe1220a', { w: 1200, q: 'auto' })} 1200w`}
+        sizes="100vw"
+        alt="Zivara Jewellery"
         className="absolute inset-0 w-full h-full object-cover"
+        loading="lazy"
+        decoding="async"
       />
       <div className="absolute inset-0 bg-luxury-black/60" />
 
