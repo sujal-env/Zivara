@@ -8,9 +8,11 @@ import './styles/globals.css';
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 5 * 60 * 1000,
+      staleTime: 10 * 60 * 1000,   // 10 min — serve from cache on revisit
+      gcTime: 30 * 60 * 1000,       // keep in memory 30 min
       retry: 1,
       refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
     },
   },
 });

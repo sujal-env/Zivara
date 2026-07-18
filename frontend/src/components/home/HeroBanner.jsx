@@ -59,6 +59,9 @@ export default function HeroBanner() {
             src={b.image_url}
             alt="Zivara Jewellery"
             className="w-full h-full object-cover object-center"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'low'}
+            decoding={i === 0 ? 'sync' : 'async'}
           />
         </div>
       ))}

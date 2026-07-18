@@ -19,13 +19,18 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    target: 'esnext',
+    chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
         manualChunks: {
-          vendor: ['react', 'react-dom', 'react-router-dom'],
-          query: ['@tanstack/react-query'],
-          motion: ['framer-motion'],
-          swiper: ['swiper'],
+          'react-core':  ['react', 'react-dom'],
+          'react-router': ['react-router-dom'],
+          'query':       ['@tanstack/react-query'],
+          'motion':      ['framer-motion'],
+          'swiper':      ['swiper'],
+          'forms':       ['react-hook-form'],
+          'utils':       ['axios', 'react-hot-toast', 'react-helmet-async'],
         },
       },
     },
