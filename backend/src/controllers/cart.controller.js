@@ -4,10 +4,50 @@ const createError = (status, msg) => { const e = new Error(msg); e.statusCode = 
 
 const getOrCreateCart = async (userId, sessionId) => {
   if (userId) {
-    const { rows } = await query('SELECT * FROM carts WHERE user_id = $1 ORDER BY created_at DESC LIMIT 1', [userId]);
-    if (rows[0]) return rows[0];
-    const created = await query('INSERT INTO carts (user_id) VALUES ($1) RETURNING *', [userId]);
-    return created.rows[0];
+    // Get or create the user's cart
+    let { rows } = await query('SELECT * FROM carts WHERE user_id = $1 ORDER BY created_at DESC LIMIT 1', [userId]);
+    let userCart = rows[0];
+    if (!userCart) {
+      const created = await query('INSERT INTO carts (user_id) VALUES ($1) RETURNING *', [userId]);
+      userCart = created.rows[0];
+    }
+
+    // Merge items from any duplicate older user carts into the newest, then delete them
+    const { rows: oldCarts } = await query('SELECT id FROM carts WHERE user_id = $1 AND id != $2', [userId, userCart.id]);
+    for (const old of oldCarts) {
+      const { rows: oldItems } = await query('SELECT * FROM cart_items WHERE cart_id = $1', [old.id]);
+      for (const item of oldItems) {
+        await query(
+          `INSERT INTO cart_items (cart_id, product_id, variant_id, quantity)
+           VALUES ($1, $2, $3, $4)
+           ON CONFLICT (cart_id, product_id, variant_id)
+           DO UPDATE SET quantity = cart_items.quantity + EXCLUDED.quantity`,
+          [userCart.id, item.product_id, item.variant_id, item.quantity]
+        );
+      }
+      await query('DELETE FROM carts WHERE id = $1', [old.id]);
+    }
+
+    // If a session cart exists, merge its items into the user cart then delete it
+    if (sessionId) {
+      const { rows: sessionRows } = await query('SELECT * FROM carts WHERE session_id = $1 LIMIT 1', [sessionId]);
+      const sessionCart = sessionRows[0];
+      if (sessionCart && sessionCart.id !== userCart.id) {
+        const { rows: sessionItems } = await query('SELECT * FROM cart_items WHERE cart_id = $1', [sessionCart.id]);
+        for (const item of sessionItems) {
+          await query(
+            `INSERT INTO cart_items (cart_id, product_id, variant_id, quantity)
+             VALUES ($1, $2, $3, $4)
+             ON CONFLICT (cart_id, product_id, variant_id)
+             DO UPDATE SET quantity = cart_items.quantity + EXCLUDED.quantity`,
+            [userCart.id, item.product_id, item.variant_id, item.quantity]
+          );
+        }
+        await query('DELETE FROM carts WHERE id = $1', [sessionCart.id]);
+      }
+    }
+
+    return userCart;
   }
   if (sessionId) {
     const { rows } = await query('SELECT * FROM carts WHERE session_id = $1 ORDER BY created_at DESC LIMIT 1', [sessionId]);
