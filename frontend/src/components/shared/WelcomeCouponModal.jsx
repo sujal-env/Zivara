@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, Copy, Check, Gift } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -8,6 +8,11 @@ const COUPON_CODE = 'WELCOME10';
 export default function WelcomeCouponModal({ isOpen, onClose }) {
   const [copied, setCopied] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [isOpen]);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(COUPON_CODE);

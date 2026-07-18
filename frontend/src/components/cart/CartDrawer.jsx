@@ -1,10 +1,23 @@
+import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ShoppingBag, Minus, Plus, Trash2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useCartStore } from '../../store/cartStore';
 
 export default function CartDrawer() {
   const { items, itemCount, subtotal, isDrawerOpen, closeDrawer, updateItem, removeItem } = useCartStore();
+  const location = useLocation();
+
+  // Close drawer on route change
+  useEffect(() => {
+    closeDrawer();
+  }, [location.pathname]);
+
+  // Lock body scroll when drawer is open
+  useEffect(() => {
+    document.body.style.overflow = isDrawerOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [isDrawerOpen]);
 
   return (
     <AnimatePresence>
