@@ -78,33 +78,35 @@ export default function HampersPage() {
 
       {/* Shop by Hamper Type — only on /hampers (no type selected) */}
       {!type && (
-        <section className="py-14 bg-[#FDF0F1]">
-          <div className="max-w-7xl mx-auto px-4">
-            <div className="text-center mb-10">
+        <section className="py-10 sm:py-14 bg-[#FDF0F1]">
+          <div className="max-w-5xl mx-auto px-4">
+            <div className="text-center mb-8">
               <p className="text-rose-gold-500 font-sans text-xs tracking-[0.4em] uppercase mb-2">Gift with Purpose</p>
-              <h2 className="font-serif text-3xl text-luxury-black">Shop by Hamper Type</h2>
+              <h2 className="font-serif text-2xl sm:text-3xl text-luxury-black">Shop by Hamper Type</h2>
             </div>
-            <div className="flex flex-wrap gap-4 justify-center">
+
+            {/* 2-col on mobile, 3-col on sm, 5-col on lg */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
               {hamperTypes.map((h, i) => {
                 const Icon = h.icon;
                 return (
                   <motion.div
                     key={h.slug}
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={{ opacity: 0, y: 14 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: i * 0.08 }}
+                    transition={{ delay: i * 0.07 }}
                   >
                     <Link
                       to={`/hampers/${h.slug}`}
-                      className={`flex flex-col items-center gap-3 w-[175px] sm:w-[200px] h-[230px] sm:h-[250px] p-6 rounded-2xl border ${h.bg} ${h.border} hover:shadow-luxury transition-all duration-300 justify-center`}
+                      className={`flex flex-col items-center gap-2.5 w-full py-6 px-3 rounded-2xl border ${h.bg} ${h.border} hover:shadow-luxury transition-all duration-300`}
                     >
-                      <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-sm">
-                        <Icon size={28} className={h.iconColor} />
+                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white flex items-center justify-center shadow-sm flex-shrink-0">
+                        <Icon size={22} className={h.iconColor} />
                       </div>
                       <div className="text-center">
-                        <p className="font-sans font-semibold text-[14px] text-luxury-charcoal leading-tight mb-1">{h.name}</p>
-                        <p className="font-sans text-[12px] text-luxury-gray leading-tight">{h.desc}</p>
+                        <p className="font-sans font-semibold text-[13px] sm:text-sm text-luxury-charcoal leading-tight mb-1">{h.name}</p>
+                        <p className="font-sans text-[11px] sm:text-xs text-luxury-gray leading-tight">{h.desc}</p>
                       </div>
                     </Link>
                   </motion.div>
