@@ -29,7 +29,8 @@ export default function CartDrawer() {
   };
 
   // Never show drawer on checkout or cart pages
-  const blocked = DRAWER_BLOCKED_PATHS.includes(location.pathname);
+  const path = location.pathname.replace(/\/$/, '');
+  const blocked = DRAWER_BLOCKED_PATHS.includes(path);
   const show = isDrawerOpen && !blocked;
 
   return (

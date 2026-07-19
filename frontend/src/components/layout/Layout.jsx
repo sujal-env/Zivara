@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import CartDrawer from '../cart/CartDrawer';
@@ -7,11 +7,15 @@ import { useAuthStore } from '../../store/authStore';
 import { useCartStore } from '../../store/cartStore';
 
 const WHATSAPP_URL = 'https://wa.me/917258999512';
+const NO_DRAWER_PATHS = ['/checkout', '/cart'];
 
 export default function Layout() {
   const showWelcomePopup = useAuthStore((s) => s.showWelcomePopup);
   const setShowWelcomePopup = useAuthStore((s) => s.setShowWelcomePopup);
   const isDrawerOpen = useCartStore((s) => s.isDrawerOpen);
+  const location = useLocation();
+
+  const showDrawer = !NO_DRAWER_PATHS.includes(location.pathname.replace(/\/$/, ''));
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -20,10 +24,9 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <CartDrawer />
+      {showDrawer && <CartDrawer />}
       <WelcomeCouponModal isOpen={showWelcomePopup} onClose={() => setShowWelcomePopup(false)} />
 
-      {/* Floating WhatsApp button — hidden when cart drawer is open */}
       {!isDrawerOpen && (
         <a
           href={WHATSAPP_URL}
