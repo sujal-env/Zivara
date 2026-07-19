@@ -34,7 +34,8 @@ export const useCartStore = create(
         try {
           const { data } = await api.post('/cart/items', { product_id: productId, variant_id: variantId, quantity });
           get().setCart(data.data.items);
-          get().openDrawer();
+          const path = window.location.pathname;
+          if (path !== '/checkout' && path !== '/cart') get().openDrawer();
           toast.success('Added to cart');
         } catch (err) {
           if (err.response?.status === 401) {
