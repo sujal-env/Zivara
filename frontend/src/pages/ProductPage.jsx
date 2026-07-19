@@ -79,7 +79,13 @@ function SizeGuideModal({ onClose, category }) {
   const [activeTab, setActiveTab] = useState(getDefaultTab(category));
   const data = SIZE_GUIDE[activeTab];
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onClose}>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, pointerEvents: 'none' }}
+      className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+      onClick={onClose}
+    >
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -128,7 +134,7 @@ function SizeGuideModal({ onClose, category }) {
           * Sizes may vary slightly. If between sizes, we recommend the larger size.
         </p>
       </motion.div>
-    </div>
+    </motion.div>
   );
 }
 

@@ -121,7 +121,10 @@ export default function CheckoutPage() {
       }
 
       const loaded = await loadRazorpay();
-      if (!loaded) return toast.error('Payment gateway failed to load');
+      if (!loaded) {
+        setLoading(false);
+        return toast.error('Payment gateway failed to load');
+      }
 
       const rzp = new window.Razorpay({
         key: razorpayKeyId,
@@ -143,10 +146,11 @@ export default function CheckoutPage() {
             clearLocalCart();
             navigate(`/order-success?orderId=${order.id}`);
           } catch {
+            setLoading(false);
             toast.error('Payment verification failed. Contact support.');
           }
         },
-        modal: { ondismiss: () => toast.error('Payment cancelled') },
+        modal: { ondismiss: () => { setLoading(false); toast('Payment cancelled'); } },
       });
       rzp.open();
     } catch (err) {

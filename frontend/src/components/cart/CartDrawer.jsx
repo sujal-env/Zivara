@@ -13,6 +13,11 @@ export default function CartDrawer() {
     closeDrawer();
   }, [location.pathname]);
 
+  // Safety net: ensure overflow is always cleared on unmount
+  useEffect(() => {
+    return () => { document.body.style.overflow = ''; };
+  }, []);
+
   return (
     <AnimatePresence>
       {isDrawerOpen && (
