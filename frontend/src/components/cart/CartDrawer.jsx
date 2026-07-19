@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ShoppingBag, Minus, Plus, Trash2 } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useCartStore } from '../../store/cartStore';
 
 export default function CartDrawer() {
   const { items, itemCount, subtotal, isDrawerOpen, closeDrawer, updateItem, removeItem } = useCartStore();
   const location = useLocation();
+  const navigate = useNavigate();
   const [isClosing, setIsClosing] = useState(false);
 
   useEffect(() => {
-    closeDrawer();
+    useCartStore.getState().closeDrawer();
     setIsClosing(false);
   }, [location.pathname]);
 
@@ -18,7 +19,6 @@ export default function CartDrawer() {
     return () => { document.body.style.overflow = ''; };
   }, []);
 
-  // Reset isClosing whenever drawer opens
   useEffect(() => {
     if (isDrawerOpen) setIsClosing(false);
   }, [isDrawerOpen]);
@@ -26,6 +26,11 @@ export default function CartDrawer() {
   const handleClose = () => {
     setIsClosing(true);
     closeDrawer();
+  };
+
+  const handleNavigate = (path) => {
+    closeDrawer();
+    navigate(path);
   };
 
   const ptrClass = isClosing ? 'pointer-events-none' : '';
@@ -130,12 +135,12 @@ export default function CartDrawer() {
                   <span className="font-serif text-xl text-luxury-black">₹{subtotal.toLocaleString('en-IN')}</span>
                 </div>
                 <p className="text-xs text-luxury-gray font-sans">Shipping & taxes calculated at checkout</p>
-                <Link to="/checkout" onClick={handleClose} className="btn-primary w-full block text-center py-3.5">
+                <button onClick={() => handleNavigate('/checkout')} className="btn-primary w-full block text-center py-3.5">
                   Proceed to Checkout
-                </Link>
-                <Link to="/cart" onClick={handleClose} className="btn-outline w-full block text-center py-3">
+                </button>
+                <button onClick={() => handleNavigate('/cart')} className="btn-outline w-full block text-center py-3">
                   View Full Cart
-                </Link>
+                </button>
               </div>
             )}
           </motion.div>
