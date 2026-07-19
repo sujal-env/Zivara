@@ -40,6 +40,21 @@ app.set('trust proxy', 1);
 // Security headers
 app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' },
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc:      ["'self'"],
+      scriptSrc:       ["'self'", "'unsafe-inline'", "checkout.razorpay.com", "*.razorpay.com"],
+      styleSrc:        ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+      fontSrc:         ["'self'", "https://fonts.gstatic.com", "data:"],
+      imgSrc:          ["'self'", "data:", "blob:", "res.cloudinary.com", "images.unsplash.com", "*.razorpay.com", "lh3.googleusercontent.com"],
+      connectSrc:      ["'self'", "https://zivara-backend.onrender.com", "https://api.postalpincode.in", "https://*.razorpay.com"],
+      frameSrc:        ["'self'", "https://api.razorpay.com", "https://*.razorpay.com"],
+      formAction:      ["'self'"],
+      baseUri:         ["'self'"],
+      objectSrc:       ["'none'"],
+      upgradeInsecureRequests: [],
+    },
+  },
 }));
 
 // CORS
