@@ -26,7 +26,7 @@ export default function CartDrawer() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            exit={{ opacity: 0, pointerEvents: 'none' }}
             onClick={closeDrawer}
             className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60]"
           />

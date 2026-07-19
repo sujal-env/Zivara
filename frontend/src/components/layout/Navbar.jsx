@@ -146,11 +146,11 @@ export default function Navbar() {
             </nav>
 
             {/* Action icons */}
-            <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+            <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 shrink-0">
               <button onClick={() => setIsSearchOpen(true)} className="p-1.5 text-luxury-black hover:text-rose-gold-500 transition-colors">
                 <Search size={20} />
               </button>
-              <Link to="/wishlist" className="relative p-1.5 text-luxury-black hover:text-rose-gold-500 transition-colors">
+              <Link to="/wishlist" className="relative p-1.5 text-luxury-black hover:text-rose-gold-500 transition-colors hidden sm:block">
                 <Heart size={20} />
                 {wishlistItems.length > 0 && (
                   <span className="absolute -top-1 -right-1 bg-rose-gold-500 text-white text-[9px] rounded-full w-4 h-4 flex items-center justify-center font-bold">
@@ -159,7 +159,7 @@ export default function Navbar() {
                 )}
               </Link>
               {isAuthenticated() ? (
-                <Link to="/account" className="p-1.5 text-luxury-black hover:text-rose-gold-500 transition-colors">
+                <Link to="/account" className="p-1.5 text-luxury-black hover:text-rose-gold-500 transition-colors hidden sm:block">
                   <User size={20} />
                 </Link>
               ) : (

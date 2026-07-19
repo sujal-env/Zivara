@@ -808,7 +808,7 @@ export default function ProductPage() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            exit={{ opacity: 0, pointerEvents: 'none' }}
             className="fixed inset-0 bg-black/92 z-50 flex items-center justify-center p-4"
             onClick={() => setShowLightbox(false)}
           >
@@ -851,7 +851,7 @@ export default function ProductPage() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+              exit={{ opacity: 0, pointerEvents: 'none' }}
               onClick={() => setShowSizePicker(false)}
               className="fixed inset-0 bg-black/50 z-50"
             />
