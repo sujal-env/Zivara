@@ -104,6 +104,9 @@ export const useCartStore = create(
     {
       name: 'zivara_cart',
       partialize: (state) => ({ appliedCoupon: state.appliedCoupon }),
+      onRehydrateStorage: () => (state) => {
+        if (state) state.isDrawerOpen = false;
+      },
     }
   )
 );
