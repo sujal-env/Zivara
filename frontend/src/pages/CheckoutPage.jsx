@@ -81,10 +81,13 @@ export default function CheckoutPage() {
   const { data: addressData, refetch } = useQuery({
     queryKey: ['addresses'],
     queryFn: () => api.get('/users/me/addresses').then(r => r.data),
-    onSuccess: (data) => {
-      if (!data?.data?.length) setShowAddressForm(true);
-    },
   });
+
+  useEffect(() => {
+    if (addressData && !addressData.data?.length) {
+      setShowAddressForm(true);
+    }
+  }, [addressData]);
 
   const addresses = addressData?.data || [];
 
