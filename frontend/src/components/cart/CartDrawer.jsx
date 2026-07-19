@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ShoppingBag, Minus, Plus, Trash2 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
@@ -7,16 +7,28 @@ import { useCartStore } from '../../store/cartStore';
 export default function CartDrawer() {
   const { items, itemCount, subtotal, isDrawerOpen, closeDrawer, updateItem, removeItem } = useCartStore();
   const location = useLocation();
+  const [isClosing, setIsClosing] = useState(false);
 
-  // Close drawer on route change
   useEffect(() => {
     closeDrawer();
+    setIsClosing(false);
   }, [location.pathname]);
 
-  // Safety net: ensure overflow is always cleared on unmount
   useEffect(() => {
     return () => { document.body.style.overflow = ''; };
   }, []);
+
+  // Reset isClosing whenever drawer opens
+  useEffect(() => {
+    if (isDrawerOpen) setIsClosing(false);
+  }, [isDrawerOpen]);
+
+  const handleClose = () => {
+    setIsClosing(true);
+    closeDrawer();
+  };
+
+  const ptrClass = isClosing ? 'pointer-events-none' : '';
 
   return (
     <AnimatePresence>
@@ -25,16 +37,17 @@ export default function CartDrawer() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0, pointerEvents: 'none' }}
-            onClick={closeDrawer}
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60]"
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={handleClose}
+            className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] ${ptrClass}`}
           />
           <motion.div
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed right-0 top-0 h-full w-full sm:w-[420px] bg-white z-[60] flex flex-col shadow-2xl"
+            transition={{ duration: 0.2, ease: 'easeIn' }}
+            className={`fixed right-0 top-0 h-full w-full sm:w-[420px] bg-white z-[60] flex flex-col shadow-2xl ${ptrClass}`}
           >
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-5 border-b border-pink-100">
@@ -43,7 +56,7 @@ export default function CartDrawer() {
                 <span className="font-serif text-xl text-luxury-black">Your Bag</span>
                 <span className="text-xs font-sans text-luxury-gray">({itemCount} items)</span>
               </div>
-              <button onClick={closeDrawer} className="p-1 hover:text-rose-gold-500 transition-colors">
+              <button onClick={handleClose} className="p-1 hover:text-rose-gold-500 transition-colors">
                 <X size={20} />
               </button>
             </div>
@@ -55,7 +68,7 @@ export default function CartDrawer() {
                   <ShoppingBag size={48} className="text-pink-200 mb-4" />
                   <p className="font-serif text-xl text-luxury-black mb-2">Your bag is empty</p>
                   <p className="text-sm text-luxury-gray font-sans mb-6">Explore our beautiful collections</p>
-                  <Link to="/collections" onClick={closeDrawer} className="btn-primary py-2.5 px-6">
+                  <Link to="/collections" onClick={handleClose} className="btn-primary py-2.5 px-6">
                     Shop Now
                   </Link>
                 </div>
@@ -71,7 +84,7 @@ export default function CartDrawer() {
                     transition={{ duration: 0.2 }}
                     className="flex gap-4"
                   >
-                    <Link to={`/product/${item.slug}`} onClick={closeDrawer}>
+                    <Link to={`/product/${item.slug}`} onClick={handleClose}>
                       <img
                         src={item.image || 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=200'}
                         alt={item.name}
@@ -79,7 +92,7 @@ export default function CartDrawer() {
                       />
                     </Link>
                     <div className="flex-1 min-w-0">
-                      <Link to={`/product/${item.slug}`} onClick={closeDrawer} className="font-serif text-sm text-luxury-black line-clamp-2 hover:text-rose-gold-500">
+                      <Link to={`/product/${item.slug}`} onClick={handleClose} className="font-serif text-sm text-luxury-black line-clamp-2 hover:text-rose-gold-500">
                         {item.name}
                       </Link>
                       {item.size && <p className="text-xs text-luxury-gray font-sans mt-0.5">Size: {item.size}</p>}
@@ -117,10 +130,10 @@ export default function CartDrawer() {
                   <span className="font-serif text-xl text-luxury-black">₹{subtotal.toLocaleString('en-IN')}</span>
                 </div>
                 <p className="text-xs text-luxury-gray font-sans">Shipping & taxes calculated at checkout</p>
-                <Link to="/checkout" onClick={closeDrawer} className="btn-primary w-full block text-center py-3.5">
+                <Link to="/checkout" onClick={handleClose} className="btn-primary w-full block text-center py-3.5">
                   Proceed to Checkout
                 </Link>
-                <Link to="/cart" onClick={closeDrawer} className="btn-outline w-full block text-center py-3">
+                <Link to="/cart" onClick={handleClose} className="btn-outline w-full block text-center py-3">
                   View Full Cart
                 </Link>
               </div>
