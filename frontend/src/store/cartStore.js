@@ -12,8 +12,14 @@ export const useCartStore = create(
       appliedCoupon: null,
       isDrawerOpen: false,
 
-      openDrawer: () => set({ isDrawerOpen: true }),
-      closeDrawer: () => set({ isDrawerOpen: false }),
+      openDrawer: () => {
+        document.body.style.overflow = 'hidden';
+        set({ isDrawerOpen: true });
+      },
+      closeDrawer: () => {
+        document.body.style.overflow = '';
+        set({ isDrawerOpen: false });
+      },
 
       setCart: (items) => {
         const itemCount = items.reduce((sum, i) => sum + i.quantity, 0);
@@ -28,7 +34,7 @@ export const useCartStore = create(
         try {
           const { data } = await api.post('/cart/items', { product_id: productId, variant_id: variantId, quantity });
           get().setCart(data.data.items);
-          set({ isDrawerOpen: true });
+          get().openDrawer();
           toast.success('Added to cart');
         } catch (err) {
           if (err.response?.status === 401) {

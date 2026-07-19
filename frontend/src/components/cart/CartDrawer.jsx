@@ -13,12 +13,6 @@ export default function CartDrawer() {
     closeDrawer();
   }, [location.pathname]);
 
-  // Lock body scroll when drawer is open
-  useEffect(() => {
-    document.body.style.overflow = isDrawerOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [isDrawerOpen]);
-
   return (
     <AnimatePresence>
       {isDrawerOpen && (
